@@ -1,6 +1,12 @@
 import React, { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
+const PHONIC_ICON = (
+  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+  </svg>
+);
+
 const OPTIONS = [
   {
     id: 'fs1',
@@ -10,11 +16,7 @@ const OPTIONS = [
     desc: 'Phase 2 & Phase 3 systematic synthetic phonics, grapheme highlighting, and CEFR decoding levels.',
     color: 'bg-amber-500',
     lightColor: 'bg-amber-50 text-amber-500 border-amber-200',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-      </svg>
-    ),
+    icon: PHONIC_ICON,
     route: '/assessment/fs1-phonic',
   },
   {
@@ -25,41 +27,29 @@ const OPTIONS = [
     desc: 'Phase 2 & Phase 3 systematic synthetic phonics assessment for Reception / KG1 pupils.',
     color: 'bg-amber-500',
     lightColor: 'bg-amber-50 text-amber-500 border-amber-200',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-      </svg>
-    ),
+    icon: PHONIC_ICON,
     route: '/assessment/fs2-phonic',
   },
   {
     id: 'kg2-phase23',
     subtitle: 'Stage 3 · Year 1',
-    title: 'KG2 / Year 1 Phonics (Phase 2 & 3)',
-    tag: 'KG2 · Year 1 · Age 5–6',
+    title: 'Year 1 / KG2 Phonics (Phase 2 & 3)',
+    tag: 'Year 1 · KG2 · Age 5–6',
     desc: 'Sets 1–7 letter sounds, CVC words, consonant and vowel digraphs, with CEFR decoding levels.',
     color: 'bg-amber-500',
     lightColor: 'bg-amber-50 text-amber-500 border-amber-200',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.438 60.438 0 01-.491 6.347A48.62 48.62 0 0112 20.904a48.62 48.62 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.636 50.636 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
-      </svg>
-    ),
+    icon: PHONIC_ICON,
     route: '/assessment/kg2-phonic',
   },
   {
     id: 'kg2-phase45',
     subtitle: 'Stage 3 · Year 1 Higher',
-    title: 'KG2 / Year 1 Phonics (Phase 4 & 5)',
+    title: 'Year 1 / KG2 Phonics (Phase 4 & 5)',
     tag: 'Phase 4 & 5 · Advanced',
     desc: 'Initial/final/complex consonant blends (CCVC/CVCC), alternative spellings, split digraphs & tricky words.',
     color: 'bg-amber-500',
     lightColor: 'bg-amber-50 text-amber-500 border-amber-200',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
-      </svg>
-    ),
+    icon: PHONIC_ICON,
     route: '/assessment/kg2-phonic-phase45',
   },
 ];

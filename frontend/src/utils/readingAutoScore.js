@@ -194,28 +194,24 @@ export function passageStatus(item) {
 }
 
 /**
- * FS1 / FS2 CVC picture words (6 words), following the sheet:
- *   4+ errors                     → Pre-A1
- *   6/6 fluent                    → B2–C1
- *   5/6 fluent                    → B1.2–B1.3
- *   4/6 fluent                    → A2.3–B1.1
- *   3/6 fluent                    → A2.0–A2.2
- *   fewer (e.g. support for all)  → A1.0–A1.2
- * Support (sounded out) is not an error, but it isn't counted as fluent either.
- * Words not read yet count as errors.
+ * FS1 / FS2 CVC word reading (6 words):
+ *   6/6 correct (no mistakes) → B2–C1
+ *   5/6 correct               → B1.2–B1.3
+ *   4/6 correct               → A2.3–B1.1
+ *   3/6 correct               → A2.0–A2.2
+ *   2/6 correct               → A1.0–A1.2
+ *   1/6 correct or 0/6        → Pre-A1
  */
 export function cvcLevel(agg) {
   if (!agg.hasReading) return null;
   const total = agg.perItem.length;
   const fluent = agg.perItem.filter((p) => p.read && p.errors === 0 && !p.support).length;
-  const support = agg.perItem.filter((p) => p.read && p.errors === 0 && p.support).length;
-  const errors = total - fluent - support;
-  if (errors >= 4) return 'Pre-A1';
-  if (fluent === total) return 'B2–C1';
+  if (fluent >= total) return 'B2–C1';
   if (fluent === total - 1) return 'B1.2–B1.3';
   if (fluent === total - 2) return 'A2.3–B1.1';
   if (fluent === total - 3) return 'A2.0–A2.2';
-  return 'A1.0–A1.2';
+  if (fluent === 2) return 'A1.0–A1.2';
+  return 'Pre-A1';
 }
 
 export function cvcStatus(item) {

@@ -394,12 +394,12 @@ export default function AIAssistantConductor({
       ? readingResults[currentIdx]
       : null;
 
-  // Teacher clicks a word to switch it between green (read well) and red (not right)
-  const toggleWord = (wordIdx, currentStatus) => {
-    const isGreen = currentStatus === "correct";
+  // First click on an unmarked word makes it green; clicking green makes it red; clicking red makes it green
+  const toggleWord = (wordIdx, visualStatus) => {
+    const nextStatus = visualStatus === "correct" ? "error" : "correct";
     setWordOverrides((prev) => ({
       ...prev,
-      [currentIdx]: { ...(prev[currentIdx] || {}), [wordIdx]: isGreen ? "error" : "correct" },
+      [currentIdx]: { ...(prev[currentIdx] || {}), [wordIdx]: nextStatus },
     }));
   };
 
@@ -556,16 +556,21 @@ export default function AIAssistantConductor({
                     {(currentReading && currentReading.analysis.hasReading
                       ? currentReading.analysis.words
                       : tokenWords(questions[currentIdx])
-                    ).map((w, i) => (
+                    ).map((w, i) => {
+                      const visualStatus =
+                        w.unmarked || !(currentReading && currentReading.analysis.hasReading)
+                          ? "unmarked"
+                          : w.status;
+                      return (
                       <React.Fragment key={i}>
                         <span
                           role="button"
                           tabIndex={0}
-                          onClick={() => toggleWord(i, w.unmarked || !(currentReading && currentReading.analysis.hasReading) ? "correct" : w.status)}
+                          onClick={() => toggleWord(i, visualStatus)}
                           onKeyDown={(e) => {
                             if (e.key === "Enter" || e.key === " ") {
                               e.preventDefault();
-                              toggleWord(i, w.unmarked || !(currentReading && currentReading.analysis.hasReading) ? "correct" : w.status);
+                              toggleWord(i, visualStatus);
                             }
                           }}
                           title="Click to change: green = read well, red = not right"
@@ -582,7 +587,8 @@ export default function AIAssistantConductor({
                           {w.word}
                         </span>{" "}
                       </React.Fragment>
-                    ))}
+                      );
+                    })}
                   </p>
                   <p className="mt-3 text-xs font-semibold text-slate-400">
                     👩‍🏫 Teacher: click any word to switch it between green (read well) and red (not right).

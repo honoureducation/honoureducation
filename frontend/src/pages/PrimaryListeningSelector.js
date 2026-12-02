@@ -2,30 +2,35 @@ import React, { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import VoiceSelector from "../components/VoiceSelector";
 
+const LISTENING_ICON = (
+  <svg
+    className="w-5 h-5"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    strokeWidth={1.8}
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"
+    />
+  </svg>
+);
+
+const LISTENING_DESC =
+  "10 personal questions with oral responses given by student for scoring.";
+
 const OPTIONS = [
   {
     id: "fs1",
     subtitle: "Stage 1 · Nursery",
     title: "FS1 Listening Assessment",
     tag: "FS1 · Age 3–4",
-    desc: "10 personal questions with acceptable oral responses and CEFR level scoring for Nursery.",
+    desc: LISTENING_DESC,
     color: "bg-cyan-500",
     lightColor: "bg-cyan-50 text-cyan-500 border-cyan-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"
-        />
-      </svg>
-    ),
+    icon: LISTENING_ICON,
     route: "/assessment/fs1-listening",
   },
   {
@@ -33,174 +38,76 @@ const OPTIONS = [
     subtitle: "Stage 2 · Reception",
     title: "FS2 - KG1 Listening Assessment",
     tag: "FS2 · KG1 · Age 4–5",
-    desc: "10 personal questions with acceptable oral responses and CEFR level scoring for FS2 - KG1.",
+    desc: LISTENING_DESC,
     color: "bg-cyan-500",
     lightColor: "bg-cyan-50 text-cyan-500 border-cyan-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"
-        />
-      </svg>
-    ),
+    icon: LISTENING_ICON,
     route: "/assessment/fs2-listening",
   },
   {
     id: "kg2-year1",
     subtitle: "Stage 3 · Year 1",
-    title: "KG2 / Year 1 Listening Assessment",
-    tag: "KG2 · Year 1 · Age 5–6",
-    desc: "10 personal questions with oral evaluation and CEFR scoring for KG2 / Year 1 pupils.",
+    title: "Year 1 / KG2 Listening Assessment",
+    tag: "Year 1 · KG2 · Age 5–6",
+    desc: LISTENING_DESC,
     color: "bg-cyan-500",
     lightColor: "bg-cyan-50 text-cyan-500 border-cyan-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M4.26 10.147a60.438 60.438 0 01-.491 6.347A48.62 48.62 0 0112 20.904a48.62 48.62 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.636 50.636 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0112 13.489a50.702 50.702 0 017.74-3.342"
-        />
-      </svg>
-    ),
+    icon: LISTENING_ICON,
     route: "/assessment/kg2-listening",
   },
   {
     id: "grade1-year2",
     subtitle: "Stage 4 · Year 2",
-    title: "Grade 1 / Year 2 Listening Assessment",
-    tag: "Grade 1 · Year 2 · Age 6–7",
-    desc: "10 personal questions with competent response evaluation and rubric scoring (Pre-A1 to B2–C1).",
+    title: "Year 2 / Grade 1 Listening Assessment",
+    tag: "Year 2 · Grade 1 · Age 6–7",
+    desc: LISTENING_DESC,
     color: "bg-cyan-500",
     lightColor: "bg-cyan-50 text-cyan-500 border-cyan-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
-        />
-      </svg>
-    ),
+    icon: LISTENING_ICON,
     route: "/assessment/grade1-listening",
   },
   {
     id: "grade2-year3",
     subtitle: "Stage 5 · Year 3",
-    title: "Grade 2 / Year 3 Listening Assessment",
-    tag: "Grade 2 · Year 3 · Age 7–8",
-    desc: "10 personal questions with competent response evaluation and CEFR scoring (Pre-A1 to B2–C1).",
+    title: "Year 3 / Grade 2 Listening Assessment",
+    tag: "Year 3 · Grade 2 · Age 7–8",
+    desc: LISTENING_DESC,
     color: "bg-cyan-500",
     lightColor: "bg-cyan-50 text-cyan-500 border-cyan-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M4.26 10.147a60.438 60.438 0 01-.491 6.347A48.62 48.62 0 0112 20.904a48.62 48.62 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.636 50.636 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0112 13.489a50.702 50.702 0 017.74-3.342"
-        />
-      </svg>
-    ),
+    icon: LISTENING_ICON,
     route: "/assessment/grade2-listening",
   },
   {
     id: "grade3-year4",
     subtitle: "Stage 6 · Year 4",
-    title: "Grade 3 / Year 4 Listening Assessment",
-    tag: "Grade 3 · Year 4 · Age 8–9",
-    desc: "10 personal questions with competent response evaluation and CEFR scoring (A1.0–A1.2 to B2–C1).",
+    title: "Year 4 / Grade 3 Listening Assessment",
+    tag: "Year 4 · Grade 3 · Age 8–9",
+    desc: LISTENING_DESC,
     color: "bg-cyan-500",
     lightColor: "bg-cyan-50 text-cyan-500 border-cyan-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
-        />
-      </svg>
-    ),
+    icon: LISTENING_ICON,
     route: "/assessment/grade3-listening",
   },
   {
     id: "grade4-year5",
     subtitle: "Stage 7 · Year 5",
-    title: "Grade 4 / Year 5 Listening Assessment",
-    tag: "Grade 4 · Year 5 · Age 9–10",
-    desc: "10 personal questions with competent response evaluation and CEFR scoring (A1.0–A1.2 to B2–C1).",
+    title: "Year 5 / Grade 4 Listening Assessment",
+    tag: "Year 5 · Grade 4 · Age 9–10",
+    desc: LISTENING_DESC,
     color: "bg-cyan-500",
     lightColor: "bg-cyan-50 text-cyan-500 border-cyan-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"
-        />
-      </svg>
-    ),
+    icon: LISTENING_ICON,
     route: "/assessment/grade4-listening",
   },
   {
     id: "grade5-year6",
     subtitle: "Stage 8 · Year 6",
-    title: "Grade 5 / Year 6 Listening Assessment",
-    tag: "Grade 5 · Year 6 · Age 10–11",
-    desc: "10 personal questions with competent response evaluation and CEFR scoring (A1.0–A1.2 to B2–C1).",
+    title: "Year 6 / Grade 5 Listening Assessment",
+    tag: "Year 6 · Grade 5 · Age 10–11",
+    desc: LISTENING_DESC,
     color: "bg-cyan-500",
     lightColor: "bg-cyan-50 text-cyan-500 border-cyan-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"
-        />
-      </svg>
-    ),
+    icon: LISTENING_ICON,
     route: "/assessment/grade5-listening",
   },
 ];

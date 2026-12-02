@@ -80,27 +80,51 @@ const TYPE_META = {
     color: "bg-cyan-100 text-cyan-800",
   },
   "KG2 / Year 1 Listening Assessment": {
-    label: "KG2 Listening",
+    label: "Year 1 / KG2 Listening",
+    color: "bg-cyan-100 text-cyan-800",
+  },
+  "Year 1 / KG2 Listening Assessment": {
+    label: "Year 1 / KG2 Listening",
     color: "bg-cyan-100 text-cyan-800",
   },
   "Grade 1 / Year 2 Listening Assessment": {
-    label: "Grade 1 Listening",
+    label: "Year 2 / Grade 1 Listening",
+    color: "bg-cyan-100 text-cyan-800",
+  },
+  "Year 2 / Grade 1 Listening Assessment": {
+    label: "Year 2 / Grade 1 Listening",
     color: "bg-cyan-100 text-cyan-800",
   },
   "Grade 2 / Year 3 Listening Assessment": {
-    label: "Grade 2 Listening",
+    label: "Year 3 / Grade 2 Listening",
+    color: "bg-cyan-100 text-cyan-800",
+  },
+  "Year 3 / Grade 2 Listening Assessment": {
+    label: "Year 3 / Grade 2 Listening",
     color: "bg-cyan-100 text-cyan-800",
   },
   "Grade 3 / Year 4 Listening Assessment": {
-    label: "Grade 3 Listening",
+    label: "Year 4 / Grade 3 Listening",
+    color: "bg-cyan-100 text-cyan-800",
+  },
+  "Year 4 / Grade 3 Listening Assessment": {
+    label: "Year 4 / Grade 3 Listening",
     color: "bg-cyan-100 text-cyan-800",
   },
   "Grade 4 / Year 5 Listening Assessment": {
-    label: "Grade 4 Listening",
+    label: "Year 5 / Grade 4 Listening",
+    color: "bg-cyan-100 text-cyan-800",
+  },
+  "Year 5 / Grade 4 Listening Assessment": {
+    label: "Year 5 / Grade 4 Listening",
     color: "bg-cyan-100 text-cyan-800",
   },
   "Grade 5 / Year 6 Listening Assessment": {
-    label: "Grade 5 Listening",
+    label: "Year 6 / Grade 5 Listening",
+    color: "bg-cyan-100 text-cyan-800",
+  },
+  "Year 6 / Grade 5 Listening Assessment": {
+    label: "Year 6 / Grade 5 Listening",
     color: "bg-cyan-100 text-cyan-800",
   },
   // Primary Speaking
@@ -355,11 +379,11 @@ function getDisplayScore(a) {
 function getInitials(name) {
   return name
     ? name
-        .split(" ")
-        .map((n) => n[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase()
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase()
     : "?";
 }
 
@@ -612,11 +636,10 @@ function DetailModal({ assessment: a, onClose }) {
                           <td className="py-2 px-3 text-center">
                             {isAccDefined ? (
                               <span
-                                className={`inline-flex px-2 py-0.5 rounded-full font-bold text-[10px] ${
-                                  ans.acceptable
+                                className={`inline-flex px-2 py-0.5 rounded-full font-bold text-[10px] ${ans.acceptable
                                     ? "bg-emerald-100 text-emerald-800"
                                     : "bg-red-100 text-red-800"
-                                }`}
+                                  }`}
                               >
                                 {ans.acceptable
                                   ? "✓ Acceptable"
@@ -709,13 +732,12 @@ function DetailModal({ assessment: a, onClose }) {
                           </td>
                           <td className="py-2 px-3 text-center">
                             <span
-                              className={`inline-flex px-2 py-0.5 rounded-full font-bold text-[10px] ${
-                                it.status === "read" || it.status === "correct"
+                              className={`inline-flex px-2 py-0.5 rounded-full font-bold text-[10px] ${it.status === "read" || it.status === "correct"
                                   ? "bg-emerald-100 text-emerald-800"
                                   : it.status === "struggled"
                                     ? "bg-amber-100 text-amber-800"
                                     : "bg-slate-100 text-slate-700"
-                              }`}
+                                }`}
                             >
                               {it.status}
                             </span>
@@ -766,13 +788,12 @@ function DetailModal({ assessment: a, onClose }) {
                         </td>
                         <td className="py-2 px-3 text-center">
                           <span
-                            className={`inline-flex px-2 py-0.5 rounded-full font-bold text-[10px] ${
-                              d.status === "correct"
+                            className={`inline-flex px-2 py-0.5 rounded-full font-bold text-[10px] ${d.status === "correct"
                                 ? "bg-emerald-100 text-emerald-800"
                                 : d.status === "incorrect"
                                   ? "bg-red-100 text-red-800"
                                   : "bg-slate-100 text-slate-700"
-                            }`}
+                              }`}
                           >
                             {d.status}
                           </span>
@@ -900,19 +921,19 @@ function DetailModal({ assessment: a, onClose }) {
             a.notes ||
             a.comments ||
             a.teacherComments) && (
-            <div className="bg-amber-50 rounded-xl p-3.5 border border-amber-200">
-              <p className="text-[10px] text-amber-700 uppercase font-black tracking-wider mb-1">
-                Teacher Notes & Feedback
-              </p>
-              <p className="text-xs text-slate-800 font-medium whitespace-pre-wrap">
-                {a.teacherComments ||
-                  a.comments ||
-                  a.readingNotes ||
-                  a.writingNotes ||
-                  a.notes}
-              </p>
-            </div>
-          )}
+              <div className="bg-amber-50 rounded-xl p-3.5 border border-amber-200">
+                <p className="text-[10px] text-amber-700 uppercase font-black tracking-wider mb-1">
+                  Teacher Notes & Feedback
+                </p>
+                <p className="text-xs text-slate-800 font-medium whitespace-pre-wrap">
+                  {a.teacherComments ||
+                    a.comments ||
+                    a.readingNotes ||
+                    a.writingNotes ||
+                    a.notes}
+                </p>
+              </div>
+            )}
         </div>
 
         <div className="modal-footer">
@@ -1184,15 +1205,13 @@ export default function AssessmentList() {
                 key={t.key}
                 type="button"
                 onClick={() => changeTier(t.key)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${
-                  filterTier === t.key ? `${t.on} shadow-sm` : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-                }`}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${filterTier === t.key ? `${t.on} shadow-sm` : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                  }`}
               >
                 {t.label}
                 <span
-                  className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${
-                    filterTier === t.key ? "bg-white/25 text-white" : "bg-slate-100 text-slate-600"
-                  }`}
+                  className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${filterTier === t.key ? "bg-white/25 text-white" : "bg-slate-100 text-slate-600"
+                    }`}
                 >
                   {t.count}
                 </span>
@@ -1215,9 +1234,8 @@ export default function AssessmentList() {
                 key={c.key}
                 type="button"
                 onClick={() => setFilterSkill(c.key)}
-                className={`rounded-2xl border p-4 text-center transition-all ${
-                  active ? `${style.active} shadow-md scale-[1.02]` : `${style.idle} hover:shadow-sm`
-                }`}
+                className={`rounded-2xl border p-4 text-center transition-all ${active ? `${style.active} shadow-md scale-[1.02]` : `${style.idle} hover:shadow-sm`
+                  }`}
               >
                 <div className="text-2xl font-bold">{c.value}</div>
                 <div className="text-xs font-semibold mt-0.5 opacity-90">{c.label}</div>
@@ -1286,9 +1304,8 @@ export default function AssessmentList() {
                     key={t}
                     type="button"
                     onClick={() => setFilterTerm(t)}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                      filterTerm === t ? "bg-white text-slate-900 shadow-xs" : "text-slate-500 hover:text-slate-800"
-                    }`}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${filterTerm === t ? "bg-white text-slate-900 shadow-xs" : "text-slate-500 hover:text-slate-800"
+                      }`}
                   >
                     {t === "All" ? "All terms" : t}
                   </button>

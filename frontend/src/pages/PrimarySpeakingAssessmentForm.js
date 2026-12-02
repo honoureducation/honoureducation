@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import StudentPicker from "../components/StudentPicker";
 import { studentLabel, studentYearClass } from "../utils/students";
-import StageSelector, { PRIMARY_STAGES } from '../components/StageSelector';
+import StageSelector, { PRIMARY_STAGES, formatYearFirstStage } from '../components/StageSelector';
 import { speakingAutoLevel } from '../utils/speakingAutoLevel';
 import {
   useNavigate,
@@ -877,7 +877,7 @@ export default function PrimarySpeakingAssessmentForm() {
                 </span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-black text-slate-900 mt-1">
-                {selectedStage} Speaking Assessment
+                {formatYearFirstStage(selectedStage)} Speaking Assessment
               </h1>
               <p className="text-slate-500 text-sm mt-2 max-w-2xl">
                 {isGrade5Stage

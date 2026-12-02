@@ -1710,13 +1710,13 @@ export default function PrimaryWritingAssessmentForm() {
               : "FS1";
 
   const [selectedStage, setSelectedStage] = useState(initialStage);
-  const [grade2WritingMode, setGrade2WritingMode] = useState("story"); // 'story' | 'phonics'
+  const grade2WritingMode = "story";
   // FS2 - KG1, KG2 / Year 1, Grade 1 / Year 2: 6 word prompts or picture story
   const [earlyWritingModeChoice, setEarlyWritingMode] = useState("words"); // 'words' | 'story'
   const [earlyWritten, setEarlyWritten] = useState(Array(EARLY_WORD_ITEMS.length).fill(""));
   const [earlyStatuses, setEarlyStatuses] = useState(Array(EARLY_WORD_ITEMS.length).fill(null));
   const [earlyNotes, setEarlyNotes] = useState(Array(EARLY_WORD_ITEMS.length).fill(""));
-  const [grade3WritingMode, setGrade3WritingMode] = useState("story"); // 'story' | 'phonics'
+  const grade3WritingMode = "story";
   const [showSheetModal, setShowSheetModal] = useState(false);
   const [modalTab, setModalTab] = useState("sheet"); // 'sheet' | 'keywords' | 'worksheet'
   const [showParkZoom, setShowParkZoom] = useState(false);
@@ -2450,6 +2450,32 @@ export default function PrimaryWritingAssessmentForm() {
             value={selectedStage}
             onChange={handleStageSwitch}
             theme="pink"
+            subOptions={{
+              "FS2 - KG1": {
+                value: earlyWritingMode,
+                onChange: setEarlyWritingMode,
+                options: [
+                  { key: "words", label: "✏️ Part I · 6 Word Pictures" },
+                  { key: "story", label: "🖼️ Part II · Picture & 4 Questions" },
+                ],
+              },
+              "KG2 / Year 1": {
+                value: earlyWritingMode,
+                onChange: setEarlyWritingMode,
+                options: [
+                  { key: "words", label: "✏️ Part I · 6 Word Pictures" },
+                  { key: "story", label: "🖼️ Part II · Picture & 4 Questions" },
+                ],
+              },
+              "Grade 1 / Year 2": {
+                value: earlyWritingMode,
+                onChange: setEarlyWritingMode,
+                options: [
+                  { key: "words", label: "✏️ Part I · 6 Word Pictures" },
+                  { key: "story", label: "🖼️ Part II · Picture & 4 Questions" },
+                ],
+              },
+            }}
           />
         </div>
 
@@ -2481,107 +2507,29 @@ export default function PrimaryWritingAssessmentForm() {
           </div>
         )}
 
-        {/* Grade 3 / Year 4 Assessment Mode Toggle (Creative Story & AI vs Phonics Word Writing) */}
-        {isGrade3Stage && (
-          <div className="bg-white rounded-2xl border border-pink-200 p-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-slate-500">
-                Grade 3 Assessment Mode:
-              </span>
-              <span className="text-xs font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-md border border-pink-200">
-                {grade3WritingMode === "story"
-                  ? "🚀 3-Picture Creative Story & AI"
-                  : "🌙 4-Word Phonics Prompts"}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
-              <button
-                type="button"
-                onClick={() => setGrade3WritingMode("story")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all ${
-                  grade3WritingMode === "story"
-                    ? "bg-white text-pink-700 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                🚀 Creative Story Writing (3 Pictures & AI)
-              </button>
-              <button
-                type="button"
-                onClick={() => setGrade3WritingMode("phonics")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all ${
-                  grade3WritingMode === "phonics"
-                    ? "bg-white text-pink-700 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                🌙 Phonics Word Writing (4 Pictures)
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Grade 2 / Year 3 Assessment Mode Toggle (Fantasy Story & AI vs Phonics Word Writing) */}
-        {isGrade2Stage && (
-          <div className="bg-white rounded-2xl border border-pink-200 p-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-slate-500">
-                Grade 2 Assessment Mode:
-              </span>
-              <span className="text-xs font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-md border border-pink-200">
-                {grade2WritingMode === "story"
-                  ? "🐉 3-Picture Fantasy Story & AI"
-                  : "🌙 4-Word Phonics Prompts"}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
-              <button
-                type="button"
-                onClick={() => setGrade2WritingMode("story")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all ${
-                  grade2WritingMode === "story"
-                    ? "bg-white text-pink-700 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                🐉 Fantasy Story Writing (3 Pictures & AI)
-              </button>
-              <button
-                type="button"
-                onClick={() => setGrade2WritingMode("phonics")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all ${
-                  grade2WritingMode === "phonics"
-                    ? "bg-white text-pink-700 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                🌙 Phonics Word Writing (4 Pictures)
-              </button>
-            </div>
-          </div>
-        )}
-
         {/* Hero Header Banner (Pink Palette) */}
         <div className="bg-gradient-to-r from-pink-600 via-rose-500 to-pink-500 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
           <div className="absolute top-0 right-0 -mt-8 -mr-8 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight">
-                {isGrade4Stage
-                  ? `${upperStageLabel} Writing Assessment`
-                  : isGrade3Stage
-                    ? "Grade 3 / Year 4 Writing Assessment"
-                    : isGrade2Stage
-                      ? "Grade 2 / Year 3 Writing Assessment"
-                      : isGrade1Stage
-                        ? "Grade 1 / Year 2 Writing Assessment"
-                        : selectedStage === "FS1"
-                          ? "FS1 Writing Assessment"
-                          : selectedStage === "FS2 - KG1"
-                            ? "FS2 - KG1 Writing Assessment"
-                            : "KG2 / Year 1 Writing Assessment"}
-                {/* Two-part stages: I = 6 word pictures, II = picture & 4 questions */}
-                {isEarlyStage && (earlyWritingMode === "story" ? " II" : " I")}
+                {isGrade5Stage
+                  ? "Year 6 / Grade 5 Writing Assessment"
+                  : isGrade4Stage
+                    ? "Year 5 / Grade 4 Writing Assessment"
+                    : isGrade3Stage
+                      ? "Year 4 / Grade 3 Writing Assessment"
+                      : isGrade2Stage
+                        ? "Year 3 / Grade 2 Writing Assessment"
+                        : isGrade1Stage
+                          ? "Year 2 / Grade 1 Writing Assessment"
+                          : selectedStage === "FS1"
+                            ? "FS1 Writing Assessment"
+                            : selectedStage === "FS2 - KG1"
+                              ? "FS2 - KG1 Writing Assessment"
+                              : "Year 1 / KG2 Writing Assessment"}
+                {/* Two-part stages: II = picture & 4 questions */}
+                {isEarlyStage && earlyWritingMode === "story" && " II"}
               </h1>
               <p className="text-pink-100 text-sm max-w-2xl font-medium">
                 {isGrade5Stage
@@ -2818,15 +2766,8 @@ export default function PrimaryWritingAssessmentForm() {
                           />
                         </div>
 
-                        {/* Sheet Prompt & Letter Writing Input Boxes */}
+                        {/* Letter Writing Input Boxes */}
                         <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-4 text-center">
-                          <div className="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2">
-                            Assessment Sheet Prompt:{" "}
-                            <span className="font-mono text-slate-600 font-bold text-sm tracking-widest normal-case">
-                              {item.promptDisplay}
-                            </span>
-                          </div>
-
                           {/* Interactive Letter Slots */}
                           <div className="flex items-center justify-center gap-2">
                             {item.slots.map((slot, slotIdx) => {
@@ -2983,9 +2924,6 @@ export default function PrimaryWritingAssessmentForm() {
                             🌌 3-Picture Sci-Fi Story Stimulus · Grade 5 / Year 6
                           </span>
                         </div>
-                        <h3 className="text-xl font-black text-slate-900 tracking-tight">
-                          Desert Traveller, Black Hole & Ruined City
-                        </h3>
                         <p className="text-xs text-slate-500 font-medium">
                           Sit with the pupil in a calm, distraction-free space. Ask the pupil to write paragraphs / sentences for these pictures, using the questions to prompt.
                         </p>
@@ -3037,25 +2975,14 @@ export default function PrimaryWritingAssessmentForm() {
                       ].map((pic, idx) => (
                         <div
                           key={pic.title}
-                          className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all flex flex-col justify-between"
+                          className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all"
                         >
-                          <div>
-                            <div className="relative h-44 rounded-xl overflow-hidden mb-2 bg-slate-200 border border-slate-200">
-                              <img
-                                src={pic.img}
-                                alt={pic.alt}
-                                className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                              />
-                              <span className="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-xs">
-                                Picture {idx + 1}
-                              </span>
-                            </div>
-                            <div className="text-xs font-black text-slate-900">
-                              {pic.title}
-                            </div>
-                            <p className="text-[11px] text-slate-500 font-medium">
-                              {pic.desc}
-                            </p>
+                          <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                            <img
+                              src={pic.img}
+                              alt={pic.alt}
+                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                            />
                           </div>
                         </div>
                       ))}
@@ -3070,9 +2997,6 @@ export default function PrimaryWritingAssessmentForm() {
                             🚀 3-Picture Sci-Fi Narrative Stimulus · Grade 4 / Year 5
                           </span>
                         </div>
-                        <h3 className="text-xl font-black text-slate-900 tracking-tight">
-                          Neon Spaceship Corridor, Alien Metropolis & Planetary Astronauts
-                        </h3>
                         <p className="text-xs text-slate-500 font-medium">
                           Guide the pupil through the 3 sequential sci-fi pictures and transcribe their written responses. AI Assessment Conductor analyzes story structure, narrative sequence, vocabulary, and CEFR indicators.
                         </p>
@@ -3104,68 +3028,35 @@ export default function PrimaryWritingAssessmentForm() {
                     {/* 3 Creative Sci-Fi Story Pictures Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {/* Pic 1 */}
-                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all flex flex-col justify-between">
-                        <div>
-                          <div className="relative h-44 rounded-xl overflow-hidden mb-2 bg-slate-200 border border-slate-200">
-                            <img
-                              src={grade4WritingCorridor}
-                              alt="Astronaut in red suit walking down neon corridor"
-                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                            />
-                            <span className="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-xs">
-                              Picture 1
-                            </span>
-                          </div>
-                          <div className="text-xs font-black text-slate-900">
-                            Neon Spaceship Corridor
-                          </div>
-                          <p className="text-[11px] text-slate-500 font-medium">
-                            Astronaut in red suit, glowing corridor, futuristic station
-                          </p>
+                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
+                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                          <img
+                            src={grade4WritingCorridor}
+                            alt="Astronaut in red suit walking down neon corridor"
+                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          />
                         </div>
                       </div>
 
                       {/* Pic 2 */}
-                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all flex flex-col justify-between">
-                        <div>
-                          <div className="relative h-44 rounded-xl overflow-hidden mb-2 bg-slate-200 border border-slate-200">
-                            <img
-                              src={grade4WritingCity}
-                              alt="Futuristic alien city with glowing towers"
-                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                            />
-                            <span className="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-xs">
-                              Picture 2
-                            </span>
-                          </div>
-                          <div className="text-xs font-black text-slate-900">
-                            Alien Metropolis
-                          </div>
-                          <p className="text-[11px] text-slate-500 font-medium">
-                            Towering skyscrapers, neon metropolis, alien civilization
-                          </p>
+                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
+                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                          <img
+                            src={grade4WritingCity}
+                            alt="Futuristic alien city with glowing towers"
+                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          />
                         </div>
                       </div>
 
                       {/* Pic 3 */}
-                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all flex flex-col justify-between">
-                        <div>
-                          <div className="relative h-44 rounded-xl overflow-hidden mb-2 bg-slate-200 border border-slate-200">
-                            <img
-                              src={grade4WritingAstronauts}
-                              alt="Two astronauts holding hands on a vibrant alien world"
-                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                            />
-                            <span className="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-xs">
-                              Picture 3
-                            </span>
-                          </div>
-                          <div className="text-xs font-black text-slate-900">
-                            Planetary Explorers
-                          </div>
-                          <p className="text-[11px] text-slate-500 font-medium">
-                            Two astronauts holding hands, alien horizon, discovery
-                          </p>
+                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
+                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                          <img
+                            src={grade4WritingAstronauts}
+                            alt="Two astronauts holding hands on a vibrant alien world"
+                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          />
                         </div>
                       </div>
                     </div>
@@ -3180,10 +3071,6 @@ export default function PrimaryWritingAssessmentForm() {
                             Year 4
                           </span>
                         </div>
-                        <h3 className="text-xl font-black text-slate-900 tracking-tight">
-                          Spaceship in Space, Canyon Ruins & Knight Battling
-                          Dragon
-                        </h3>
                         <p className="text-xs text-slate-500 font-medium">
                           Guide the pupil through the 3 sequential pictures and
                           transcribe their written responses.
@@ -3216,71 +3103,35 @@ export default function PrimaryWritingAssessmentForm() {
                     {/* 3 Creative Story Pictures Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {/* Pic 1 */}
-                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all flex flex-col justify-between">
-                        <div>
-                          <div className="relative h-44 rounded-xl overflow-hidden mb-2 bg-slate-200 border border-slate-200">
-                            <img
-                              src={grade3WritingSpaceship}
-                              alt="Spaceship flying with glowing thrusters in deep space nebula"
-                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                            />
-                            <span className="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-xs">
-                              Picture 1
-                            </span>
-                          </div>
-                          <div className="text-xs font-black text-slate-900">
-                            Spaceship in Deep Space
-                          </div>
-                          <p className="text-[11px] text-slate-500 font-medium">
-                            Rocket, stars, galaxy, glowing thrusters, cosmic
-                            mission
-                          </p>
+                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
+                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                          <img
+                            src={grade3WritingSpaceship}
+                            alt="Spaceship flying with glowing thrusters in deep space nebula"
+                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          />
                         </div>
                       </div>
 
                       {/* Pic 2 */}
-                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all flex flex-col justify-between">
-                        <div>
-                          <div className="relative h-44 rounded-xl overflow-hidden mb-2 bg-slate-200 border border-slate-200">
-                            <img
-                              src={grade3WritingCanyonRuins}
-                              alt="Explorer gazing across vast desert canyon towards towering ancient ruins"
-                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                            />
-                            <span className="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-xs">
-                              Picture 2
-                            </span>
-                          </div>
-                          <div className="text-xs font-black text-slate-900">
-                            Desert Canyon Ruins
-                          </div>
-                          <p className="text-[11px] text-slate-500 font-medium">
-                            Explorer, pillars, sandstone rocks, mountains,
-                            clouds, discovering
-                          </p>
+                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
+                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                          <img
+                            src={grade3WritingCanyonRuins}
+                            alt="Explorer gazing across vast desert canyon towards towering ancient ruins"
+                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          />
                         </div>
                       </div>
 
                       {/* Pic 3 */}
-                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all flex flex-col justify-between">
-                        <div>
-                          <div className="relative h-44 rounded-xl overflow-hidden mb-2 bg-slate-200 border border-slate-200">
-                            <img
-                              src={grade3WritingKnightDragon}
-                              alt="Brave knight with sword and shield facing a giant horned dragon in a dark forest"
-                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                            />
-                            <span className="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-xs">
-                              Picture 3
-                            </span>
-                          </div>
-                          <div className="text-xs font-black text-slate-900">
-                            Knight & Dragon
-                          </div>
-                          <p className="text-[11px] text-slate-500 font-medium">
-                            Warrior, sword, shield, horned dragon beast, dark
-                            forest battle
-                          </p>
+                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
+                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                          <img
+                            src={grade3WritingKnightDragon}
+                            alt="Brave knight with sword and shield facing a giant horned dragon in a dark forest"
+                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          />
                         </div>
                       </div>
                     </div>
@@ -3296,9 +3147,6 @@ export default function PrimaryWritingAssessmentForm() {
                             Year 3
                           </span>
                         </div>
-                        <h3 className="text-xl font-black text-slate-900 tracking-tight">
-                          Rocky Mountain, Nature Valley & Campfire with Dragons
-                        </h3>
                         <p className="text-xs text-slate-500 font-medium">
                           Guide the pupil through the 3 sequential pictures and
                           transcribe their written responses.
@@ -3331,68 +3179,35 @@ export default function PrimaryWritingAssessmentForm() {
                     {/* 3 Adventure Pictures Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {/* Pic 1 */}
-                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all flex flex-col justify-between">
-                        <div>
-                          <div className="relative h-44 rounded-xl overflow-hidden mb-2 bg-slate-200 border border-slate-200">
-                            <img
-                              src={grade2WritingRockyMountain}
-                              alt="Rocky landscape with traveler walking towards mountain"
-                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                            />
-                            <span className="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-xs">
-                              Picture 1
-                            </span>
-                          </div>
-                          <div className="text-xs font-black text-slate-900">
-                            Rocky Landscape
-                          </div>
-                          <p className="text-[11px] text-slate-500 font-medium">
-                            Cliffs, mountains, path, stone, cave fortress
-                          </p>
+                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
+                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                          <img
+                            src={grade2WritingRockyMountain}
+                            alt="Rocky landscape with traveler walking towards mountain"
+                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          />
                         </div>
                       </div>
 
                       {/* Pic 2 */}
-                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all flex flex-col justify-between">
-                        <div>
-                          <div className="relative h-44 rounded-xl overflow-hidden mb-2 bg-slate-200 border border-slate-200">
-                            <img
-                              src={grade2WritingNatureValley}
-                              alt="Nature valley scene with red-cloaked explorer and eagle"
-                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                            />
-                            <span className="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-xs">
-                              Picture 2
-                            </span>
-                          </div>
-                          <div className="text-xs font-black text-slate-900">
-                            Nature Scene
-                          </div>
-                          <p className="text-[11px] text-slate-500 font-medium">
-                            Lush forest, hill, flying eagle, green valley, cloak
-                          </p>
+                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
+                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                          <img
+                            src={grade2WritingNatureValley}
+                            alt="Nature valley scene with red-cloaked explorer and eagle"
+                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          />
                         </div>
                       </div>
 
                       {/* Pic 3 */}
-                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all flex flex-col justify-between">
-                        <div>
-                          <div className="relative h-44 rounded-xl overflow-hidden mb-2 bg-slate-200 border border-slate-200">
-                            <img
-                              src={grade2WritingCampfireDragons}
-                              alt="Campfire with children, red dragon, and blue dragon"
-                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                            />
-                            <span className="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-xs">
-                              Picture 3
-                            </span>
-                          </div>
-                          <div className="text-xs font-black text-slate-900">
-                            Campfire with Dragons
-                          </div>
-                          <p className="text-[11px] text-slate-500 font-medium">
-                            Night, glowing fire, stars, friendly dragons
-                          </p>
+                      <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
+                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                          <img
+                            src={grade2WritingCampfireDragons}
+                            alt="Campfire with children, red dragon, and blue dragon"
+                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          />
                         </div>
                       </div>
                     </div>
@@ -3431,26 +3246,14 @@ export default function PrimaryWritingAssessmentForm() {
                         </svg>
                         Zoom
                       </button>
-                      <div className="absolute top-2 left-2 bg-purple-600/90 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">
-                        Prompt Picture
-                      </div>
                     </div>
 
                     <div className="space-y-3 flex-1">
-                      <div className="inline-flex items-center gap-2 bg-pink-100 text-pink-800 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full">
-                        <span>
-                          {isGrade1Stage
-                            ? "🛶 Two People Kayaking on River Rapids"
-                            : "⚽ Children Playing Football in Park"}
-                        </span>
-                      </div>
                       <h3 className="text-xl font-black text-slate-900 tracking-tight">
                         Visual Stimulus & Story Prompt
                       </h3>
                       <p className="text-sm text-slate-600 font-medium leading-relaxed">
-                        {isGrade1Stage
-                          ? "Present the picture of the two kayakers navigating the river rapids to the child and guide them through the 4 questions below. Type what the student writes or transcribes."
-                          : "Present the picture to the child and guide them through the 4 questions below. Type what the student writes or transcribes."}
+                        Present the picture to the child and guide them through the 4 questions below. Type what the student writes or transcribes.
                       </p>
                     </div>
                   </div>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import StudentPicker from '../components/StudentPicker';
 import SpeechAccentPicker from '../components/SpeechAccentPicker';
 import { studentLabel, studentYearClass } from '../utils/students';
-import StageSelector, { PRIMARY_STAGES } from '../components/StageSelector';
+import StageSelector, { PRIMARY_STAGES, formatYearFirstStage } from '../components/StageSelector';
 import { useNavigate, useSearchParams, useLocation, Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { assessmentAPI } from '../services/api';
@@ -664,31 +664,31 @@ const GRADE5_READING_RUBRIC = [
 const READING_RUBRIC_LEVELS = [
   {
     level: 'Pre-A1',
-    description: 'Recognises some sounds with support but cannot blend them into words. Relies on pictures or adult prompting. May repeat single sounds but does not read CVC words independently.',
+    description: 'Recognises some sounds with support but cannot blend them into words. Relies on pictures or adult prompting. May repeat single sounds but does not read CVC words independently. 1 / 6 correct or all incorrect.',
     badgeBg: 'bg-rose-100 text-rose-800 border-rose-200',
     activeBg: 'bg-rose-50 border-rose-400 text-rose-900',
   },
   {
     level: 'A1.0–A1.2',
-    description: 'Majority mistakes. Missing initial sound recognition. Cannot blend Phase 2 CVC words securely.',
+    description: 'Majority mistakes. Missing initial sound recognition. Cannot blend Phase 2 CVC words securely. 2/6 Correct.',
     badgeBg: 'bg-orange-100 text-orange-800 border-orange-200',
     activeBg: 'bg-orange-50 border-orange-400 text-orange-900',
   },
   {
     level: 'A2.0–A2.2',
-    description: 'Makes over 5 mistakes per line. Misses digraphs ("special friends") and Phase 2 sounds.',
+    description: 'Gets 3/6 correct per line. Knows many of the sounds but struggling to blend all the words.',
     badgeBg: 'bg-amber-100 text-amber-800 border-amber-200',
     activeBg: 'bg-amber-50 border-amber-400 text-amber-900',
   },
   {
     level: 'A2.3–B1.1',
-    description: 'Makes 3–4 mistakes per line. Mis-sounds Phase 1/2 graphemes. Insecure blending.',
+    description: 'Makes 4/ 6 correct. Mis-sounds Phase 1/2 graphemes. Insecure blending.',
     badgeBg: 'bg-blue-100 text-blue-800 border-blue-200',
     activeBg: 'bg-blue-50 border-blue-400 text-blue-900',
   },
   {
     level: 'B1.2–B1.3',
-    description: 'Makes 1–2 mistakes per line. Recognises Phase 1, 2, and some Phase 3 sounds. Developing fluency.',
+    description: 'Makes 5/6. Recognises Phase 2, and some Phase 3 sounds. Developing fluency.',
     badgeBg: 'bg-indigo-100 text-indigo-800 border-indigo-200',
     activeBg: 'bg-indigo-50 border-indigo-400 text-indigo-900',
   },
@@ -1258,7 +1258,7 @@ export default function PrimaryReadingAssessmentForm() {
                 </span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-black text-slate-900 mt-1">
-                {selectedStage} Reading Assessment
+                {formatYearFirstStage(selectedStage)} Reading Assessment
               </h1>
               <p className="text-slate-500 text-sm mt-2 max-w-2xl">
                 {isGrade5Stage

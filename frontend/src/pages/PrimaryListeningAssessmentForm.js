@@ -850,17 +850,17 @@ export default function PrimaryListeningAssessmentForm() {
     setLoading(true);
     const assessmentType =
       selectedStage === "Grade 5 / Year 6"
-        ? "Grade 5 / Year 6 Listening Assessment"
+        ? "Year 6 / Grade 5 Listening Assessment"
         : selectedStage === "Grade 4 / Year 5"
-        ? "Grade 4 / Year 5 Listening Assessment"
+        ? "Year 5 / Grade 4 Listening Assessment"
         : selectedStage === "Grade 3 / Year 4"
-        ? "Grade 3 / Year 4 Listening Assessment"
+        ? "Year 4 / Grade 3 Listening Assessment"
         : selectedStage === "Grade 2 / Year 3"
-          ? "Grade 2 / Year 3 Listening Assessment"
+          ? "Year 3 / Grade 2 Listening Assessment"
           : selectedStage === "Grade 1 / Year 2"
-            ? "Grade 1 / Year 2 Listening Assessment"
+            ? "Year 2 / Grade 1 Listening Assessment"
             : selectedStage === "KG2 / Year 1"
-              ? "KG2 / Year 1 Listening Assessment"
+              ? "Year 1 / KG2 Listening Assessment"
               : selectedStage === "FS2 - KG1"
                 ? "FS2 - KG1 Listening Assessment"
                 : "FS1 Listening Assessment";
@@ -955,7 +955,15 @@ export default function PrimaryListeningAssessmentForm() {
                 </span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-black text-slate-900 mt-1">
-                {selectedStage} Listening Assessment
+                {({
+                  "KG2 / Year 1": "Year 1 / KG2",
+                  "Grade 1 / Year 2": "Year 2 / Grade 1",
+                  "Grade 2 / Year 3": "Year 3 / Grade 2",
+                  "Grade 3 / Year 4": "Year 4 / Grade 3",
+                  "Grade 4 / Year 5": "Year 5 / Grade 4",
+                  "Grade 5 / Year 6": "Year 6 / Grade 5",
+                }[selectedStage] || selectedStage)}{" "}
+                Listening Assessment
               </h1>
               <p className="text-slate-500 text-sm mt-2 max-w-2xl">
                 {["Grade 3 / Year 4", "Grade 4 / Year 5", "Grade 5 / Year 6"].includes(selectedStage)
@@ -965,7 +973,7 @@ export default function PrimaryListeningAssessmentForm() {
                   : selectedStage === "Grade 1 / Year 2"
                     ? "One-to-one auditory and competent response evaluation for Grade 1 / Year 2 pupils with CEFR mapping and key words."
                     : selectedStage === "KG2 / Year 1"
-                      ? "One-to-one auditory and personal question evaluation for KG2 / Year 1 students with CEFR level mapping."
+                      ? "One-to-one auditory and personal question evaluation for Year 1 / KG2 students with CEFR level mapping."
                       : selectedStage === "FS2 - KG1"
                         ? "One-to-one auditory and comprehension evaluation for FS2 - KG1 pupils."
                         : "One-to-one early auditory evaluation for Foundation Stage 1 students."}

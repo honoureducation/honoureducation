@@ -1,6 +1,22 @@
 import React, { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
+const READING_ICON = (
+  <svg
+    className="w-5 h-5"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    strokeWidth={1.8}
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
+    />
+  </svg>
+);
+
 const OPTIONS = [
   {
     id: "fs1",
@@ -10,21 +26,7 @@ const OPTIONS = [
     desc: "6 CVC picture cards with sound blending, phonics decoding, and CEFR level scoring (Pre-A1 to B2–C1).",
     color: "bg-emerald-500",
     lightColor: "bg-emerald-50 text-emerald-500 border-emerald-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
-        />
-      </svg>
-    ),
+    icon: READING_ICON,
     route: "/assessment/fs1-reading",
   },
   {
@@ -35,171 +37,73 @@ const OPTIONS = [
     desc: "6 CVC picture stimulus cards with synthetic phonics decoding, blending errors, and teaching focus notes.",
     color: "bg-emerald-500",
     lightColor: "bg-emerald-50 text-emerald-500 border-emerald-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
-        />
-      </svg>
-    ),
+    icon: READING_ICON,
     route: "/assessment/fs2-reading",
   },
   {
     id: "kg2-year1",
     subtitle: "Stage 3 · Year 1",
-    title: "KG2 / Year 1 Reading Assessment",
-    tag: "KG2 · Year 1 · Age 5–6",
+    title: "Year 1 / KG2 Reading Assessment",
+    tag: "Year 1 · KG2 · Age 5–6",
     desc: "5 short reading passages with 1-minute oral reading timer, accuracy score (/10), fluency check, and CEFR level scoring.",
     color: "bg-emerald-500",
     lightColor: "bg-emerald-50 text-emerald-500 border-emerald-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M4.26 10.147a60.438 60.438 0 01-.491 6.347A48.62 48.62 0 0112 20.904a48.62 48.62 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.636 50.636 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0112 13.489a50.702 50.702 0 017.74-3.342"
-        />
-      </svg>
-    ),
+    icon: READING_ICON,
     route: "/assessment/kg2-reading",
   },
   {
     id: "grade1-year2",
     subtitle: "Stage 4 · Year 2",
-    title: "Grade 1 / Year 2 Reading Assessment",
-    tag: "Grade 1 · Year 2 · Age 6–7",
+    title: "Year 2 / Grade 1 Reading Assessment",
+    tag: "Year 2 · Grade 1 · Age 6–7",
     desc: "5 decodable reading passages, 1-minute timer, accuracy score (/10), fluency checks, and CEFR decoding levels.",
     color: "bg-emerald-500",
     lightColor: "bg-emerald-50 text-emerald-500 border-emerald-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
-        />
-      </svg>
-    ),
+    icon: READING_ICON,
     route: "/assessment/grade1-reading",
   },
   {
     id: "grade2-year3",
     subtitle: "Stage 5 · Year 3",
-    title: "Grade 2 / Year 3 Reading Assessment",
-    tag: "Grade 2 · Year 3 · Age 7–8",
+    title: "Year 3 / Grade 2 Reading Assessment",
+    tag: "Year 3 · Grade 2 · Age 7–8",
     desc: "4 decodable story passages (Lina & Sami), 30–40s timed oral reading, accuracy score (/10), fluency check, and CEFR decoding levels.",
     color: "bg-emerald-500",
     lightColor: "bg-emerald-50 text-emerald-500 border-emerald-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M4.26 10.147a60.438 60.438 0 01-.491 6.347A48.62 48.62 0 0112 20.904a48.62 48.62 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.636 50.636 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0112 13.489a50.702 50.702 0 017.74-3.342"
-        />
-      </svg>
-    ),
+    icon: READING_ICON,
     route: "/assessment/grade2-reading",
   },
   {
     id: "grade3-year4",
     subtitle: "Stage 6 · Year 4",
-    title: "Grade 3 / Year 4 Reading Assessment",
-    tag: "Grade 3 · Year 4 · Age 8–9",
+    title: "Year 4 / Grade 3 Reading Assessment",
+    tag: "Year 4 · Grade 3 · Age 8–9",
     desc: "5 decodable story passages (Mina & Rafi bakery story), 30–40s timed oral reading, accuracy score (/10), fluency check, and CEFR decoding levels.",
     color: "bg-emerald-500",
     lightColor: "bg-emerald-50 text-emerald-500 border-emerald-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
-        />
-      </svg>
-    ),
+    icon: READING_ICON,
     route: "/assessment/grade3-reading",
   },
   {
     id: "grade4-year5",
     subtitle: "Stage 7 · Year 5",
-    title: "Grade 4 / Year 5 Reading Assessment",
-    tag: "Grade 4 · Year 5 · Age 9–10",
+    title: "Year 5 / Grade 4 Reading Assessment",
+    tag: "Year 5 · Grade 4 · Age 9–10",
     desc: "The Blue Kite (Wind Day) story reading, 10–15s per line, accuracy error tracking (/100 words), fluency check, and CEFR decoding levels.",
     color: "bg-emerald-500",
     lightColor: "bg-emerald-50 text-emerald-500 border-emerald-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
-        />
-      </svg>
-    ),
+    icon: READING_ICON,
     route: "/assessment/grade4-reading",
   },
   {
     id: "grade5-year6",
     subtitle: "Stage 8 · Year 6",
-    title: "Grade 5 / Year 6 Reading Assessment",
-    tag: "Grade 5 · Year 6 · Age 10–11",
+    title: "Year 6 / Grade 5 Reading Assessment",
+    tag: "Year 6 · Grade 5 · Age 10–11",
     desc: "The Moonlight Market story reading (4 paragraphs), 20–30s per line, accuracy error tracking (/100 words), fluency check, and CEFR decoding levels.",
     color: "bg-emerald-500",
     lightColor: "bg-emerald-50 text-emerald-500 border-emerald-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
-        />
-      </svg>
-    ),
+    icon: READING_ICON,
     route: "/assessment/grade5-reading",
   },
 ];

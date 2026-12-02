@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import StudentPicker from '../components/StudentPicker';
 import { studentLabel, studentYearClass } from '../utils/students';
-import StageSelector from '../components/StageSelector';
+import StageSelector, { formatYearFirstStage } from '../components/StageSelector';
 import { useNavigate, useSearchParams, useLocation, Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { assessmentAPI } from '../services/api';
@@ -578,7 +578,7 @@ export default function PrimaryPhonicAssessmentForm() {
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight">
-                {selectedStage} Phonic Assessment
+                {formatYearFirstStage(selectedStage)} Phonic Assessment
               </h1>
               <p className="text-amber-100 text-sm max-w-2xl font-medium">
                 {isPhase45Stage

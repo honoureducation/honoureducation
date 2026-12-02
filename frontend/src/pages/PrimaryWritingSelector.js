@@ -1,6 +1,22 @@
 import React, { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
+const WRITING_ICON = (
+  <svg
+    className="w-5 h-5"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    strokeWidth={1.8}
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
+    />
+  </svg>
+);
+
 const OPTIONS = [
   {
     id: "fs1",
@@ -10,21 +26,7 @@ const OPTIONS = [
     desc: "6 CVC missing grapheme prompts (h _ _, d _ _, etc.), pencil grip, formation, and CEFR scoring.",
     color: "bg-pink-500",
     lightColor: "bg-pink-50 text-pink-500 border-pink-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
-        />
-      </svg>
-    ),
+    icon: WRITING_ICON,
     route: "/assessment/fs1-writing",
   },
   {
@@ -35,171 +37,73 @@ const OPTIONS = [
     desc: "Two parts: 6 word-writing prompts (s _ _, c _ _, b _ _ _, sh _ _, ca _ _) and a football-in-the-park picture story with 4 questions. CEFR writing rubric.",
     color: "bg-pink-500",
     lightColor: "bg-pink-50 text-pink-500 border-pink-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"
-        />
-      </svg>
-    ),
+    icon: WRITING_ICON,
     route: "/assessment/fs2-writing",
   },
   {
     id: "kg2-year1",
     subtitle: "Stage 3 · Year 1",
-    title: "KG2 / Year 1 Writing Assessment",
-    tag: "KG2 · Year 1 · Age 5–6",
+    title: "Year 1 / KG2 Writing Assessment",
+    tag: "Year 1 · KG2 · Age 5–6",
     desc: "Two parts: 6 word-writing prompts (s _ _, c _ _, b _ _ _, sh _ _, ca _ _) and a football-in-the-park picture story with 4 questions. CEFR Pre-A1 to B2–C1 rubric.",
     color: "bg-pink-500",
     lightColor: "bg-pink-50 text-pink-500 border-pink-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"
-        />
-      </svg>
-    ),
+    icon: WRITING_ICON,
     route: "/assessment/kg2-writing",
   },
   {
     id: "grade1-year2",
     subtitle: "Stage 4 · Year 2",
-    title: "Grade 1 / Year 2 Writing Assessment",
-    tag: "Grade 1 · Year 2 · Age 6–7",
+    title: "Year 2 / Grade 1 Writing Assessment",
+    tag: "Year 2 · Grade 1 · Age 6–7",
     desc: "Two parts: 6 word-writing prompts (s _ _, c _ _, b _ _ _, sh _ _, ca _ _) and a river-kayaking picture story with 4 questions. CEFR writing rubric.",
     color: "bg-pink-500",
     lightColor: "bg-pink-50 text-pink-500 border-pink-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
-        />
-      </svg>
-    ),
+    icon: WRITING_ICON,
     route: "/assessment/grade1-writing",
   },
   {
     id: "grade2-year3",
     subtitle: "Stage 5 · Year 3",
-    title: "Grade 2 / Year 3 Writing Assessment",
-    tag: "Grade 2 · Year 3 · Age 7–8",
+    title: "Year 3 / Grade 2 Writing Assessment",
+    tag: "Year 3 · Grade 2 · Age 7–8",
     desc: "3 fantasy story pictures (Rocky mountain, Nature valley, Campfire dragons) with 4 prompts, AI-assisted evaluation, and CEFR writing rubric.",
     color: "bg-pink-500",
     lightColor: "bg-pink-50 text-pink-500 border-pink-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
-        />
-      </svg>
-    ),
+    icon: WRITING_ICON,
     route: "/assessment/grade2-writing",
   },
   {
     id: "grade3-year4",
     subtitle: "Stage 6 · Year 4",
-    title: "Grade 3 / Year 4 Writing Assessment",
-    tag: "Grade 3 · Year 4 · Age 8–9",
-    desc: "Dual-mode: 3 sci-fi/fantasy adventure pictures (Spaceship, Canyon Ruins, Knight & Dragon) or 4 word-writing prompts (Moon, Star, Girl, Cube) with AI Conductor & CEFR rubric.",
+    title: "Year 4 / Grade 3 Writing Assessment",
+    tag: "Year 4 · Grade 3 · Age 8–9",
+    desc: "3 sci-fi/fantasy adventure pictures (Spaceship, Canyon Ruins, Knight & Dragon) with AI Conductor & CEFR rubric.",
     color: "bg-pink-500",
     lightColor: "bg-pink-50 text-pink-500 border-pink-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
-        />
-      </svg>
-    ),
+    icon: WRITING_ICON,
     route: "/assessment/grade3-writing",
   },
   {
     id: "grade4-year5",
     subtitle: "Stage 7 · Year 5",
-    title: "Grade 4 / Year 5 Writing Assessment",
-    tag: "Grade 4 · Year 5 · Age 9–10",
+    title: "Year 5 / Grade 4 Writing Assessment",
+    tag: "Year 5 · Grade 4 · Age 9–10",
     desc: "Sci-Fi Space & Alien Planet story prompts (Neon Corridor, Futuristic Alien City, Astronauts Exploring) with AI Conductor & CEFR rubric.",
     color: "bg-pink-500",
     lightColor: "bg-pink-50 text-pink-500 border-pink-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
-        />
-      </svg>
-    ),
+    icon: WRITING_ICON,
     route: "/assessment/grade4-writing",
   },
   {
     id: "grade5-year6",
     subtitle: "Stage 8 · Year 6",
-    title: "Grade 5 / Year 6 Writing Assessment",
-    tag: "Grade 5 · Year 6 · Age 10–11",
+    title: "Year 6 / Grade 5 Writing Assessment",
+    tag: "Year 6 · Grade 5 · Age 10–11",
     desc: "3-picture sci-fi story prompts (Desert Traveller, Black Hole, Ruined City) — who, what they are doing, and a written story — with AI Conductor & CEFR rubric.",
     color: "bg-pink-500",
     lightColor: "bg-pink-50 text-pink-500 border-pink-200",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
-        />
-      </svg>
-    ),
+    icon: WRITING_ICON,
     route: "/assessment/grade5-writing",
   },
 ];
