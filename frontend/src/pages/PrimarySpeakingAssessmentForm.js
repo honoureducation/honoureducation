@@ -21,13 +21,13 @@ import grade1SpeakingSheet from "../assets/grade1-year2-speaking-sheet.jpg";
 import grade1StoryImg from "../assets/grade1-speaking-story.jpg";
 import grade2SpeakingSheet from "../assets/grade2-year3-speaking-sheet.jpg";
 import grade2ClassroomStoryImg from "../assets/grade2-speaking-classroom.jpg";
-import grade2Pic1 from "../assets/grade2-speaking-pic1.jpg";
-import grade2Pic2 from "../assets/grade2-speaking-pic2.jpg";
-import grade2Pic3 from "../assets/grade2-speaking-pic3.jpg";
+import grade2Pic1 from "../assets/grade2-speaking-photo1.jpg";
+import grade2Pic2 from "../assets/grade2-speaking-photo2.jpg";
+import grade2Pic3 from "../assets/grade2-speaking-photo3.jpg";
 import grade3SpeakingSheet from "../assets/grade3-year4-speaking-sheet.png";
-import grade3SpeakingTable from "../assets/grade3-speaking-table.svg";
-import grade3SpeakingTablet from "../assets/grade3-speaking-tablet.svg";
-import grade3SpeakingRocket from "../assets/grade3-speaking-rocket.svg";
+import grade3SpeakingTable from "../assets/grade3-speaking-photo1.jpg";
+import grade3SpeakingTablet from "../assets/grade3-speaking-photo2.jpg";
+import grade3SpeakingRocket from "../assets/grade3-speaking-photo3.jpg";
 import grade4SpeakingSheet from "../assets/grade4-year5-speaking-sheet.jpg";
 import grade4SpeakingReef from "../assets/grade4-speaking-coral-reef-hd.jpg";
 import grade4SpeakingShark from "../assets/grade4-speaking-shark-kelp-hd.jpg";
@@ -627,6 +627,7 @@ export default function PrimarySpeakingAssessmentForm() {
 
   const handleStageSwitch = (newStage) => {
     setSelectedStage(newStage);
+    setActiveStoryPicIndex(0);
     setFormData((prev) => ({
       ...prev,
       yearGroupAndClass:
@@ -712,7 +713,22 @@ export default function PrimarySpeakingAssessmentForm() {
   const [usedKeywords] = useState([]);
   const [teacherGeneralComments, setTeacherGeneralComments] = useState("");
   const [showFullPicture, setShowFullPicture] = useState(false);
+  const [activeStoryPicIndex, setActiveStoryPicIndex] = useState(0);
   const [loading, setLoading] = useState(false);
+
+  const activeStoryPictures = isGrade3Stage
+    ? [
+        { src: grade3SpeakingTable, label: "Picture 1", alt: "Two people talking at a table" },
+        { src: grade3SpeakingTablet, label: "Picture 2", alt: "Child with headphones holding a tablet" },
+        { src: grade3SpeakingRocket, label: "Picture 3", alt: "Rocket launching into space" },
+      ]
+    : isGrade2Stage
+    ? [
+        { src: grade2Pic1, label: "Picture 1", alt: "Classroom Discussion" },
+        { src: grade2Pic2, label: "Picture 2", alt: "Girl at Board" },
+        { src: grade2Pic3, label: "Picture 3", alt: "Reading Circle" },
+      ]
+    : null;
 
   useEffect(() => {
     if (preSelectedTerm) {
@@ -966,20 +982,29 @@ export default function PrimarySpeakingAssessmentForm() {
                     />
                   ))}
                 </div>
-              ) : isGrade3Stage ? (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {[
-                    { src: grade3SpeakingTable, alt: "Two people talking at a table" },
-                    { src: grade3SpeakingTablet, alt: "Child with headphones holding a tablet" },
-                    { src: grade3SpeakingRocket, alt: "Rocket launching into space" },
-                  ].map((pic) => (
-                    <img
-                      key={pic.alt}
-                      src={pic.src}
-                      alt={pic.alt}
-                      className="w-full max-h-[60vh] object-contain rounded-2xl border bg-white"
-                    />
-                  ))}
+              ) : activeStoryPictures ? (
+                <div className="flex flex-col items-center gap-3">
+                  <div className="flex items-center justify-center gap-2">
+                    {activeStoryPictures.map((pic, idx) => (
+                      <button
+                        key={pic.label}
+                        type="button"
+                        onClick={() => setActiveStoryPicIndex(idx)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all ${
+                          activeStoryPicIndex === idx
+                            ? "bg-violet-600 text-white shadow-sm"
+                            : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                        }`}
+                      >
+                        {pic.label}
+                      </button>
+                    ))}
+                  </div>
+                  <img
+                    src={activeStoryPictures[activeStoryPicIndex].src}
+                    alt={activeStoryPictures[activeStoryPicIndex].alt}
+                    className="w-full max-h-[70vh] object-contain rounded-2xl border bg-slate-50"
+                  />
                 </div>
               ) : (
                 <img
@@ -1171,53 +1196,16 @@ export default function PrimarySpeakingAssessmentForm() {
                         />
                       </div>
                     </div>
-                  ) : isGrade3Stage ? (
-                    <div className="grid grid-cols-3 gap-1.5 p-2 bg-slate-50">
-                      <div className="flex flex-col items-center">
-                        <img
-                          src={grade3SpeakingTable}
-                          alt="Conversation at table"
-                          className="h-40 sm:h-48 w-full object-contain bg-white rounded-xl border border-slate-200 shadow-xs p-1"
-                        />
-                      </div>
-                      <div className="flex flex-col items-center">
-                        <img
-                          src={grade3SpeakingTablet}
-                          alt="Child with headphones and tablet"
-                          className="h-40 sm:h-48 w-full object-contain bg-white rounded-xl border border-slate-200 shadow-xs p-1"
-                        />
-                      </div>
-                      <div className="flex flex-col items-center">
-                        <img
-                          src={grade3SpeakingRocket}
-                          alt="Rocket launch into space"
-                          className="h-40 sm:h-48 w-full object-contain bg-white rounded-xl border border-slate-200 shadow-xs p-1"
-                        />
-                      </div>
-                    </div>
-                  ) : isGrade2Stage ? (
-                    <div className="grid grid-cols-3 gap-1.5 p-2 bg-slate-50">
-                      <div className="flex flex-col items-center">
-                        <img
-                          src={grade2Pic1}
-                          alt="Classroom Discussion"
-                          className="h-40 sm:h-48 w-full object-cover rounded-xl border border-slate-200 shadow-xs"
-                        />
-                      </div>
-                      <div className="flex flex-col items-center">
-                        <img
-                          src={grade2Pic2}
-                          alt="Girl at Board"
-                          className="h-40 sm:h-48 w-full object-cover rounded-xl border border-slate-200 shadow-xs"
-                        />
-                      </div>
-                      <div className="flex flex-col items-center">
-                        <img
-                          src={grade2Pic3}
-                          alt="Reading Circle"
-                          className="h-40 sm:h-48 w-full object-cover rounded-xl border border-slate-200 shadow-xs"
-                        />
-                      </div>
+                  ) : activeStoryPictures ? (
+                    <div className="relative bg-slate-50">
+                      <img
+                        src={activeStoryPictures[activeStoryPicIndex].src}
+                        alt={activeStoryPictures[activeStoryPicIndex].alt}
+                        className="w-full h-64 sm:h-72 object-cover object-center"
+                      />
+                      <span className="absolute top-2.5 left-2.5 bg-slate-900/75 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg backdrop-blur-xs">
+                        {activeStoryPictures[activeStoryPicIndex].label} of {activeStoryPictures.length}
+                      </span>
                     </div>
                   ) : (
                     <img
@@ -1232,6 +1220,49 @@ export default function PrimarySpeakingAssessmentForm() {
                     </span>
                   </div>
                 </div>
+
+                {activeStoryPictures && (
+                  <div className="mt-3 flex items-center justify-center gap-2 w-full">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveStoryPicIndex((prev) =>
+                          prev === 0 ? activeStoryPictures.length - 1 : prev - 1
+                        )
+                      }
+                      className="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-extrabold"
+                      title="Previous picture"
+                    >
+                      ←
+                    </button>
+                    {activeStoryPictures.map((pic, idx) => (
+                      <button
+                        key={pic.label}
+                        type="button"
+                        onClick={() => setActiveStoryPicIndex(idx)}
+                        className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-extrabold transition-all ${
+                          activeStoryPicIndex === idx
+                            ? "bg-violet-600 text-white shadow-sm shadow-violet-600/25"
+                            : "bg-white border border-slate-200 text-slate-700 hover:bg-violet-50 hover:border-violet-200"
+                        }`}
+                      >
+                        {pic.label}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveStoryPicIndex((prev) =>
+                          prev === activeStoryPictures.length - 1 ? 0 : prev + 1
+                        )
+                      }
+                      className="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-extrabold"
+                      title="Next picture"
+                    >
+                      →
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           </div>
