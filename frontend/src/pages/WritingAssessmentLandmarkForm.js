@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import StudentDetailsCard from '../components/StudentDetailsCard';
+import PrintAssessmentButton from '../components/PrintAssessmentButton';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { assessmentAPI } from '../services/api';
@@ -174,8 +175,13 @@ export default function WritingAssessmentLandmarkForm() {
 
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Writing Assessment Score</h1>
-          <p className="text-gray-600 mb-4 font-medium uppercase tracking-wider text-xs">Year 10-13 / Grade 9-12</p>
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h1 className="text-4xl font-bold text-gray-900 mb-2">Writing Assessment Score</h1>
+              <p className="text-gray-600 mb-4 font-medium uppercase tracking-wider text-xs">Year 10-13 / Grade 9-12</p>
+            </div>
+            <PrintAssessmentButton iconClassName="text-blue-600" />
+          </div>
           <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded space-y-2">
             <p className="text-sm text-gray-700"><strong>Instructions for assessor:</strong></p>
             <ul className="text-sm text-gray-700 space-y-1 ml-4">

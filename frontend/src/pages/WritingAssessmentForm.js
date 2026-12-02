@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import StudentDetailsCard from '../components/StudentDetailsCard';
+import PrintAssessmentButton from '../components/PrintAssessmentButton';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { assessmentAPI } from '../services/api';
@@ -144,11 +145,14 @@ export default function WritingAssessmentForm() {
               <h1 className="page-title">Writing Assessment</h1>
               <p className="page-subtitle">Year 7–9 · Grade 6–8 · A–E Scoring</p>
             </div>
-            {score && (
-              <span className={`badge text-sm px-3 py-1.5 border ${LEVEL_COLORS[score]}`}>
-                Level {score}
-              </span>
-            )}
+            <div className="flex items-center gap-3">
+              <PrintAssessmentButton iconClassName="text-indigo-600" />
+              {score && (
+                <span className={`badge text-sm px-3 py-1.5 border ${LEVEL_COLORS[score]}`}>
+                  Level {score}
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </div>

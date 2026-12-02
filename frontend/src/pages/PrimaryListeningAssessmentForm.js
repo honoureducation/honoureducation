@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import StudentPicker from "../components/StudentPicker";
+import PrintAssessmentButton from "../components/PrintAssessmentButton";
 import { studentLabel, studentYearClass } from "../utils/students";
 import StageSelector, { PRIMARY_STAGES } from '../components/StageSelector';
 import {
@@ -981,6 +982,7 @@ export default function PrimaryListeningAssessmentForm() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 self-start md:self-auto">
+              <PrintAssessmentButton iconClassName="text-cyan-600" />
 
               {/* Live Score Floating Badge */}
               <div className="bg-cyan-50 border-2 border-cyan-200 rounded-2xl p-4 flex items-center gap-4 shadow-xs">

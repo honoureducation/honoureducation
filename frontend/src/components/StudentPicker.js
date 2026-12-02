@@ -98,7 +98,7 @@ export default function StudentPicker({ tier, value = '', onSelect }) {
   const registerLink = `/students?return=${encodeURIComponent(location.pathname + location.search)}`;
 
   return (
-    <div ref={boxRef} className="mb-5">
+    <div ref={boxRef} className="mb-5 print:hidden">
       <div className="flex items-center justify-between gap-2 mb-1.5">
         <label className="text-xs font-extrabold text-slate-700">
           Select Student <span className="text-slate-400 font-semibold">(registered students)</span>

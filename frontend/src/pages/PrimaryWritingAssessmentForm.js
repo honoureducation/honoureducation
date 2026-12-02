@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import StudentPicker from "../components/StudentPicker";
+import PrintAssessmentButton from "../components/PrintAssessmentButton";
 import ReadAloudButton from "../components/ReadAloudButton";
 import { studentLabel, studentYearClass } from "../utils/students";
 import StageSelector, { PRIMARY_STAGES } from '../components/StageSelector';
@@ -2547,7 +2548,7 @@ export default function PrimaryWritingAssessmentForm() {
                           : "Evaluate picture prompt story writing, vocabulary elicitation, and CEFR Pre-A1 to B2–C1 assessment."}
               </p>
             </div>
-
+            <PrintAssessmentButton iconClassName="text-pink-600" className="self-start md:self-auto" />
           </div>
         </div>
 

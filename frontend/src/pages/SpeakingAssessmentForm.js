@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import StudentDetailsCard from '../components/StudentDetailsCard';
+import PrintAssessmentButton from '../components/PrintAssessmentButton';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { assessmentAPI } from '../services/api';
@@ -215,14 +216,17 @@ export default function SpeakingAssessmentForm() {
               <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Speaking Assessment</h1>
               <p className="text-slate-500 text-sm mt-1 font-medium uppercase tracking-wider">Year 7-9 / Grade 6-8</p>
             </div>
-            {cefrLevel && (
-              <div className="flex flex-col items-end">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Current CEFR</span>
-                <span className="px-4 py-1.5 bg-purple-50 text-purple-700 border border-purple-200 rounded-full font-bold text-lg">
-                  Level {cefrLevel}
-                </span>
-              </div>
-            )}
+            <div className="flex items-center gap-3">
+              <PrintAssessmentButton iconClassName="text-purple-600" />
+              {cefrLevel && (
+                <div className="flex flex-col items-end">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Current CEFR</span>
+                  <span className="px-4 py-1.5 bg-purple-50 text-purple-700 border border-purple-200 rounded-full font-bold text-lg">
+                    Level {cefrLevel}
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>

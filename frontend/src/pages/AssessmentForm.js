@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import StudentPicker from '../components/StudentPicker';
+import PrintAssessmentButton from '../components/PrintAssessmentButton';
 import { studentLabel, studentYearClass } from '../utils/students';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -112,9 +113,12 @@ export default function AssessmentForm() {
         </nav>
 
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Secondary EAL & ELL Teacher Assessment</h1>
-          <p className="text-gray-600 font-medium uppercase tracking-wider text-xs">Inclusion Team Assessment Form</p>
+        <div className="mb-8 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-4xl font-bold text-gray-900 mb-2">Secondary EAL & ELL Teacher Assessment</h1>
+            <p className="text-gray-600 font-medium uppercase tracking-wider text-xs">Inclusion Team Assessment Form</p>
+          </div>
+          <PrintAssessmentButton iconClassName="text-blue-600" />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-8">

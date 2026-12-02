@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import StudentDetailsCard from '../components/StudentDetailsCard';
+import PrintAssessmentButton from '../components/PrintAssessmentButton';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { assessmentAPI } from '../services/api';
@@ -112,9 +113,12 @@ export default function WritingAssessmentSeniorStudentSheet() {
         </nav>
 
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-1">Writing Assessment</h1>
-          <p className="text-gray-600 mb-6 font-medium uppercase tracking-wider text-xs">Year 10–13 / Grade 9–12</p>
+        <div className="mb-8 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-4xl font-bold text-gray-900 mb-1">Writing Assessment</h1>
+            <p className="text-gray-600 mb-6 font-medium uppercase tracking-wider text-xs">Year 10–13 / Grade 9–12</p>
+          </div>
+          <PrintAssessmentButton iconClassName="text-blue-600" />
         </div>
 
 

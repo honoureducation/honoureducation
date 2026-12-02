@@ -320,3 +320,48 @@ body {
   line-height: 32px;
   padding-top: 8px;
 }
+
+/* ─── A4 Print Layout ─────────────────────────────────────── */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    padding: 8mm 10mm !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    zoom: 0.72;
+  }
+
+  nav, header, footer, aside, .no-print, .breadcrumb, button[type="submit"], audio {
+    display: none !important;
+  }
+
+  /* Pen-and-paper friendly inputs & writing spaces */
+  input, select, textarea {
+    background: #ffffff !important;
+    border: 1px solid #94a3b8 !important;
+    box-shadow: none !important;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: transparent !important;
+  }
+
+  textarea {
+    min-height: 54px !important;
+  }
+
+  select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  img {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

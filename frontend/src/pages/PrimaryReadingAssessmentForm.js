@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import StudentPicker from '../components/StudentPicker';
+import PrintAssessmentButton from '../components/PrintAssessmentButton';
 import SpeechAccentPicker from '../components/SpeechAccentPicker';
 import { studentLabel, studentYearClass } from '../utils/students';
 import StageSelector, { PRIMARY_STAGES, formatYearFirstStage } from '../components/StageSelector';
@@ -1277,8 +1278,11 @@ export default function PrimaryReadingAssessmentForm() {
               </p>
             </div>
 
-            {/* Evaluated Level Box */}
-            <div className="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-center gap-4 self-start md:self-auto shadow-xs">
+            <div className="flex flex-col sm:flex-row items-center gap-4 self-start md:self-auto">
+              <PrintAssessmentButton iconClassName="text-emerald-600" />
+
+              {/* Evaluated Level Box */}
+              <div className="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-center gap-4 shadow-xs">
               <div>
                 <span className="text-[10px] font-black text-emerald-700 uppercase tracking-wider block">
                   Evaluated Level
@@ -1293,6 +1297,7 @@ export default function PrimaryReadingAssessmentForm() {
                     ✨ Auto-scored · {readingAgg.accuracy}% accuracy
                   </span>
                 )}
+              </div>
               </div>
             </div>
           </div>

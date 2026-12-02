@@ -405,7 +405,7 @@ export default function AIAssistantConductor({
 
 
   return (
-    <div className="bg-white p-6 rounded-2xl border-4 border-indigo-50 shadow-sm mb-8 relative overflow-hidden">
+    <div className="print:hidden bg-white p-6 rounded-2xl border-4 border-indigo-50 shadow-sm mb-8 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none" />
 
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6 relative">

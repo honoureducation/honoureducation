@@ -91,12 +91,12 @@ export default function StageSelector({
   }, []);
 
   return (
-    <div ref={containerRef} className="bg-white rounded-2xl border border-slate-200 shadow-xs p-3 sm:p-4">
+    <div ref={containerRef} className="print:hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-3 sm:p-4">
       <div className="flex items-center justify-between gap-2 mb-3 px-1">
         <span className="text-[11px] font-black uppercase tracking-wider text-slate-500">
           Select year group
         </span>
-        <span className={`text-xs font-bold ${t.accent}`}>{formatYearFirstStage(value)}</span>
+        <span className={`text-xs font-bold ${t.accent}`}>{value}</span>
       </div>
       <div
         role="radiogroup"
@@ -124,11 +124,10 @@ export default function StageSelector({
                   }
                 }}
                 title={stage}
-                className={`w-full h-full flex flex-col items-center justify-center text-center px-2 py-2.5 rounded-xl border transition-all duration-150 focus:outline-none focus-visible:ring-4 ${t.ring} ${
-                  active
-                    ? t.active
-                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-white hover:border-slate-300 hover:shadow-xs'
-                }`}
+                className={`w-full h-full flex flex-col items-center justify-center text-center px-2 py-2.5 rounded-xl border transition-all duration-150 focus:outline-none focus-visible:ring-4 ${t.ring} ${active
+                  ? t.active
+                  : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-white hover:border-slate-300 hover:shadow-xs'
+                  }`}
               >
                 {/* Year on top, grade / stage underneath — same bold font and size */}
                 {meta.sub && (
@@ -170,11 +169,10 @@ export default function StageSelector({
                           sub.onChange(opt.key);
                           setOpenStage(null);
                         }}
-                        className={`w-full text-left px-3 py-2 text-xs font-bold flex items-center justify-between gap-2 transition-colors ${
-                          isSelected
-                            ? 'bg-pink-50 text-pink-700'
-                            : 'text-slate-700 hover:bg-slate-50'
-                        }`}
+                        className={`w-full text-left px-3 py-2 text-xs font-bold flex items-center justify-between gap-2 transition-colors ${isSelected
+                          ? 'bg-pink-50 text-pink-700'
+                          : 'text-slate-700 hover:bg-slate-50'
+                          }`}
                       >
                         <span>{opt.label}</span>
                         {isSelected && (

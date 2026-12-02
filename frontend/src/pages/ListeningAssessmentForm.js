@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import StudentDetailsCard from '../components/StudentDetailsCard';
+import PrintAssessmentButton from '../components/PrintAssessmentButton';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { assessmentAPI } from '../services/api';
@@ -153,11 +154,14 @@ export default function ListeningAssessmentForm() {
               <h1 className="page-title">Listening Assessment Part 1</h1>
               <p className="page-subtitle">Year 7–13 · Grade 6–12 · Max score: 26</p>
             </div>
-            {cefrLevel && (
-              <span className={`badge text-sm px-3 py-1.5 border ${CEFR_COLORS[cefrLevel]}`}>
-                CEFR {cefrLevel}
-              </span>
-            )}
+            <div className="flex items-center gap-3">
+              <PrintAssessmentButton iconClassName="text-blue-600" />
+              {cefrLevel && (
+                <span className={`badge text-sm px-3 py-1.5 border ${CEFR_COLORS[cefrLevel]}`}>
+                  CEFR {cefrLevel}
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import StudentPicker from "../components/StudentPicker";
+import PrintAssessmentButton from "../components/PrintAssessmentButton";
 import { studentLabel, studentYearClass } from "../utils/students";
 import StageSelector, { PRIMARY_STAGES, formatYearFirstStage } from '../components/StageSelector';
 import { speakingAutoLevel } from '../utils/speakingAutoLevel';
@@ -845,10 +846,10 @@ export default function PrimarySpeakingAssessmentForm() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto space-y-8">
+    <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8 print:min-h-0 print:bg-white print:py-0 print:px-0">
+      <div className="max-w-5xl mx-auto space-y-8 print:max-w-none print:space-y-4">
         {/* Navigation Breadcrumb & Stage Switcher */}
-        <div className="space-y-4">
+        <div className="space-y-4 print:hidden">
           <Link
             to="/assessments?tier=primary"
             className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-800 transition-colors"
@@ -878,7 +879,7 @@ export default function PrimarySpeakingAssessmentForm() {
         </div>
 
         {/* Title Header Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs relative overflow-hidden">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 print:p-5 border border-slate-200 shadow-xs print:shadow-none print:break-inside-avoid relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-violet-500 via-purple-500 to-indigo-600" />
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -913,6 +914,7 @@ export default function PrimarySpeakingAssessmentForm() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 self-start md:self-auto">
+              <PrintAssessmentButton iconClassName="text-violet-600" />
 
               {/* Selected Level Badge */}
               <div className="bg-violet-50 border-2 border-violet-200 rounded-2xl p-4 flex items-center gap-4 shadow-xs">
@@ -1018,9 +1020,9 @@ export default function PrimarySpeakingAssessmentForm() {
         )}
 
         {/* Assessment Form */}
-        <form onSubmit={handleSubmit} className="space-y-8">
+        <form onSubmit={handleSubmit} className="space-y-8 print:space-y-3">
           {/* Student & Assessment Details */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 print:p-4 border border-slate-200 shadow-xs print:shadow-none">
             <h2 className="text-base font-black text-slate-900 mb-6 flex items-center gap-2">
               <span className="w-7 h-7 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center text-xs font-extrabold">
                 1
@@ -1028,19 +1030,21 @@ export default function PrimarySpeakingAssessmentForm() {
               Student & Assessment Details
             </h2>
 
-            <StudentPicker
-              tier="primary"
-              value={formData.studentName}
-              onSelect={(s) => {
-                if (['FS1', 'FS2 - KG1', 'KG2 / Year 1', 'Grade 1 / Year 2', 'Grade 2 / Year 3', 'Grade 3 / Year 4', 'Grade 4 / Year 5', 'Grade 5 / Year 6'].includes(s.yearGroup)) handleStageSwitch(s.yearGroup);
-                setFormData((p) => ({
-                  ...p,
-                  studentName: studentLabel(s),
-                  yearGroupAndClass: studentYearClass(s),
-                }));
-              }}
-            />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="print:hidden">
+              <StudentPicker
+                tier="primary"
+                value={formData.studentName}
+                onSelect={(s) => {
+                  if (['FS1', 'FS2 - KG1', 'KG2 / Year 1', 'Grade 1 / Year 2', 'Grade 2 / Year 3', 'Grade 3 / Year 4', 'Grade 4 / Year 5', 'Grade 5 / Year 6'].includes(s.yearGroup)) handleStageSwitch(s.yearGroup);
+                  setFormData((p) => ({
+                    ...p,
+                    studentName: studentLabel(s),
+                    yearGroupAndClass: studentYearClass(s),
+                  }));
+                }}
+              />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 print:grid-cols-4 gap-4 print:gap-2">
               <div>
                 <label className="block text-xs font-extrabold text-slate-700 mb-1.5">
                   Student Name <span className="text-rose-500">*</span>
@@ -1104,10 +1108,10 @@ export default function PrimarySpeakingAssessmentForm() {
           </div>
 
           {/* Picture Prompt & Instructions Box (Exact purple border from source image) */}
-          <div className="mt-8 border-3 border-violet-500 rounded-3xl p-5 sm:p-6 bg-slate-50/60 shadow-xs">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="mt-8 border-3 border-violet-500 rounded-3xl p-5 sm:p-6 bg-slate-50/60 shadow-xs print:break-inside-avoid">
+            <div className="grid grid-cols-1 lg:grid-cols-12 print:grid-cols-12 gap-6 items-center">
               {/* Left Column: Instructions and Questions */}
-              <div className="lg:col-span-7 space-y-5">
+              <div className="lg:col-span-7 print:col-span-7 space-y-5">
                 <div>
                   <h3 className="text-xs font-black uppercase tracking-wider text-violet-900 flex items-center gap-2 mb-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-violet-600"></span>
@@ -1161,7 +1165,7 @@ export default function PrimarySpeakingAssessmentForm() {
               </div>
 
               {/* Right Column: Photo Prompt */}
-              <div className="lg:col-span-5 flex flex-col items-center">
+              <div className="lg:col-span-5 print:col-span-5 flex flex-col items-center">
                 <div
                   onClick={() => setShowFullPicture(!showFullPicture)}
                   className="cursor-pointer group relative rounded-2xl overflow-hidden border-2 border-violet-300 shadow-md bg-white transition-all hover:scale-102 hover:shadow-xl w-full"
@@ -1214,7 +1218,7 @@ export default function PrimarySpeakingAssessmentForm() {
                       className={`w-full ${isGrade1Stage ? 'h-64 sm:h-72 object-contain bg-slate-100 p-1' : 'h-56 sm:h-64 object-cover'} object-center`}
                     />
                   )}
-                  <div className="absolute inset-0 bg-violet-900/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <div className="absolute inset-0 bg-violet-900/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center print:hidden">
                     <span className="bg-white/90 text-violet-900 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-md">
                       🔍 Tap to Zoom Prompt
                     </span>
@@ -1222,7 +1226,7 @@ export default function PrimarySpeakingAssessmentForm() {
                 </div>
 
                 {activeStoryPictures && (
-                  <div className="mt-3 flex items-center justify-center gap-2 w-full">
+                  <div className="mt-3 flex items-center justify-center gap-2 w-full print:hidden">
                     <button
                       type="button"
                       onClick={() =>
@@ -1268,7 +1272,7 @@ export default function PrimarySpeakingAssessmentForm() {
           </div>
 
           {/* Student Verbal Responses Logging (Optional notes per question) */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 print:p-5 border border-slate-200 shadow-xs print:shadow-none print:break-inside-avoid">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
                 <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
@@ -1315,7 +1319,7 @@ export default function PrimarySpeakingAssessmentForm() {
           </div>
 
           {/* CEFR Level Rubric Selection (100% exact copy of image 1) */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 print:p-5 border border-slate-200 shadow-xs print:shadow-none print:break-inside-avoid space-y-6 print:space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
@@ -1431,7 +1435,7 @@ export default function PrimarySpeakingAssessmentForm() {
           </div>
 
           {/* Submission Bar */}
-          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="print:hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-xs text-slate-500 font-medium">
               {selectedLevel ? (
                 <span>

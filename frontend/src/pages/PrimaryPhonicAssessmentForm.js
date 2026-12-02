@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import StudentPicker from '../components/StudentPicker';
+import PrintAssessmentButton from '../components/PrintAssessmentButton';
 import { studentLabel, studentYearClass } from '../utils/students';
 import StageSelector, { formatYearFirstStage } from '../components/StageSelector';
 import { useNavigate, useSearchParams, useLocation, Link } from 'react-router-dom';
@@ -586,7 +587,7 @@ export default function PrimaryPhonicAssessmentForm() {
                   : `Systematic synthetic phonics evaluation covering letter-sound correspondence, consonant and vowel digraphs, CVC blending, and CEFR decoding levels for ${selectedStage}.`}
               </p>
             </div>
-
+            <PrintAssessmentButton iconClassName="text-amber-600" className="self-start md:self-auto" />
           </div>
         </div>
 
