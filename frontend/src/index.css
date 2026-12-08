@@ -321,23 +321,61 @@ body {
   padding-top: 8px;
 }
 
-/* ─── A4 Print Layout ─────────────────────────────────────── */
+/* ─── A4 Print Layout (compact, max 2 pages) ──────────────── */
 @page {
   size: A4 portrait;
-  margin: 0;
+  margin: 6mm 7mm;
 }
 
 @media print {
   html, body {
     background: #ffffff !important;
-    padding: 8mm 10mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-    zoom: 0.72;
+    zoom: 0.62;
   }
 
   nav, header, footer, aside, .no-print, .breadcrumb, button[type="submit"], audio {
     display: none !important;
+  }
+
+  /* Compact spacing so assessments fit cleanly within 2 A4 pages */
+  .min-h-screen {
+    min-height: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .py-8, .py-6 {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .p-8, .p-6 {
+    padding: 0.65rem !important;
+  }
+
+  .mb-8, .mb-6 {
+    margin-bottom: 0.5rem !important;
+  }
+
+  .space-y-8 > :not([hidden]) ~ :not([hidden]),
+  .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.5rem !important;
+  }
+
+  .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.35rem !important;
+  }
+
+  .gap-8, .gap-6 {
+    gap: 0.5rem !important;
+  }
+
+  .info-banner {
+    padding: 0.45rem 0.75rem !important;
+    font-size: 0.75rem !important;
   }
 
   /* Pen-and-paper friendly inputs & writing spaces */
@@ -352,7 +390,7 @@ body {
   }
 
   textarea {
-    min-height: 54px !important;
+    min-height: 32px !important;
   }
 
   select {
@@ -361,6 +399,8 @@ body {
   }
 
   img {
+    max-height: 150px !important;
+    width: auto !important;
     break-inside: avoid;
     page-break-inside: avoid;
   }

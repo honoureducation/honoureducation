@@ -67,7 +67,7 @@ export default function VoiceSelector({ className = "", compact = false }) {
 
   return (
     <div
-      className={`inline-flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 p-2 sm:p-2.5 bg-white border border-slate-200/90 rounded-2xl shadow-xs ${className}`}
+      className={`print:hidden inline-flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 p-2 sm:p-2.5 bg-white border border-slate-200/90 rounded-2xl shadow-xs ${className}`}
     >
       {/* Label and Badge */}
       <div className="flex items-center gap-2 pl-1">

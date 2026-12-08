@@ -34,6 +34,7 @@ const NAV_LINKS = [
     )
   },
   { to: '/learn', label: 'Courses' },
+  { to: '/resources', label: 'Resources' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -109,8 +110,8 @@ export default function Navbar() {
           : 'bg-slate-900 border-b border-transparent'
         }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-3 h-16">
 
           {/* Brand */}
           <Link to={user ? getDashboardRoute() : "/"} className="flex items-center gap-2.5 group shrink-0 min-w-0">
@@ -124,12 +125,12 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-0.5 mx-2 xl:mx-4 min-w-0">
+          <div className="hidden lg:flex flex-1 items-center justify-center gap-0.5 mx-1 xl:mx-2 min-w-0">
             {visibleNavLinks.map(({ to, label, icon }) => (
               <Link
                 key={to}
                 to={to}
-                className={`px-2.5 xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5 group ${isActive(to)
+                className={`px-2 xl:px-2.5 2xl:px-3 py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5 group ${isActive(to)
                     ? 'bg-blue-600/10 text-blue-400 border border-blue-500/20'
                     : 'text-slate-400 hover:text-white hover:bg-slate-800'
                   }`}
@@ -230,9 +231,9 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Mobile hamburger */}
+          {/* Mobile / tablet hamburger */}
           <button
-            className="lg:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="lg:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >

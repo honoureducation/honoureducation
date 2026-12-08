@@ -13,7 +13,7 @@ export default function SpeechAccentPicker({ className = '' }) {
 
   return (
     <label
-      className={`inline-flex items-center gap-2 text-xs font-bold text-slate-600 ${className}`}
+      className={`print:hidden inline-flex items-center gap-2 text-xs font-bold text-slate-600 ${className}`}
       title="Choose the accent closest to how your pupils speak — the microphone hears them more accurately"
     >
       <span className="whitespace-nowrap">🎙️ Pupil accent</span>

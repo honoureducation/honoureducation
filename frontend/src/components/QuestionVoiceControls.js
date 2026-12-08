@@ -51,7 +51,7 @@ export default function QuestionVoiceControls({
 
   return (
     <div className="mt-3 space-y-2.5">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="print:hidden flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={readQuestion}

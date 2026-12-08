@@ -38,7 +38,7 @@ export default function ReadAloudButton({ text, label = 'Read Question', classNa
       type="button"
       onClick={speak}
       title={speaking ? 'Stop' : `${label} aloud`}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider border transition-all shrink-0 ${
+      className={`print:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider border transition-all shrink-0 ${
         speaking
           ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
           : 'bg-white text-indigo-600 border-indigo-200 hover:bg-indigo-50 hover:border-indigo-300'
