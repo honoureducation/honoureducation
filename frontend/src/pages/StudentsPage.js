@@ -10,6 +10,7 @@ import {
   getSelectedStudent,
   setSelectedStudent,
 } from '../utils/students';
+import StudentNextStepsModal from '../components/StudentNextStepsModal';
 
 const EMPTY_FORM = { fullName: '', studentId: '', yearGroup: '', class: '', email: '' };
 
@@ -118,6 +119,7 @@ export default function StudentsPage() {
   const [importing, setImporting] = useState(false);
   const [search, setSearch] = useState('');
   const [tierFilter, setTierFilter] = useState('all');
+  const [nextStepsStudent, setNextStepsStudent] = useState(null);
 
   const load = async () => {
     try {
@@ -238,7 +240,10 @@ export default function StudentsPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto space-y-6">
+      {nextStepsStudent && (
+        <StudentNextStepsModal student={nextStepsStudent} onClose={() => setNextStepsStudent(null)} />
+      )}
+      <div className={`max-w-6xl mx-auto space-y-6 ${nextStepsStudent ? 'print:hidden' : ''}`}>
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
@@ -451,14 +456,38 @@ export default function StudentsPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {visible.map((s) => (
+                  {visible.map((s) => {
+                    const isSecondary = (s.tier || tierForYearGroup(s.yearGroup)) === 'secondary';
+                    return (
                     <tr key={s._id} className="hover:bg-slate-50/60">
-                      <td className="px-5 py-3 font-bold text-slate-900">{studentLabel(s)}</td>
+                      <td className="px-5 py-3 font-bold text-slate-900">
+                        {isSecondary ? (
+                          <button
+                            type="button"
+                            onClick={() => setNextStepsStudent(s)}
+                            className="text-left text-indigo-700 hover:underline"
+                            title="View CEFR levels and next steps"
+                          >
+                            {studentLabel(s)}
+                          </button>
+                        ) : (
+                          studentLabel(s)
+                        )}
+                      </td>
                       <td className="px-5 py-3 text-slate-500">{s.studentId}</td>
                       <td className="px-5 py-3 text-slate-700">{s.yearGroup}</td>
                       <td className="px-5 py-3 text-slate-700">{s.class || '—'}</td>
                       <td className="px-5 py-3 text-slate-500">{s.email || '—'}</td>
                       <td className="px-5 py-3 text-right whitespace-nowrap">
+                        {isSecondary && (
+                          <button
+                            type="button"
+                            onClick={() => setNextStepsStudent(s)}
+                            className="text-xs font-bold text-emerald-700 hover:underline mr-4"
+                          >
+                            Next steps
+                          </button>
+                        )}
                         <Link
                           to={`/assessments?tier=${s.tier || tierForYearGroup(s.yearGroup)}`}
                           onClick={() => setSelectedStudent(s)}
@@ -471,7 +500,8 @@ export default function StudentsPage() {
                         </button>
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                   {visible.length === 0 && (
                     <tr>
                       <td colSpan={6} className="px-5 py-6 text-center text-sm text-slate-500">No student matches your search.</td>

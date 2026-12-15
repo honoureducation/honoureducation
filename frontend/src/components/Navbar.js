@@ -5,34 +5,10 @@ import logo from '../assets/logonew.PNG';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
-  {
-    to: '/dashboard', label: 'Dashboard', requireAuth: true, dynamicRoute: true, icon: (
-      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z" />
-      </svg>
-    )
-  },
-  {
-    to: '/students', label: 'Students', requireAuth: true, requireTeacher: true, icon: (
-      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
-      </svg>
-    )
-  },
-  {
-    to: '/assessments', label: 'Assessments', requireAuth: true, requireTeacher: true, icon: (
-      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 0 012 2" />
-      </svg>
-    )
-  },
-  {
-    to: '/records', label: 'Records', requireAuth: true, requireTeacher: true, icon: (
-      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 0 012 2v14a2 2 0 01-2 2h-2a2 0 01-2-2z" />
-      </svg>
-    )
-  },
+  { to: '/dashboard', label: 'Dashboard', requireAuth: true, dynamicRoute: true },
+  { to: '/students', label: 'Students', requireAuth: true, requireTeacher: true },
+  { to: '/assessments', label: 'Assessments', requireAuth: true, requireTeacher: true },
+  { to: '/records', label: 'Records', requireAuth: true, requireTeacher: true },
   { to: '/learn', label: 'Courses' },
   { to: '/resources', label: 'Resources' },
   { to: '/about', label: 'About' },
@@ -65,7 +41,7 @@ export default function Navbar() {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e) => { if (e.key === 'Escape') setIsOpen(false); };
-    const onResize = () => { if (window.innerWidth >= 1024) setIsOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 1180) setIsOpen(false); };
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', onResize);
     return () => {
@@ -111,31 +87,30 @@ export default function Navbar() {
         }`}
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-3 h-16">
+        <div className="flex items-center justify-between gap-3 h-16 sm:h-[72px] xl:h-20">
 
           {/* Brand */}
           <Link to={user ? getDashboardRoute() : "/"} className="flex items-center gap-2.5 group shrink-0 min-w-0">
-            <div className="h-9 sm:h-10 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              <img src={logo} alt="Honour Education Logo" className="h-full w-auto object-contain drop-shadow-lg" />
+            <div className="h-11 w-11 sm:h-12 sm:w-12 xl:h-14 xl:w-14 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <img src={logo} alt="Honour Education Logo" className="h-full w-full object-contain scale-[1.18]" />
             </div>
-            <div className="hidden sm:block lg:hidden xl:block">
-              <span className="block text-white font-black text-base lg:text-lg leading-none tracking-tight whitespace-nowrap">Honour Education</span>
-              <span className="block text-blue-400 text-[9px] lg:text-[10px] font-bold uppercase tracking-[0.18em] leading-none mt-1 whitespace-nowrap">Multilingual Mapping Programme</span>
+            <div className="min-w-0">
+              <span className="block text-white font-extrabold text-[15px] sm:text-lg xl:text-2xl leading-tight tracking-tight whitespace-nowrap">Honour Education</span>
+              <span className="block text-sky-400 text-[8px] sm:text-[9px] xl:text-[10px] font-semibold uppercase tracking-[0.14em] leading-tight mt-0.5 whitespace-nowrap">Multilingual Mapping Programme</span>
             </div>
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex flex-1 items-center justify-center gap-0.5 mx-1 xl:mx-2 min-w-0">
-            {visibleNavLinks.map(({ to, label, icon }) => (
+          <div className="hidden min-[1180px]:flex flex-1 items-center justify-center gap-0.5 xl:gap-1.5 mx-2 min-w-0">
+            {visibleNavLinks.map(({ to, label }) => (
               <Link
                 key={to}
                 to={to}
-                className={`px-2 xl:px-2.5 2xl:px-3 py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5 group ${isActive(to)
+                className={`px-2.5 xl:px-3 py-2 rounded-xl text-[13px] xl:text-[15px] 2xl:text-base font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5 group ${isActive(to)
                     ? 'bg-blue-600/10 text-blue-400 border border-blue-500/20'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                    : 'text-slate-200 hover:text-white hover:bg-slate-800'
                   }`}
               >
-                {icon && <span className={`hidden 2xl:inline transition-colors ${isActive(to) ? 'text-blue-400' : 'text-slate-500 group-hover:text-white'}`}>{icon}</span>}
                 {label}
               </Link>
             ))}
@@ -143,20 +118,14 @@ export default function Navbar() {
           </div>
 
           {/* Right actions */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <div className="hidden min-[1180px]:flex items-center gap-3 shrink-0">
             {user ? (
               <div className="flex items-center gap-3 pl-2 xl:pl-3 border-l border-slate-800">
                 {/* User Menu */}
                 <div className="relative group">
                   <button className="flex items-center gap-2 xl:gap-3 px-2 xl:px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-all border border-transparent hover:border-slate-700">
-                    <div className="w-7 h-7 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center text-xs font-black text-white shadow-inner">
+                    <div className="w-8 h-8 xl:w-9 xl:h-9 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center text-xs xl:text-sm font-black text-white shadow-inner">
                       {user.firstName?.[0]}{user.lastName?.[0]}
-                    </div>
-                    <div className="text-left hidden 2xl:block">
-                      <p className="text-xs font-bold text-white leading-none">{user.firstName}</p>
-                      <p className="text-[10px] text-slate-500 leading-none mt-1 uppercase font-black">
-                        {['admin', 'platform_admin', 'school_admin'].includes(user?.role) ? 'Admin' : 'Teacher'}
-                      </p>
                     </div>
                     <svg className="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
@@ -233,7 +202,7 @@ export default function Navbar() {
 
           {/* Mobile / tablet hamburger */}
           <button
-            className="lg:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0"
+            className="min-[1180px]:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -253,7 +222,7 @@ export default function Navbar() {
     </nav>
       {/* Mobile / small-screen sidebar — slides over the page, doesn't move anything */}
       <div
-        className={`lg:hidden fixed inset-0 z-[60] transition-opacity duration-300 ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        className={`min-[1180px]:hidden fixed inset-0 z-[60] transition-opacity duration-300 ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
         aria-hidden={!isOpen}
       >
         <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
@@ -265,10 +234,10 @@ export default function Navbar() {
         >
           <div className="flex items-center justify-between gap-3 px-5 h-16 border-b border-slate-800 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <img src={logo} alt="" className="h-9 w-auto object-contain" />
+              <img src={logo} alt="" className="h-11 w-11 shrink-0 object-contain scale-[1.18]" />
               <div className="min-w-0">
-                <span className="block text-white font-black text-base leading-none truncate">Honour Education</span>
-                <span className="block text-blue-400 text-[9px] font-bold uppercase tracking-[0.18em] leading-none mt-1 truncate">Multilingual Mapping Programme</span>
+                <span className="block text-white font-extrabold text-lg leading-tight truncate">Honour Education</span>
+                <span className="block text-sky-400 text-[9px] font-semibold uppercase tracking-[0.14em] leading-tight mt-0.5 truncate">Multilingual Mapping Programme</span>
               </div>
             </div>
             <button
@@ -284,7 +253,7 @@ export default function Navbar() {
           </div>
           <div className="flex-1 overflow-y-auto px-4 py-5">
           <div className="grid grid-cols-1 gap-1.5">
-          {visibleNavLinks.map(({ to, label, icon }) => (
+          {visibleNavLinks.map(({ to, label }) => (
             <Link
               key={to}
               to={to}
@@ -293,7 +262,6 @@ export default function Navbar() {
                   : 'text-slate-300 hover:text-white hover:bg-slate-800'
                 }`}
             >
-              {icon && <span className={isActive(to) ? 'text-blue-400' : 'text-slate-500'}>{icon}</span>}
               {label}
             </Link>
           ))}

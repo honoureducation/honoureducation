@@ -14,37 +14,15 @@ const assessmentSchema = new mongoose.Schema(
       default: function () {
         const type = (this.assessmentType || "").toLowerCase();
         const yg = (this.yearGroupAndClass || "").toLowerCase();
+        const secondaryYear = /\byear\s*(7|8|9|10|11|12|13)\b/;
+        const primaryYear = /\b(year|grade)\s*[1-6]\b/;
+        if (secondaryYear.test(yg) || secondaryYear.test(type)) return "secondary";
         if (
-          type.includes("fs") ||
-          type.includes("kg") ||
-          type.includes("phonic") ||
+          /fs|kg|phonic/.test(type) ||
           type.startsWith("primary") ||
-          type.includes("year 1") ||
-          type.includes("year 2") ||
-          type.includes("year 3") ||
-          type.includes("year 4") ||
-          type.includes("year 5") ||
-          type.includes("year 6") ||
-          type.includes("grade 1") ||
-          type.includes("grade 2") ||
-          type.includes("grade 3") ||
-          type.includes("grade 4") ||
-          type.includes("grade 5") ||
-          type.includes("grade 6") ||
-          yg.includes("fs") ||
-          yg.includes("kg") ||
-          yg.includes("year 1") ||
-          yg.includes("year 2") ||
-          yg.includes("year 3") ||
-          yg.includes("year 4") ||
-          yg.includes("year 5") ||
-          yg.includes("year 6") ||
-          yg.includes("grade 1") ||
-          yg.includes("grade 2") ||
-          yg.includes("grade 3") ||
-          yg.includes("grade 4") ||
-          yg.includes("grade 5") ||
-          yg.includes("grade 6")
+          primaryYear.test(type) ||
+          /fs|kg/.test(yg) ||
+          primaryYear.test(yg)
         ) {
           return "primary";
         }

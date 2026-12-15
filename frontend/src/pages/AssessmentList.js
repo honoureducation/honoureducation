@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { assessmentAPI } from "../services/api";
+import { isPrimaryAssessment } from "../utils/schoolTier";
+import {
+  SECONDARY_FRAMEWORKS,
+  CEFR_BAND_NAMES,
+  secondarySkillOf,
+  cefrOf,
+} from "../utils/secondaryFrameworks";
 
 const LISTENING_P1_QUESTIONS = [
   "What is your name?",
@@ -288,46 +295,7 @@ function getLevelBadge(a) {
   return <span className={`badge ${colorClass}`}>{level}</span>;
 }
 
-function isPrimaryAssessment(a) {
-  if (!a) return false;
-  if (a.schoolTier === "primary") return true;
-  if (a.schoolTier === "secondary") return false;
-  const type = (a.assessmentType || "").toLowerCase();
-  const yg = (a.yearGroupAndClass || "").toLowerCase();
-  return (
-    type.includes("fs") ||
-    type.includes("kg") ||
-    type.includes("phonic") ||
-    type.startsWith("primary") ||
-    type.includes("grade 1") ||
-    type.includes("grade 2") ||
-    type.includes("grade 3") ||
-    type.includes("grade 4") ||
-    type.includes("grade 5") ||
-    type.includes("grade 6") ||
-    type.includes("year 1") ||
-    type.includes("year 2") ||
-    type.includes("year 3") ||
-    type.includes("year 4") ||
-    type.includes("year 5") ||
-    type.includes("year 6") ||
-    yg.includes("fs") ||
-    yg.includes("kg") ||
-    yg.startsWith("y1") ||
-    yg.includes("year 1") ||
-    yg.includes("year 2") ||
-    yg.includes("year 3") ||
-    yg.includes("year 4") ||
-    yg.includes("year 5") ||
-    yg.includes("year 6") ||
-    yg.includes("grade 1") ||
-    yg.includes("grade 2") ||
-    yg.includes("grade 3") ||
-    yg.includes("grade 4") ||
-    yg.includes("grade 5") ||
-    yg.includes("grade 6")
-  );
-}
+
 
 function getScoreMax(a) {
   if (a.totalPossible) return `/${a.totalPossible}`;
@@ -414,6 +382,37 @@ function formatDate(d) {
   });
 }
 
+/* ── Secondary next steps (Y7-13 Assessment to Instruction) ── */
+function SecondaryNextSteps({ assessment }) {
+  const skill = secondarySkillOf(assessment);
+  const level = cefrOf(assessment);
+  if (!skill || !level) return null;
+  const framework = SECONDARY_FRAMEWORKS[skill];
+  const row = framework.levels[level];
+  return (
+    <div className="rounded-xl border border-indigo-200 overflow-hidden">
+      <div className="flex items-center gap-2.5 px-4 py-2.5 bg-indigo-50 border-b border-indigo-200">
+        <span className="px-2 py-0.5 rounded-md bg-white border border-indigo-200 text-indigo-700 text-xs font-black">
+          {level}
+        </span>
+        <p className="text-xs font-black text-indigo-900 uppercase tracking-wider">
+          Next Steps · {framework.title} {CEFR_BAND_NAMES[level]}
+        </p>
+      </div>
+      <dl className="divide-y divide-slate-100 bg-white">
+        {framework.columns.map(([key, label]) => (
+          <div key={key} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-3 px-4 py-2">
+            <dt className="text-[10px] font-black text-slate-500 uppercase tracking-wider pt-0.5">
+              {label}
+            </dt>
+            <dd className="sm:col-span-2 text-xs text-slate-800 font-medium">{row[key]}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 /* ── Detail Modal ─────────────────────────────────────────── */
 function DetailModal({ assessment: a, onClose }) {
   if (!a) return null;
@@ -498,6 +497,9 @@ function DetailModal({ assessment: a, onClose }) {
         </div>
 
         <div className="modal-body space-y-6">
+          {/* Secondary: framework row for the level reached */}
+          <SecondaryNextSteps assessment={a} />
+
           {/* Meta grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {[
@@ -1364,9 +1366,14 @@ export default function AssessmentList() {
                               >
                                 {getInitials(a.studentName)}
                               </div>
-                              <span className="font-semibold text-slate-900 text-sm">
+                              <button
+                                type="button"
+                                onClick={() => setViewing(a)}
+                                className="font-semibold text-slate-900 text-sm text-left hover:text-indigo-700 hover:underline"
+                                title={secondarySkillOf(a) ? "View details and next steps" : "View details"}
+                              >
                                 {a.studentName}
-                              </span>
+                              </button>
                             </div>
                           </td>
                           <td className="text-sm">

@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { authService } from '../services/authService';
 import { assessmentAPI } from '../services/api';
+import { isPrimaryAssessment } from '../utils/schoolTier';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LabelList
 } from 'recharts';
@@ -10,25 +11,7 @@ import Chart from 'react-apexcharts';
 import { AssessmentIcon, ASSESSMENT_ICON_TILE } from '../components/AssessmentIcons';
 
 // Helper for identifying Primary vs Secondary assessments
-const isPrimaryAssessment = (a) => {
-  if (!a) return false;
-  if (a.schoolTier === 'primary') return true;
-  if (a.schoolTier === 'secondary') return false;
-  const type = (a.assessmentType || '').toLowerCase();
-  const yg = (a.yearGroupAndClass || '').toLowerCase();
-  return (
-    type.includes('fs') ||
-    type.includes('kg') ||
-    type.includes('year 1') ||
-    type.includes('phonic') ||
-    type.startsWith('primary') ||
-    yg.includes('fs') ||
-    yg.includes('kg') ||
-    yg.startsWith('y1') ||
-    yg.includes('year 1') ||
-    yg.includes('grade 1')
-  );
-};
+
 
 // Helper for retrieving display score safely
 const getDisplayScore = (a) => {

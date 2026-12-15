@@ -321,44 +321,56 @@ body {
   padding-top: 8px;
 }
 
-/* ─── A4 Print Layout (compact, max 2 pages) ──────────────── */
+/* ─── A4 Print Layout (compact, full-width, 1–3 pages) ────── */
 @page {
   size: A4 portrait;
-  margin: 6mm 7mm;
+  margin: 10mm 10mm 12mm 10mm;
 }
 
 @media print {
+  /* Tailwind sizes text, padding and gaps in rem, so a smaller root size
+     shrinks the whole layout evenly while it still fills the page width. */
+  html {
+    font-size: 11.5px !important;
+  }
+
   html, body {
     background: #ffffff !important;
     margin: 0 !important;
     padding: 0 !important;
+    width: auto !important;
+    zoom: 1 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-    zoom: 0.62;
   }
 
-  nav, header, footer, aside, .no-print, .breadcrumb, button[type="submit"], audio {
+  /* Hide site chrome, controls and pop-ups */
+  nav, header, footer, aside, .no-print, .breadcrumb,
+  button[type="submit"], audio, .fixed:not(.print-keep), .sticky {
     display: none !important;
   }
 
-  /* Compact spacing so assessments fit cleanly within 2 A4 pages */
+  /* Use the full width of the A4 page instead of a narrow centred column */
   .min-h-screen {
     min-height: 0 !important;
     background: #ffffff !important;
+    padding: 0 !important;
   }
 
-  .py-8, .py-6 {
-    padding-top: 0.5rem !important;
-    padding-bottom: 0.5rem !important;
+  [class*="max-w-"]:not(img):not(span) {
+    max-width: 100% !important;
   }
 
-  .p-8, .p-6 {
-    padding: 0.65rem !important;
+  .mx-auto {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
   }
 
-  .mb-8, .mb-6 {
-    margin-bottom: 0.5rem !important;
-  }
+  /* Tight spacing */
+  .py-8, .py-6, .py-5 { padding-top: 0.4rem !important; padding-bottom: 0.4rem !important; }
+  .p-8, .p-6, .p-5, .card-section { padding: 0.6rem 0.75rem !important; }
+  .mb-8, .mb-6, .mb-5 { margin-bottom: 0.4rem !important; }
+  .mt-8, .mt-6 { margin-top: 0.4rem !important; }
 
   .space-y-8 > :not([hidden]) ~ :not([hidden]),
   .space-y-6 > :not([hidden]) ~ :not([hidden]) {
@@ -369,28 +381,72 @@ body {
     margin-top: 0.35rem !important;
   }
 
-  .gap-8, .gap-6 {
-    gap: 0.5rem !important;
-  }
+  .gap-8, .gap-6 { gap: 0.5rem !important; }
 
   .info-banner {
-    padding: 0.45rem 0.75rem !important;
-    font-size: 0.75rem !important;
+    padding: 0.4rem 0.6rem !important;
   }
 
-  /* Pen-and-paper friendly inputs & writing spaces */
-  input, select, textarea {
-    background: #ffffff !important;
-    border: 1px solid #94a3b8 !important;
+  /* Keep tiny UI labels legible on paper */
+  .text-\[9px\], .text-\[10px\] {
+    font-size: 9.5px !important;
+  }
+
+  /* Flatten cards for paper */
+  .shadow, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl,
+  .shadow-xs, .shadow-card, .shadow-card-md, .shadow-card-lg {
     box-shadow: none !important;
+  }
+
+  /* Tables: fit the page width, compact rows, wrap headers */
+  .table-wrapper, .overflow-x-auto, .overflow-auto {
+    overflow: visible !important;
+  }
+
+  table {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  th, td,
+  .data-table thead th,
+  .data-table tbody td {
+    padding: 0.3rem 0.5rem !important;
+    white-space: normal !important;
+  }
+
+  .data-table tbody td {
+    font-size: 11px !important;
+  }
+
+  thead { display: table-header-group; }
+
+  tr, img, li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Pen-and-paper friendly inputs (radios/checkboxes keep their normal size) */
+  input:not([type="radio"]):not([type="checkbox"]), select, textarea {
+    background: #ffffff !important;
+    border: 1px solid #64748b !important;
+    box-shadow: none !important;
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+  }
+
+  input[type="radio"], input[type="checkbox"] {
+    width: 13px !important;
+    height: 13px !important;
   }
 
   input::placeholder, textarea::placeholder {
     color: transparent !important;
-  }
-
-  textarea {
-    min-height: 32px !important;
   }
 
   select {
@@ -401,7 +457,14 @@ body {
   img {
     max-height: 150px !important;
     width: auto !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+  }
+
+  /* Pictures that fill a fixed frame (e.g. Speaking visual prompts) keep filling it */
+  img.object-cover {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
   }
 }
+
+

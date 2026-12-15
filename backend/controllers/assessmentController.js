@@ -230,41 +230,20 @@ exports.createAssessment = async (req, res) => {
       });
     }
 
-    // Auto-detect schoolTier if not provided
+    // Auto-detect schoolTier if not provided.
+    // Year 7–13 is always secondary; "year 1"/"grade 1" must not match Year 10–13 / Grade 10–12.
     if (!schoolTier) {
       const type = (assessmentType || "").toLowerCase();
       const yg = (yearGroupAndClass || "").toLowerCase();
-      if (
-        type.includes("fs") ||
-        type.includes("kg") ||
-        type.includes("primary") ||
-        type.includes("phonic") ||
-        type.includes("year 1") ||
-        type.includes("year 2") ||
-        type.includes("year 3") ||
-        type.includes("year 4") ||
-        type.includes("year 5") ||
-        type.includes("year 6") ||
-        type.includes("grade 1") ||
-        type.includes("grade 2") ||
-        type.includes("grade 3") ||
-        type.includes("grade 4") ||
-        type.includes("grade 5") ||
-        type.includes("grade 6") ||
-        yg.includes("fs") ||
-        yg.includes("kg") ||
-        yg.includes("year 1") ||
-        yg.includes("year 2") ||
-        yg.includes("year 3") ||
-        yg.includes("year 4") ||
-        yg.includes("year 5") ||
-        yg.includes("year 6") ||
-        yg.includes("grade 1") ||
-        yg.includes("grade 2") ||
-        yg.includes("grade 3") ||
-        yg.includes("grade 4") ||
-        yg.includes("grade 5") ||
-        yg.includes("grade 6")
+      const secondaryYear = /\byear\s*(7|8|9|10|11|12|13)\b/;
+      const primaryYear = /\b(year|grade)\s*[1-6]\b/;
+      if (secondaryYear.test(yg) || secondaryYear.test(type)) {
+        schoolTier = "secondary";
+      } else if (
+        /fs|kg|primary|phonic/.test(type) ||
+        primaryYear.test(type) ||
+        /fs|kg/.test(yg) ||
+        primaryYear.test(yg)
       ) {
         schoolTier = "primary";
       } else {

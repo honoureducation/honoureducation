@@ -145,6 +145,14 @@ export const studentAPI = {
       throw new Error(apiError(error));
     }
   },
+  assessments: async (id) => {
+    try {
+      const response = await authAPI.get(`/students/${id}/assessments`);
+      return response.data.assessments || [];
+    } catch (error) {
+      throw new Error(apiError(error));
+    }
+  },
   bulkImport: async (students) => {
     try {
       const response = await authAPI.post('/students/bulk-import', { students });
