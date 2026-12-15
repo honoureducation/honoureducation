@@ -91,22 +91,22 @@ export default function Navbar() {
 
           {/* Brand */}
           <Link to={user ? getDashboardRoute() : "/"} className="flex items-center gap-2.5 group shrink-0 min-w-0">
-            <div className="h-11 w-11 sm:h-12 sm:w-12 xl:h-14 xl:w-14 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            <div className="h-11 w-11 sm:h-12 sm:w-12 2xl:h-14 2xl:w-14 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
               <img src={logo} alt="Honour Education Logo" className="h-full w-full object-contain scale-[1.18]" />
             </div>
             <div className="min-w-0">
-              <span className="block text-white font-extrabold text-[15px] sm:text-lg xl:text-2xl leading-tight tracking-tight whitespace-nowrap">Honour Education</span>
-              <span className="block text-sky-400 text-[8px] sm:text-[9px] xl:text-[10px] font-semibold uppercase tracking-[0.14em] leading-tight mt-0.5 whitespace-nowrap">Multilingual Mapping Programme</span>
+              <span className="block text-white font-extrabold text-[15px] sm:text-lg 2xl:text-xl leading-tight tracking-tight whitespace-nowrap">Honour Education</span>
+              <span className="block text-sky-400 text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.12em] leading-tight mt-0.5 whitespace-nowrap">Multilingual Mapping Programme</span>
             </div>
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden min-[1180px]:flex flex-1 items-center justify-center gap-0.5 xl:gap-1.5 mx-2 min-w-0">
+          <div className="hidden min-[1180px]:flex flex-1 items-center justify-center gap-0.5 xl:gap-1 ml-6 xl:ml-10 mr-2 min-w-0">
             {visibleNavLinks.map(({ to, label }) => (
               <Link
                 key={to}
                 to={to}
-                className={`px-2.5 xl:px-3 py-2 rounded-xl text-[13px] xl:text-[15px] 2xl:text-base font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5 group ${isActive(to)
+                className={`px-2 xl:px-2.5 2xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm 2xl:text-[15px] font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5 group ${isActive(to)
                     ? 'bg-blue-600/10 text-blue-400 border border-blue-500/20'
                     : 'text-slate-200 hover:text-white hover:bg-slate-800'
                   }`}
@@ -120,7 +120,7 @@ export default function Navbar() {
           {/* Right actions */}
           <div className="hidden min-[1180px]:flex items-center gap-3 shrink-0">
             {user ? (
-              <div className="flex items-center gap-3 pl-2 xl:pl-3 border-l border-slate-800">
+              <div className="flex items-center gap-3 pl-3 xl:pl-4 border-l border-slate-800">
                 {/* User Menu */}
                 <div className="relative group">
                   <button className="flex items-center gap-2 xl:gap-3 px-2 xl:px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-all border border-transparent hover:border-slate-700">
