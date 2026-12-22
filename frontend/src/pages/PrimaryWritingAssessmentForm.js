@@ -2953,7 +2953,7 @@ export default function PrimaryWritingAssessmentForm() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-3 print:grid-cols-3 gap-4 print:gap-3 print:break-inside-avoid">
                       {[
                         {
                           img: grade5WritingDesert,
@@ -2978,7 +2978,7 @@ export default function PrimaryWritingAssessmentForm() {
                           key={pic.title}
                           className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all"
                         >
-                          <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                          <div className="relative h-44 print:h-32 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
                             <img
                               src={pic.img}
                               alt={pic.alt}
@@ -3027,10 +3027,10 @@ export default function PrimaryWritingAssessmentForm() {
                     </div>
 
                     {/* 3 Creative Sci-Fi Story Pictures Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-3 print:grid-cols-3 gap-4 print:gap-3 print:break-inside-avoid">
                       {/* Pic 1 */}
                       <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
-                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                        <div className="relative h-44 print:h-32 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
                           <img
                             src={grade4WritingCorridor}
                             alt="Astronaut in red suit walking down neon corridor"
@@ -3041,7 +3041,7 @@ export default function PrimaryWritingAssessmentForm() {
 
                       {/* Pic 2 */}
                       <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
-                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                        <div className="relative h-44 print:h-32 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
                           <img
                             src={grade4WritingCity}
                             alt="Futuristic alien city with glowing towers"
@@ -3052,7 +3052,7 @@ export default function PrimaryWritingAssessmentForm() {
 
                       {/* Pic 3 */}
                       <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
-                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                        <div className="relative h-44 print:h-32 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
                           <img
                             src={grade4WritingAstronauts}
                             alt="Two astronauts holding hands on a vibrant alien world"
@@ -3102,10 +3102,10 @@ export default function PrimaryWritingAssessmentForm() {
                     </div>
 
                     {/* 3 Creative Story Pictures Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-3 print:grid-cols-3 gap-4 print:gap-3 print:break-inside-avoid">
                       {/* Pic 1 */}
                       <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
-                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                        <div className="relative h-44 print:h-32 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
                           <img
                             src={grade3WritingSpaceship}
                             alt="Spaceship flying with glowing thrusters in deep space nebula"
@@ -3116,7 +3116,7 @@ export default function PrimaryWritingAssessmentForm() {
 
                       {/* Pic 2 */}
                       <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
-                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                        <div className="relative h-44 print:h-32 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
                           <img
                             src={grade3WritingCanyonRuins}
                             alt="Explorer gazing across vast desert canyon towards towering ancient ruins"
@@ -3127,7 +3127,7 @@ export default function PrimaryWritingAssessmentForm() {
 
                       {/* Pic 3 */}
                       <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
-                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                        <div className="relative h-44 print:h-32 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
                           <img
                             src={grade3WritingKnightDragon}
                             alt="Brave knight with sword and shield facing a giant horned dragon in a dark forest"
@@ -3178,10 +3178,10 @@ export default function PrimaryWritingAssessmentForm() {
                     </div>
 
                     {/* 3 Adventure Pictures Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-3 print:grid-cols-3 gap-4 print:gap-3 print:break-inside-avoid">
                       {/* Pic 1 */}
                       <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
-                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                        <div className="relative h-44 print:h-32 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
                           <img
                             src={grade2WritingRockyMountain}
                             alt="Rocky landscape with traveler walking towards mountain"
@@ -3192,7 +3192,7 @@ export default function PrimaryWritingAssessmentForm() {
 
                       {/* Pic 2 */}
                       <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
-                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                        <div className="relative h-44 print:h-32 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
                           <img
                             src={grade2WritingNatureValley}
                             alt="Nature valley scene with red-cloaked explorer and eagle"
@@ -3203,7 +3203,7 @@ export default function PrimaryWritingAssessmentForm() {
 
                       {/* Pic 3 */}
                       <div className="bg-slate-50 rounded-2xl p-3 border-2 border-slate-200 hover:border-pink-300 transition-all">
-                        <div className="relative h-44 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                        <div className="relative h-44 print:h-32 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
                           <img
                             src={grade2WritingCampfireDragons}
                             alt="Campfire with children, red dragon, and blue dragon"

@@ -24,17 +24,6 @@ const RESOURCES = [
     accent: 'bg-emerald-50 text-emerald-600 border-emerald-200',
   },
   {
-    id: 'a1-basic-grammar-sheets-primary-copy',
-    title: 'A1 Basic Grammar Sheets (Primary) – Set 2',
-    filename: 'A1 Basic Grammar Sheets (Primary) (1).pdf',
-    category: 'Primary Grammar',
-    level: 'A1 • Primary',
-    size: '1.5 MB',
-    description:
-      'Additional copy of the primary A1 basic grammar sheets for classroom distribution and guided practice.',
-    accent: 'bg-emerald-50 text-emerald-600 border-emerald-200',
-  },
-  {
     id: 'context-clue-rules',
     title: 'Context Clue Rules',
     filename: 'Context Clue Rules (1).pdf',
