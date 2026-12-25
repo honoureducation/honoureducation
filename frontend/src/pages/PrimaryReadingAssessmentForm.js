@@ -1247,7 +1247,7 @@ export default function PrimaryReadingAssessmentForm() {
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-green-600" />
           
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 print:flex-row print:items-start print:gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[11px] font-black uppercase tracking-widest text-emerald-600">
@@ -1278,16 +1278,16 @@ export default function PrimaryReadingAssessmentForm() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4 self-start md:self-auto">
+            <div className="flex flex-col sm:flex-row items-center gap-4 self-start md:self-auto print:shrink-0 print:gap-2">
               <PrintAssessmentButton iconClassName="text-emerald-600" />
 
               {/* Evaluated Level Box */}
-              <div className="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-center gap-4 shadow-xs">
+              <div className="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-center gap-4 shadow-xs print:p-1.5 print:px-2.5 print:border print:rounded-lg print:gap-2">
               <div>
                 <span className="text-[10px] font-black text-emerald-700 uppercase tracking-wider block">
                   Evaluated Level
                 </span>
-                <span className={`inline-block px-3 py-1 mt-1 rounded-xl text-sm font-black ${
+                <span className={`inline-block px-3 py-1 mt-1 rounded-xl text-sm font-black print:px-2 print:py-0.5 print:mt-0.5 print:text-xs print:rounded-md ${
                   selectedLevel ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-200 text-slate-600'
                 }`}>
                   {selectedLevel || 'Not Selected'}
@@ -1584,16 +1584,16 @@ export default function PrimaryReadingAssessmentForm() {
                       {storyTitle && (
                         <h4 className="text-lg font-black text-slate-900 mb-3">{storyTitle}</h4>
                       )}
-                      <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-5">
-                        <div className="space-y-5">
+                      <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-5 print:flex print:flex-col print:gap-3">
+                        <div className="space-y-5 print:space-y-3">
                           {activePassages.map((p, idx) => (
-                            <div key={p.id}>
-                              <p className="text-base sm:text-lg text-slate-800 leading-relaxed">{p.passage}</p>
+                            <div key={p.id} className="print:break-inside-avoid">
+                              <p className="text-base sm:text-lg text-slate-800 leading-relaxed print:text-[14px] print:leading-relaxed">{p.passage}</p>
                               {renderAiCheck(idx)}
                             </div>
                           ))}
                         </div>
-                        <div className="flex flex-row flex-wrap sm:flex-col sm:flex-nowrap sm:justify-around gap-3">
+                        <div className="flex flex-row flex-wrap sm:flex-col sm:flex-nowrap sm:justify-around gap-3 print:flex-row print:flex-nowrap print:justify-start print:break-inside-avoid">
                           {storyPictures.map((pic) => renderStoryPicture(pic, 'w-20 h-20 sm:w-24 sm:h-24'))}
                         </div>
                       </div>

@@ -731,6 +731,9 @@ export default function PrimarySpeakingAssessmentForm() {
       ]
     : null;
 
+  // Stages whose prompt pictures print full width under the prompts, with section 2 on page 2
+  const printStacked = isGrade1Stage || isGrade4Stage || isGrade5Stage || !!activeStoryPictures;
+
   useEffect(() => {
     if (preSelectedTerm) {
       setFormData((prev) => ({ ...prev, term: preSelectedTerm }));
@@ -882,7 +885,7 @@ export default function PrimarySpeakingAssessmentForm() {
         <div className="bg-white rounded-3xl p-6 sm:p-8 print:p-5 border border-slate-200 shadow-xs print:shadow-none print:break-inside-avoid relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-violet-500 via-purple-500 to-indigo-600" />
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 print:flex-row print:items-start print:gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[11px] font-black uppercase tracking-widest text-violet-600">
@@ -917,7 +920,7 @@ export default function PrimarySpeakingAssessmentForm() {
               <PrintAssessmentButton iconClassName="text-violet-600" />
 
               {/* Selected Level Badge */}
-              <div className="bg-violet-50 border-2 border-violet-200 rounded-2xl p-4 flex items-center gap-4 shadow-xs">
+              <div className="bg-violet-50 border-2 border-violet-200 rounded-2xl p-4 flex items-center gap-4 shadow-xs print:p-2 print:px-3 print:border print:rounded-lg">
                 <div>
                   <span className="text-[10px] font-black text-violet-700 uppercase tracking-wider block">
                     Evaluated Level
@@ -926,11 +929,14 @@ export default function PrimarySpeakingAssessmentForm() {
                     className={`inline-block px-3 py-1 mt-1 rounded-xl text-sm font-black ${
                       selectedLevel
                         ? "bg-violet-600 text-white shadow-xs"
-                        : "bg-slate-200 text-slate-600"
+                        : "bg-slate-200 text-slate-600 print:hidden"
                     }`}
                   >
                     {selectedLevel || "Not Selected"}
                   </span>
+                  {!selectedLevel && (
+                    <span className="hidden print:block mt-2 w-24 border-b border-slate-500">&nbsp;</span>
+                  )}
                 </div>
               </div>
             </div>
@@ -1109,33 +1115,33 @@ export default function PrimarySpeakingAssessmentForm() {
 
           {/* Picture Prompt & Instructions Box (Exact purple border from source image) */}
           <div className="mt-8 border-3 border-violet-500 rounded-3xl p-5 sm:p-6 bg-slate-50/60 shadow-xs print:break-inside-avoid">
-            <div className="grid grid-cols-1 lg:grid-cols-12 print:grid-cols-12 gap-6 items-center">
+            <div className={`grid grid-cols-1 lg:grid-cols-12 gap-6 items-center ${printStacked ? "print:grid-cols-1 print:gap-4" : "print:grid-cols-12"}`}>
               {/* Left Column: Instructions and Questions */}
-              <div className="lg:col-span-7 print:col-span-7 space-y-5">
+              <div className={`lg:col-span-7 space-y-5 print:space-y-3 ${printStacked ? "print:col-span-1 print:order-2" : "print:col-span-7"}`}>
                 <div>
                   <h3 className="text-xs font-black uppercase tracking-wider text-violet-900 flex items-center gap-2 mb-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-violet-600"></span>
                     {isGrade5Stage || isGrade4Stage || isGrade3Stage || isGrade2Stage || isGrade1Stage ? "Speaking Prompts" : "Instructions for assessor"}
                   </h3>
                   {isGrade5Stage ? (
-                    <p className="text-xs text-slate-700 font-bold">
-                      Show the student the 3 story pictures below. Ask each speaking prompt in order to assess story sequencing, description, and fluency.
+                    <p className="text-xs text-slate-700 font-bold print:text-[12px]">
+                      Show the student the 3 story pictures <span className="print:hidden">below</span><span className="hidden print:inline">above</span>. Ask each speaking prompt in order to assess story sequencing, description, and fluency.
                     </p>
                   ) : isGrade4Stage ? (
-                    <p className="text-xs text-slate-700 font-bold">
-                      Show the student the 2 ocean story pictures below. Ask each speaking prompt in order to assess story sequencing, description, and fluency.
+                    <p className="text-xs text-slate-700 font-bold print:text-[12px]">
+                      Show the student the 2 ocean story pictures <span className="print:hidden">below</span><span className="hidden print:inline">above</span>. Ask each speaking prompt in order to assess story sequencing, description, and fluency.
                     </p>
                   ) : isGrade3Stage ? (
-                    <p className="text-xs text-slate-700 font-bold">
-                      Show the student the 3 story pictures below. Ask each speaking prompt in order to assess story sequencing, description, and fluency.
+                    <p className="text-xs text-slate-700 font-bold print:text-[12px]">
+                      Show the student the 3 story pictures <span className="print:hidden">below</span><span className="hidden print:inline">above</span>. Ask each speaking prompt in order to assess story sequencing, description, and fluency.
                     </p>
                   ) : isGrade2Stage ? (
-                    <p className="text-xs text-slate-700 font-bold">
-                      Show the student the 3 classroom story pictures below. Ask each speaking prompt in order to assess story sequencing, description, and fluency.
+                    <p className="text-xs text-slate-700 font-bold print:text-[12px]">
+                      Show the student the 3 classroom story pictures <span className="print:hidden">below</span><span className="hidden print:inline">above</span>. Ask each speaking prompt in order to assess story sequencing, description, and fluency.
                     </p>
                   ) : isGrade1Stage ? (
-                    <p className="text-xs text-slate-700 font-bold">
-                      Show the student the 5 story pictures below. Ask each speaking prompt in order to assess story sequencing, description, and fluency.
+                    <p className="text-xs text-slate-700 font-bold print:text-[12px]">
+                      Show the student the 5 story pictures <span className="print:hidden">below</span><span className="hidden print:inline">above</span>. Ask each speaking prompt in order to assess story sequencing, description, and fluency.
                     </p>
                   ) : (
                     <ul className="text-xs text-slate-700 font-bold space-y-1 list-disc list-inside">
@@ -1147,11 +1153,11 @@ export default function PrimarySpeakingAssessmentForm() {
                   )}
                 </div>
 
-                <div className="border-t border-slate-200/80 pt-4">
+                <div className="border-t border-slate-200/80 pt-4 print:pt-3">
                   <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 mb-2">
                     {isGrade2Stage || isGrade1Stage ? "Speaking Prompts:" : "Questions for the student"}
                   </h4>
-                  <ul className="text-xs sm:text-sm text-slate-800 font-semibold space-y-2">
+                  <ul className="text-xs sm:text-sm text-slate-800 font-semibold space-y-2 print:grid print:grid-cols-2 print:gap-x-6 print:gap-y-2 print:space-y-0 print:text-[13px]">
                     {activeQuestions.map((q) => (
                       <li key={q.id} className="flex items-start gap-2">
                         <span className="text-violet-600 font-extrabold">
@@ -1165,7 +1171,7 @@ export default function PrimarySpeakingAssessmentForm() {
               </div>
 
               {/* Right Column: Photo Prompt */}
-              <div className="lg:col-span-5 print:col-span-5 flex flex-col items-center">
+              <div className={`lg:col-span-5 flex flex-col items-center ${printStacked ? "print:col-span-1 print:order-1" : "print:col-span-5"}`}>
                 <div
                   onClick={() => setShowFullPicture(!showFullPicture)}
                   className="cursor-pointer group relative rounded-2xl overflow-hidden border-2 border-violet-300 shadow-md bg-white transition-all hover:scale-102 hover:shadow-xl w-full"
@@ -1174,7 +1180,7 @@ export default function PrimarySpeakingAssessmentForm() {
                   {isGrade5Stage ? (
                     <div className="grid grid-cols-3 gap-1.5 p-2 bg-slate-50">
                       {GRADE5_SPEAKING_PICTURES.map((pic) => (
-                        <div key={pic.label} className="flex flex-col items-center">
+                        <div key={pic.label} className="flex flex-col items-center print:h-[250px]">
                           <img
                             src={pic.src}
                             alt={pic.alt}
@@ -1185,14 +1191,14 @@ export default function PrimarySpeakingAssessmentForm() {
                     </div>
                   ) : isGrade4Stage ? (
                     <div className="grid grid-cols-2 gap-2 p-2 bg-slate-50">
-                      <div className="flex flex-col items-center">
+                      <div className="flex flex-col items-center print:h-[280px]">
                         <img
                           src={grade4SpeakingReef}
                           alt="Coral reef with fish"
                           className="h-40 sm:h-48 w-full object-cover bg-white rounded-xl border border-slate-200 shadow-xs"
                         />
                       </div>
-                      <div className="flex flex-col items-center">
+                      <div className="flex flex-col items-center print:h-[280px]">
                         <img
                           src={grade4SpeakingShark}
                           alt="Shark swimming in deep water"
@@ -1201,21 +1207,35 @@ export default function PrimarySpeakingAssessmentForm() {
                       </div>
                     </div>
                   ) : activeStoryPictures ? (
-                    <div className="relative bg-slate-50">
-                      <img
-                        src={activeStoryPictures[activeStoryPicIndex].src}
-                        alt={activeStoryPictures[activeStoryPicIndex].alt}
-                        className="w-full h-64 sm:h-72 object-cover object-center"
-                      />
-                      <span className="absolute top-2.5 left-2.5 bg-slate-900/75 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg backdrop-blur-xs">
-                        {activeStoryPictures[activeStoryPicIndex].label} of {activeStoryPictures.length}
-                      </span>
-                    </div>
+                    <>
+                      {/* On screen: one picture at a time (carousel) */}
+                      <div className="relative bg-slate-50 print:hidden">
+                        <img
+                          src={activeStoryPictures[activeStoryPicIndex].src}
+                          alt={activeStoryPictures[activeStoryPicIndex].alt}
+                          className="w-full h-64 sm:h-72 object-cover object-center"
+                        />
+                        <span className="absolute top-2.5 left-2.5 bg-slate-900/75 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg backdrop-blur-xs">
+                          {activeStoryPictures[activeStoryPicIndex].label} of {activeStoryPictures.length}
+                        </span>
+                      </div>
+                      {/* In print: every picture, two per row (third centred) so they fill page 1 */}
+                      <div className="hidden print:flex flex-wrap justify-center gap-x-[2%] gap-y-2 p-2 bg-white">
+                        {activeStoryPictures.map((pic) => (
+                          <div key={pic.label} className="w-[48%] flex flex-col items-center gap-1">
+                            <div className="w-full h-[230px] rounded-lg overflow-hidden border border-slate-300">
+                              <img src={pic.src} alt={pic.alt} className="w-full h-full object-cover object-center" />
+                            </div>
+                            <span className="text-[11px] font-extrabold text-slate-700">{pic.label}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </>
                   ) : (
                     <img
                       src={activePromptImage}
                       alt={isGrade1Stage ? "Paul and Grandma Story" : "Family dinner prompt"}
-                      className={`w-full ${isGrade1Stage ? 'h-64 sm:h-72 object-contain bg-slate-100 p-1' : 'h-56 sm:h-64 object-cover'} object-center`}
+                      className={`w-full ${isGrade1Stage ? 'h-64 sm:h-72 object-contain bg-slate-100 p-1 print:!w-full print:!h-[430px] print:!max-h-[430px] print:bg-white' : 'h-56 sm:h-64 object-cover'} object-center`}
                     />
                   )}
                   <div className="absolute inset-0 bg-violet-900/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center print:hidden">
@@ -1272,7 +1292,13 @@ export default function PrimarySpeakingAssessmentForm() {
           </div>
 
           {/* Student Verbal Responses Logging (Optional notes per question) */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 print:p-5 border border-slate-200 shadow-xs print:shadow-none print:break-inside-avoid">
+          <div className={`bg-white rounded-3xl p-6 sm:p-8 print:p-5 border border-slate-200 shadow-xs print:shadow-none ${
+            isGrade4Stage || isGrade5Stage
+              ? "" /* Flows straight after the pictures to fill page 1; each question card still stays whole */
+              : printStacked
+              ? "print:break-inside-avoid print:break-before-page"
+              : "print:break-inside-avoid"
+          }`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
                 <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
@@ -1293,26 +1319,42 @@ export default function PrimarySpeakingAssessmentForm() {
               {activeQuestions.map((q, idx) => (
                 <div
                   key={q.id}
-                  className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 transition-all hover:bg-slate-100/50"
+                  className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 transition-all hover:bg-slate-100/50 print:bg-white print:border-slate-300 print:rounded-xl print:break-inside-avoid"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-extrabold text-slate-800">
+                    <span className="text-xs font-extrabold text-slate-800 print:text-[13px]">
                       <span className="text-violet-600 mr-2">Q{q.id}.</span>{" "}
                       {q.text}
                     </span>
                   </div>
-                  <QuestionVoiceControls
-                    key={`${selectedStage}-${q.id}`}
-                    question={q.text}
-                    answer={questionNotes[idx] || ""}
-                    onAnswerChange={(text) => handleNoteChange(idx, text)}
-                    alwaysShowAnswer
-                    placeholder={
-                      isGrade1Stage
-                        ? `Student's response to Prompt ${q.id} appears here — or type a note...`
-                        : "Child's answer appears here as they speak — or type a note..."
-                    }
-                  />
+                  <div className="print:hidden">
+                    <QuestionVoiceControls
+                      key={`${selectedStage}-${q.id}`}
+                      question={q.text}
+                      answer={questionNotes[idx] || ""}
+                      onAnswerChange={(text) => handleNoteChange(idx, text)}
+                      alwaysShowAnswer
+                      placeholder={
+                        isGrade1Stage
+                          ? `Student's response to Prompt ${q.id} appears here — or type a note...`
+                          : "Child's answer appears here as they speak — or type a note..."
+                      }
+                    />
+                  </div>
+                  {/* Print: the recorded answer, or ruled lines to write it by hand */}
+                  <div className="hidden print:block">
+                    {questionNotes[idx] && questionNotes[idx].trim() ? (
+                      <p className="text-[13px] text-slate-900 leading-relaxed border-b border-slate-400 pb-1">
+                        {questionNotes[idx]}
+                      </p>
+                    ) : (
+                      <div className="space-y-6 pt-4 pb-1">
+                        <div className="border-b border-dotted border-slate-500" />
+                        <div className="border-b border-dotted border-slate-500" />
+                        <div className="border-b border-dotted border-slate-500" />
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -1328,14 +1370,17 @@ export default function PrimarySpeakingAssessmentForm() {
                   </span>
                   CEFR Level Rubric & Evaluation
                 </h2>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-slate-500 mt-1 print:hidden">
                   The AI selects the level from the pupil's answers. Click a
                   different row only if you disagree.
+                </p>
+                <p className="hidden print:block text-xs text-slate-500 mt-1">
+                  Tick the one level that best matches the pupil's answers.
                 </p>
               </div>
 
               {selectedLevel && (
-                <div className="bg-violet-50 border border-violet-200 px-4 py-2 rounded-2xl flex flex-wrap items-center gap-2">
+                <div className="bg-violet-50 border border-violet-200 px-4 py-2 rounded-2xl flex flex-wrap items-center gap-2 print:hidden">
                   <span className="text-xs font-bold text-violet-700">
                     {isAiLevel ? "✨ AI selected:" : "Selected Level:"}
                   </span>
@@ -1367,7 +1412,10 @@ export default function PrimarySpeakingAssessmentForm() {
                   <tr className="bg-slate-100 text-slate-800 font-black uppercase tracking-wider border-b border-slate-200">
                     <th className="py-3.5 px-4 w-36">CEFR Level</th>
                     <th className="py-3.5 px-4">Description</th>
-                    <th className="py-3.5 px-4 w-28 text-center">Select</th>
+                    <th className="py-3.5 px-4 w-28 text-center">
+                      <span className="print:hidden">Select</span>
+                      <span className="hidden print:inline">Tick ✓</span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 text-slate-800">
@@ -1404,8 +1452,11 @@ export default function PrimarySpeakingAssessmentForm() {
                             name="cefrLevelRadio"
                             checked={isSelected}
                             onChange={() => setSelectedLevel(item.level)}
-                            className="w-4 h-4 text-violet-600 focus:ring-violet-500 cursor-pointer"
+                            className="w-4 h-4 text-violet-600 focus:ring-violet-500 cursor-pointer print:hidden"
                           />
+                          <span className="hidden print:inline-flex items-center justify-center w-6 h-6 border-2 border-slate-600 rounded text-sm font-black text-violet-700">
+                            {isSelected ? "✓" : ""}
+                          </span>
                         </td>
                       </tr>
                     );
@@ -1429,8 +1480,38 @@ export default function PrimarySpeakingAssessmentForm() {
                     ? "Enter teacher comments, story sequencing observations, and fluency remarks..."
                     : "Additional notes on pronunciation, confidence, non-verbal gestures..."
                 }
-                className="w-full bg-slate-50 border border-slate-200 focus:border-violet-500 focus:bg-white rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-800 transition-all focus:outline-none focus:ring-4 focus:ring-violet-100"
+                className="w-full bg-slate-50 border border-slate-200 focus:border-violet-500 focus:bg-white rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-800 transition-all focus:outline-none focus:ring-4 focus:ring-violet-100 print:hidden"
               />
+              {/* Print: the typed comments, or ruled lines to write them by hand */}
+              <div className="hidden print:block">
+                {teacherGeneralComments.trim() ? (
+                  <p className="text-[13px] text-slate-900 leading-relaxed border-b border-slate-400 pb-1">
+                    {teacherGeneralComments}
+                  </p>
+                ) : (
+                  <div className="space-y-5 pt-3">
+                    <div className="border-b border-dotted border-slate-500" />
+                    <div className="border-b border-dotted border-slate-500" />
+                    <div className="border-b border-dotted border-slate-500" />
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Print-only sign-off to fill in by hand */}
+            <div className="hidden print:grid grid-cols-3 gap-x-6 pt-4 text-xs font-bold text-slate-700">
+              {[
+                ["Level awarded", selectedLevel || ""],
+                ["Assessor name", ""],
+                ["Date", ""],
+              ].map(([label, value]) => (
+                <div key={label} className="flex items-end gap-2">
+                  <span className="shrink-0">{label}:</span>
+                  <span className="flex-1 border-b border-slate-600 pb-0.5 font-black text-slate-900 text-center">
+                    {value || "\u00A0"}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
 

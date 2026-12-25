@@ -944,7 +944,7 @@ export default function PrimaryListeningAssessmentForm() {
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-cyan-500 via-sky-500 to-cyan-600" />
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 print:flex-row print:items-start print:gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[11px] font-black uppercase tracking-widest text-cyan-600">
@@ -955,7 +955,7 @@ export default function PrimaryListeningAssessmentForm() {
                   {selectedStage}
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-black text-slate-900 mt-1">
+              <h1 className="text-3xl sm:text-4xl font-black text-slate-900 mt-1 print:text-2xl">
                 {({
                   "KG2 / Year 1": "Year 1 / KG2",
                   "Grade 1 / Year 2": "Year 2 / Grade 1",
@@ -981,30 +981,36 @@ export default function PrimaryListeningAssessmentForm() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4 self-start md:self-auto">
+            <div className="flex flex-col sm:flex-row items-center gap-4 self-start md:self-auto print:shrink-0">
               <PrintAssessmentButton iconClassName="text-cyan-600" />
 
               {/* Live Score Floating Badge */}
-              <div className="bg-cyan-50 border-2 border-cyan-200 rounded-2xl p-4 flex items-center gap-4 shadow-xs">
+              <div className="bg-cyan-50 border-2 border-cyan-200 rounded-2xl p-4 flex items-center gap-4 shadow-xs print:p-2 print:px-3 print:border print:rounded-lg print:gap-3">
                 <div className="text-center">
                   <span className="text-[10px] font-black text-cyan-700 uppercase tracking-wider block">
                     Acceptable Score
                   </span>
-                  <span className="text-3xl font-black text-cyan-900">
-                    {acceptableCount}{" "}
-                    <span className="text-sm text-cyan-600 font-bold">
+                  <span className="text-3xl font-black text-cyan-900 print:text-base">
+                    <span className={answeredCount ? "" : "print:hidden"}>{acceptableCount}</span>
+                    {!answeredCount && (
+                      <span className="hidden print:inline-block w-8 border-b border-slate-500 align-bottom">&nbsp;</span>
+                    )}{" "}
+                    <span className="text-sm text-cyan-600 font-bold print:text-xs">
                       / 10
                     </span>
                   </span>
                 </div>
-                <div className="h-10 w-px bg-cyan-200" />
+                <div className="h-10 w-px bg-cyan-200 print:h-8" />
                 <div>
                   <span className="text-[10px] font-black text-cyan-700 uppercase tracking-wider block">
                     Current Level
                   </span>
-                  <span className="inline-block px-2.5 py-0.5 mt-0.5 rounded-lg text-xs font-black bg-cyan-600 text-white shadow-2xs">
+                  <span className={`inline-block px-2.5 py-0.5 mt-0.5 rounded-lg text-xs font-black bg-cyan-600 text-white shadow-2xs ${answeredCount ? "" : "print:hidden"}`}>
                     {currentResult.level}
                   </span>
+                  {!answeredCount && (
+                    <span className="hidden print:block mt-1.5 w-20 border-b border-slate-500">&nbsp;</span>
+                  )}
                 </div>
               </div>
             </div>
@@ -1066,7 +1072,7 @@ export default function PrimaryListeningAssessmentForm() {
         <form onSubmit={handleSubmit} className="space-y-8">
           {/* Student & Assessor Info */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs">
-            <h2 className="text-base font-black text-slate-900 mb-6 flex items-center gap-2">
+            <h2 className="text-base font-black text-slate-900 mb-6 flex items-center gap-2 print:mb-2">
               <span className="w-7 h-7 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-extrabold">
                 1
               </span>
@@ -1085,7 +1091,7 @@ export default function PrimaryListeningAssessmentForm() {
                 }));
               }}
             />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 print:grid-cols-2 print:gap-x-4 print:gap-y-2">
               <div>
                 <label className="block text-xs font-extrabold text-slate-700 mb-1.5">
                   Student Name <span className="text-rose-500">*</span>
@@ -1171,12 +1177,26 @@ export default function PrimaryListeningAssessmentForm() {
                 </p>
               </div>
 
-              <div className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+              <div className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-auto print:hidden">
                 Completed:{" "}
                 <span className="font-extrabold text-slate-900">
                   {answeredCount}
                 </span>{" "}
                 of 10
+              </div>
+
+              {/* Print-only totals to fill in by hand (kept in the header so they never spill onto their own page) */}
+              <div className="hidden print:flex items-end gap-4 text-xs font-bold text-slate-700 shrink-0">
+                <span className="flex items-end gap-1">
+                  Acceptable:
+                  <span className="inline-block w-9 border-b border-slate-600 text-center">{answeredCount ? acceptableCount : "\u00A0"}</span>
+                  / 10
+                </span>
+                <span className="flex items-end gap-1">
+                  Not acceptable:
+                  <span className="inline-block w-9 border-b border-slate-600 text-center">{answeredCount ? notAcceptableCount : "\u00A0"}</span>
+                  / 10
+                </span>
               </div>
             </div>
 
@@ -1219,6 +1239,11 @@ export default function PrimaryListeningAssessmentForm() {
                         {/* Question Text */}
                         <td className="py-4 px-4 font-bold text-slate-800">
                           <div className="text-sm font-extrabold">{q.text}</div>
+                          {/* Print-only line to write the pupil's answer */}
+                          <div className="hidden print:flex items-end gap-1.5 mt-3 text-[11px] font-semibold text-slate-500">
+                            <span>Answer:</span>
+                            <span className="flex-1 border-b border-dotted border-slate-500">&nbsp;</span>
+                          </div>
                           {aiAnswers && aiAnswers[idx] && aiAnswers[idx].trim().length > 0 && (
                             <div className="mt-3 text-sm text-indigo-700 bg-indigo-50/50 p-3 rounded-xl border border-indigo-100 shadow-inner">
                               <span className="font-bold mr-1">Student Answer (AI):</span> "{aiAnswers[idx]}"
@@ -1240,7 +1265,7 @@ export default function PrimaryListeningAssessmentForm() {
                           <button
                             type="button"
                             onClick={() => handleAnswerSelect(idx, true)}
-                            className={`w-full py-2.5 px-3 rounded-xl font-extrabold text-xs transition-all duration-200 flex items-center justify-center gap-1.5 ${
+                            className={`w-full py-2.5 px-3 rounded-xl font-extrabold text-xs transition-all duration-200 flex items-center justify-center gap-1.5 print:hidden ${
                               isAcceptable
                                 ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30 scale-[1.02]"
                                 : "bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-800"
@@ -1249,6 +1274,9 @@ export default function PrimaryListeningAssessmentForm() {
                             <span>✓</span>
                             <span>Acceptable</span>
                           </button>
+                          <span className="hidden print:inline-flex items-center justify-center w-6 h-6 border-2 border-slate-600 rounded text-sm font-black text-emerald-700">
+                            {isAcceptable ? "✓" : ""}
+                          </span>
                         </td>
 
                         {/* Not Acceptable Option */}
@@ -1256,7 +1284,7 @@ export default function PrimaryListeningAssessmentForm() {
                           <button
                             type="button"
                             onClick={() => handleAnswerSelect(idx, false)}
-                            className={`w-full py-2.5 px-3 rounded-xl font-extrabold text-xs transition-all duration-200 flex items-center justify-center gap-1.5 ${
+                            className={`w-full py-2.5 px-3 rounded-xl font-extrabold text-xs transition-all duration-200 flex items-center justify-center gap-1.5 print:hidden ${
                               isNotAcceptable
                                 ? "bg-rose-600 text-white shadow-md shadow-rose-600/30 scale-[1.02]"
                                 : "bg-slate-100 text-slate-600 hover:bg-rose-100 hover:text-rose-800"
@@ -1265,6 +1293,9 @@ export default function PrimaryListeningAssessmentForm() {
                             <span>✗</span>
                             <span>Not acceptable</span>
                           </button>
+                          <span className="hidden print:inline-flex items-center justify-center w-6 h-6 border-2 border-slate-600 rounded text-sm font-black text-rose-700">
+                            {isNotAcceptable ? "✗" : ""}
+                          </span>
                         </td>
                       </tr>
                     );
@@ -1274,7 +1305,7 @@ export default function PrimaryListeningAssessmentForm() {
             </div>
 
             {/* Quick Answer Helpers */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 print:hidden">
               <div className="flex items-center gap-4">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
@@ -1302,7 +1333,7 @@ export default function PrimaryListeningAssessmentForm() {
           </div>
 
           {/* Rubric and Level Result (Image 2) */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6 print:break-inside-avoid">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
@@ -1318,7 +1349,7 @@ export default function PrimaryListeningAssessmentForm() {
               </div>
 
               {/* Current Calculated Outcome */}
-              <div className="flex items-center gap-3 bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-2xl">
+              <div className={`flex items-center gap-3 bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-2xl ${answeredCount ? "" : "print:hidden"}`}>
                 <span className="text-xs font-extrabold text-slate-500">
                   Result:
                 </span>
@@ -1362,20 +1393,24 @@ export default function PrimaryListeningAssessmentForm() {
                             : RUBRIC_BANDS
                   ).map((r, i) => {
                     const isCurrentBand = currentResult.level === r.level;
+                    // On a blank printed sheet no band is picked yet, so don't highlight one
+                    const blankPrint = !answeredCount
+                      ? "print:!bg-white print:!font-medium print:!shadow-none"
+                      : "";
 
                     return (
                       <tr
                         key={i}
                         className={`transition-colors ${
                           isCurrentBand
-                            ? `${r.highlightBorder} font-extrabold shadow-inner`
+                            ? `${r.highlightBorder} font-extrabold shadow-inner ${blankPrint}`
                             : "hover:bg-slate-50/80"
                         }`}
                       >
                         <td className="py-3 px-4 font-mono font-bold">
                           <div className="flex items-center gap-2">
                             {isCurrentBand && (
-                              <span className="w-2 h-2 rounded-full bg-blue-600 animate-ping" />
+                              <span className="w-2 h-2 rounded-full bg-blue-600 animate-ping print:hidden" />
                             )}
                             <span>{r.range}</span>
                           </div>
@@ -1384,7 +1419,7 @@ export default function PrimaryListeningAssessmentForm() {
                           <span
                             className={`inline-block px-2.5 py-1 rounded-lg font-black text-xs ${
                               isCurrentBand
-                                ? r.badgeColor + " shadow-2xs"
+                                ? r.badgeColor + " shadow-2xs" + (answeredCount ? "" : " print:!bg-slate-100 print:!text-slate-700")
                                 : "bg-slate-100 text-slate-700"
                             }`}
                           >
@@ -1401,10 +1436,30 @@ export default function PrimaryListeningAssessmentForm() {
                 </tbody>
               </table>
             </div>
+
+            {/* Print-only result & sign-off lines to fill in by hand */}
+            <div className="hidden print:grid grid-cols-2 gap-x-8 gap-y-6 pt-4 text-xs font-bold text-slate-700">
+              {[
+                ["Level awarded", answeredCount ? currentResult.level : ""],
+                ["Total Acceptable (/10)", answeredCount ? String(acceptableCount) : ""],
+                ["Assessor name", ""],
+                ["Date", ""],
+              ].map(([label, value]) => (
+                <div key={label} className="flex items-end gap-2">
+                  <span className="shrink-0">{label}:</span>
+                  <span className="flex-1 border-b border-slate-600 pb-0.5 font-black text-slate-900">{value || "\u00A0"}</span>
+                </div>
+              ))}
+              <div className="col-span-2 flex items-end gap-2">
+                <span className="shrink-0">Comments:</span>
+                <span className="flex-1 border-b border-slate-600">&nbsp;</span>
+              </div>
+              <div className="col-span-2 border-b border-slate-600">&nbsp;</div>
+            </div>
           </div>
 
           {/* Submission Bar */}
-          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 print:hidden">
             <div className="text-xs text-slate-500 font-medium">
               Ready to submit:{" "}
               <strong className="text-slate-800">{answeredCount}/10</strong>{" "}
