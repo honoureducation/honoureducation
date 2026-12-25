@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import logo from '../assets/logonew.PNG';
 
 export default function Footer() {
@@ -59,6 +60,7 @@ export default function Footer() {
           <div className="flex items-center gap-4">
             <a href="#!" className="text-slate-500 hover:text-slate-300 text-xs transition-colors">Privacy Policy</a>
             <a href="#!" className="text-slate-500 hover:text-slate-300 text-xs transition-colors">Terms of Service</a>
+            <Link to="/admin" className="text-slate-500 hover:text-slate-300 text-xs transition-colors">Admin</Link>
           </div>
         </div>
       </div>
