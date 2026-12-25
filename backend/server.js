@@ -41,13 +41,21 @@ app.use(express.json());
 // MongoDB Connection
 const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/student-assessment';
 
-mongoose.connect(mongoURI, { serverSelectionTimeoutMS: 8000 })
-  .then(() => console.log('✅ MongoDB connected successfully to database:', mongoose.connection.name))
-  .catch(err => {
-    console.log('ℹ️ MongoDB connection note:', err.message);
-    console.log('ℹ️ MongoDB not detected (offline/demo mode enabled).');
-    console.log('👉 You can log in using: teacher@school.edu / teacher123');
-  });
+// Mongoose does not retry a failed *first* connection, so if the network/VPN is
+// down when the server starts, every query would time out until a restart.
+// Keep retrying in the background instead.
+const MONGO_RETRY_MS = 15000;
+const connectToMongo = () => {
+  mongoose.connect(mongoURI, { serverSelectionTimeoutMS: 8000 })
+    .then(() => console.log('✅ MongoDB connected successfully to database:', mongoose.connection.name))
+    .catch(err => {
+      console.log('ℹ️ MongoDB connection note:', err.message);
+      console.log(`ℹ️ MongoDB not reachable — retrying in ${MONGO_RETRY_MS / 1000}s (offline/demo mode until then).`);
+      console.log('👉 You can log in using: teacher@school.edu / teacher123');
+      setTimeout(connectToMongo, MONGO_RETRY_MS);
+    });
+};
+connectToMongo();
 
 // Routes
 const assessmentRoutes = require('./routes/assessmentRoutes');
