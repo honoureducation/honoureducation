@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Automatically detect whether we are running on localhost or production
 const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-const API_BASE_URL = process.env.REACT_APP_API_URL
+export const API_BASE_URL = process.env.REACT_APP_API_URL
   ? (process.env.REACT_APP_API_URL.endsWith('/api') ? process.env.REACT_APP_API_URL : `${process.env.REACT_APP_API_URL}/api`)
   : (isLocalhost ? 'http://localhost:5002/api' : 'https://honoureducation.onrender.com/api');
 

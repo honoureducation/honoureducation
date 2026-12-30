@@ -55,6 +55,7 @@ const connectToMongo = () => {
       setTimeout(connectToMongo, MONGO_RETRY_MS);
     });
 };
+require('./utils/starterResources'); // adds the starter resources once connected
 connectToMongo();
 
 // Routes
@@ -64,6 +65,7 @@ const adminRoutes = require('./routes/adminRoutes');
 const schoolRoutes = require('./routes/schoolRoutes');
 const studentRoutes = require('./routes/studentRoutes');
 const contactRoutes = require('./routes/contactRoutes');
+const resourceRoutes = require('./routes/resourceRoutes');
 
 app.use('/api/assessments', assessmentRoutes);
 app.use('/api/auth', authRoutes);
@@ -71,6 +73,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/schools', schoolRoutes);
 app.use('/api/students', studentRoutes);
 app.use('/api/contact', contactRoutes);
+app.use('/api/resources', resourceRoutes);
 app.use('/api/lms', lms.router);
 
 // Health check
