@@ -1,7 +1,6 @@
 // All learner-facing course store pages live under /learn/*.
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
-import { LearnerProvider } from './LearnerContext';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { LearnSubnav, RequireLearner } from './components';
 import Catalog from './pages/Catalog';
 import CourseDetail from './pages/CourseDetail';
@@ -12,10 +11,14 @@ import MyOrders from './pages/MyOrders';
 import CheckoutSuccess from './pages/CheckoutSuccess';
 import Account from './pages/Account';
 
+// The course player has its own bar with a way back to My courses.
+export const isPlayerPath = (pathname) => /^\/learn\/my-courses\/[^/]+/.test(pathname);
+
 export default function LearnRoutes() {
+  const { pathname } = useLocation();
   return (
-    <LearnerProvider>
-      <LearnSubnav />
+    <>
+      {!isPlayerPath(pathname) && <LearnSubnav />}
       <Routes>
         <Route index element={<Catalog />} />
         <Route path="courses/:slug" element={<CourseDetail />} />
@@ -30,6 +33,6 @@ export default function LearnRoutes() {
         <Route path="checkout/success" element={<RequireLearner><CheckoutSuccess /></RequireLearner>} />
         <Route path="*" element={<Navigate to="/learn" replace />} />
       </Routes>
-    </LearnerProvider>
+    </>
   );
 }

@@ -6,6 +6,7 @@ import AdminContactMessages from './AdminContactMessages';
 import AdminResources from './AdminResources';
 import AssessmentList from './AssessmentList';
 import LmsAdmin, { LMS_NAV } from '../lms/admin/LmsAdmin';
+import { confirmLeave } from '../lms/admin/leaveGuard';
 import WorkspaceSwitcher, { readWorkspace, saveWorkspace } from '../lms/admin/WorkspaceSwitcher';
 
 import {
@@ -34,10 +35,12 @@ export default function AdminDashboard() {
   const [workspace, setWorkspace] = useState(() => (isPlatformAdmin ? readWorkspace() : 'assessments'));
   const [lmsTab, setLmsTab] = useState('overview');
   const [lmsRefresh, setLmsRefresh] = useState(0);
+  const [lmsVisit, setLmsVisit] = useState(0);
   const inCourses = workspace === 'courses';
   const tabView = inCourses ? '__courses__' : activeTab;
 
   const switchWorkspace = (ws) => {
+    if (ws !== workspace && !confirmLeave()) return;
     setWorkspace(ws);
     saveWorkspace(ws);
     setIsMobileMenuOpen(false);
@@ -222,8 +225,11 @@ export default function AdminDashboard() {
                 <button
                   key={item.id}
                   onClick={() => {
-                    setLmsTab(item.id);
                     setIsMobileMenuOpen(false);
+                    if (item.id === 'new' && lmsTab === 'new') return; // already creating one
+                    if (!confirmLeave()) return;
+                    setLmsTab(item.id);
+                    setLmsVisit((n) => n + 1);
                   }}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${item.cta
                     ? `mb-4 justify-center font-bold border ${lmsTab === item.id ? 'bg-emerald-500 border-emerald-400 text-white shadow-lg shadow-emerald-500/30' : 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500 hover:text-white'}`
@@ -516,7 +522,7 @@ export default function AdminDashboard() {
 
           {tabView === 'resources' && isPlatformAdmin && <AdminResources />}
 
-          {inCourses && <LmsAdmin tab={lmsTab} onTabChange={setLmsTab} refreshKey={lmsRefresh} />}
+          {inCourses && <LmsAdmin tab={lmsTab} onTabChange={setLmsTab} refreshKey={lmsRefresh} visit={lmsVisit} />}
 
           {tabView === 'teachers' && (
             <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">

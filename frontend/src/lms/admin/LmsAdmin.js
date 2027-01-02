@@ -17,7 +17,7 @@ export const LMS_NAV = [
   { id: 'learners', label: 'Learners', icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z' },
 ];
 
-export default function LmsAdmin({ tab = 'overview', onTabChange, refreshKey = 0 }) {
+export default function LmsAdmin({ tab = 'overview', onTabChange, refreshKey = 0, visit = 0 }) {
   const [editingId, setEditingId] = useState(null);
   const [meta, setMeta] = useState(null);
 
@@ -25,12 +25,13 @@ export default function LmsAdmin({ tab = 'overview', onTabChange, refreshKey = 0
     lmsAdminAPI.get('/meta').then((r) => setMeta(r.data)).catch((e) => toast.error(errorMessage(e, 'Course store unavailable')));
   }, [refreshKey]);
 
-  // Changing sidebar section closes the editor, unless we are switching to open one.
+  // Choosing a sidebar item (even the current one: `visit` counts the clicks) closes the
+  // editor, unless we are switching to open one.
   const pendingEdit = useRef(null);
   useEffect(() => {
     setEditingId(pendingEdit.current);
     pendingEdit.current = null;
-  }, [tab]);
+  }, [tab, visit]);
 
   const go = (t) => onTabChange && onTabChange(t);
 

@@ -32,7 +32,7 @@ const FRONTEND_URL = (process.env.FRONTEND_URL || 'http://localhost:3000').repla
 // How long signed file links stay valid (seconds). Long enough to watch a video.
 const SIGNED_URL_TTL = parseInt(process.env.LMS_SIGNED_URL_TTL, 10) || 2 * 60 * 60;
 
-const MATERIAL_TYPES = ['video', 'pdf', 'document', 'audio', 'image', 'link', 'text'];
+const MATERIAL_TYPES = ['video', 'pdf', 'document', 'audio', 'image', 'link', 'text', 'lesson', 'quiz'];
 const FILE_MATERIAL_TYPES = ['video', 'pdf', 'document', 'audio', 'image'];
 
 const isSupportedCurrency = (c) => Object.prototype.hasOwnProperty.call(CURRENCIES, String(c || '').toLowerCase());

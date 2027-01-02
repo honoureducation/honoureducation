@@ -58,7 +58,8 @@ import WritingAssessmentLandmarkStudentSheet from "./pages/WritingAssessmentLand
 import AssessmentList from "./pages/AssessmentList";
 import Profile from "./pages/Profile";
 import SetPassword from "./pages/SetPassword";
-import LearnRoutes from "./lms/LearnRoutes";
+import LearnRoutes, { isPlayerPath } from "./lms/LearnRoutes";
+import { LearnerProvider } from "./lms/LearnerContext";
 import "./index.css";
 
 // Scroll to top on route change
@@ -80,7 +81,7 @@ function LayoutWrapper({ children }) {
     <div className="flex flex-col min-h-screen bg-slate-50">
       {!isAdminPath && <Navbar />}
       <div className="flex-grow">{children}</div>
-      {!isAdminPath && <Footer />}
+      {!isAdminPath && !isPlayerPath(location.pathname) && <Footer />}
     </div>
   );
 }
@@ -101,6 +102,7 @@ function App() {
         pauseOnHover
         theme="light"
       />
+      <LearnerProvider>
       <LayoutWrapper>
         <Routes>
           {/* Public Routes */}
@@ -1165,6 +1167,7 @@ function App() {
           />
         </Routes>
       </LayoutWrapper>
+      </LearnerProvider>
     </Router>
   );
 }

@@ -37,11 +37,14 @@ export default function MyCourses() {
                 to={`/learn/my-courses/${c.slug}`}
                 footer={
                   <div>
-                    <div className="flex justify-between text-xs font-semibold text-slate-500 mb-1.5">
+                    <div className="flex justify-between text-sm text-slate-600 mb-1.5">
                       <span>{c.progressPercent === 100 ? 'Completed' : c.progressPercent ? 'In progress' : 'Not started'}</span>
                       <span>{c.progressPercent || 0}%</span>
                     </div>
                     <ProgressBar value={c.progressPercent} />
+                    <span className="mt-4 flex min-h-[44px] items-center justify-center rounded-xl bg-blue-600 px-4 font-bold text-white group-hover:bg-blue-700">
+                      {c.progressPercent === 100 ? 'Review course' : c.progressPercent ? 'Continue' : 'Start course'}
+                    </span>
                   </div>
                 }
               />

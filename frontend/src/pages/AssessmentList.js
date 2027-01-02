@@ -8,6 +8,12 @@ import {
   secondarySkillOf,
   cefrOf,
 } from "../utils/secondaryFrameworks";
+import {
+  PRIMARY_FRAMEWORKS,
+  primarySkillOf,
+  primaryBandOf,
+} from "../utils/primaryFrameworks";
+import NextStepsCard from "../components/NextStepsCard";
 
 const LISTENING_P1_QUESTIONS = [
   "What is your name?",
@@ -382,34 +388,20 @@ function formatDate(d) {
   });
 }
 
-/* ── Secondary next steps (Y7-13 Assessment to Instruction) ── */
-function SecondaryNextSteps({ assessment }) {
-  const skill = secondarySkillOf(assessment);
-  const level = cefrOf(assessment);
+/* ── Next steps (Primary FS1-Year 6 / Secondary Y7-13 Assessment to Instruction) ── */
+function NextSteps({ assessment }) {
+  const isPrimary = isPrimaryAssessment(assessment);
+  const skill = isPrimary ? primarySkillOf(assessment) : secondarySkillOf(assessment);
+  const level = isPrimary ? primaryBandOf(assessment) : cefrOf(assessment);
   if (!skill || !level) return null;
-  const framework = SECONDARY_FRAMEWORKS[skill];
-  const row = framework.levels[level];
+  const framework = (isPrimary ? PRIMARY_FRAMEWORKS : SECONDARY_FRAMEWORKS)[skill];
+  const bandName = CEFR_BAND_NAMES[level];
   return (
-    <div className="rounded-xl border border-indigo-200 overflow-hidden">
-      <div className="flex items-center gap-2.5 px-4 py-2.5 bg-indigo-50 border-b border-indigo-200">
-        <span className="px-2 py-0.5 rounded-md bg-white border border-indigo-200 text-indigo-700 text-xs font-black">
-          {level}
-        </span>
-        <p className="text-xs font-black text-indigo-900 uppercase tracking-wider">
-          Next Steps · {framework.title} {CEFR_BAND_NAMES[level]}
-        </p>
-      </div>
-      <dl className="divide-y divide-slate-100 bg-white">
-        {framework.columns.map(([key, label]) => (
-          <div key={key} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-3 px-4 py-2">
-            <dt className="text-[10px] font-black text-slate-500 uppercase tracking-wider pt-0.5">
-              {label}
-            </dt>
-            <dd className="sm:col-span-2 text-xs text-slate-800 font-medium">{row[key]}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+    <NextStepsCard
+      framework={framework}
+      level={level}
+      heading={`Next steps: ${framework.title}${bandName ? ` — ${bandName}` : ""}`}
+    />
   );
 }
 
@@ -497,8 +489,8 @@ function DetailModal({ assessment: a, onClose }) {
         </div>
 
         <div className="modal-body space-y-6">
-          {/* Secondary: framework row for the level reached */}
-          <SecondaryNextSteps assessment={a} />
+          {/* Framework row for the level reached */}
+          <NextSteps assessment={a} />
 
           {/* Meta grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">

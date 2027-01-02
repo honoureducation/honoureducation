@@ -1,23 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { assessmentAPI } from '../services/api';
-import { studentLabel, setSelectedStudent } from '../utils/students';
+import { studentLabel, setSelectedStudent, tierForYearGroup } from '../utils/students';
 import {
   SECONDARY_FRAMEWORKS,
-  SECONDARY_SKILL_ORDER,
+  SECONDARY_SKILL_ORDER as SKILL_ORDER,
   CEFR_BAND_NAMES,
   latestSecondaryResults,
   scoreTextOf,
 } from '../utils/secondaryFrameworks';
-
-const LEVEL_STYLES = {
-  A1: 'bg-red-50 text-red-700 border-red-200',
-  A2: 'bg-orange-50 text-orange-700 border-orange-200',
-  B1: 'bg-amber-50 text-amber-700 border-amber-200',
-  B2: 'bg-blue-50 text-blue-700 border-blue-200',
-  C1: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  C2: 'bg-violet-50 text-violet-700 border-violet-200',
-};
+import { PRIMARY_FRAMEWORKS, latestPrimaryResults } from '../utils/primaryFrameworks';
+import NextStepsCard, { LEVEL_STYLES } from './NextStepsCard';
 
 const norm = (v) => String(v || '').trim().replace(/\s+/g, ' ').toLowerCase();
 
@@ -44,29 +37,35 @@ const formatDate = (d) => {
 };
 
 /**
- * Pop-up for a secondary student: shows the CEFR level reached in each skill
- * and the matching row of the Y7-13 Assessment-to-Instruction Framework.
+ * Pop-up for a student: shows the CEFR level reached in each skill and the
+ * matching row of the Primary (FS1-Year 6) or Secondary (Y7-13)
+ * Assessment-to-Instruction Framework.
  */
 export default function StudentNextStepsModal({ student, onClose }) {
+  const tier = student.tier || tierForYearGroup(student.yearGroup);
+  const isPrimary = tier === 'primary';
+  const frameworks = isPrimary ? PRIMARY_FRAMEWORKS : SECONDARY_FRAMEWORKS;
   const [results, setResults] = useState(null);
   const [error, setError] = useState('');
+  const [selectedSkill, setSelectedSkill] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
     setResults(null);
+    setSelectedSkill(null);
     setError('');
     assessmentAPI
       .getAllAssessments()
       .then((list) => {
         if (cancelled) return;
         const mine = (Array.isArray(list) ? list : []).filter(belongsTo(student));
-        setResults(latestSecondaryResults(mine));
+        setResults(isPrimary ? latestPrimaryResults(mine) : latestSecondaryResults(mine));
       })
       .catch((e) => !cancelled && setError(e.message));
     return () => {
       cancelled = true;
     };
-  }, [student]);
+  }, [student, isPrimary]);
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -74,7 +73,8 @@ export default function StudentNextStepsModal({ student, onClose }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const assessedSkills = results ? SECONDARY_SKILL_ORDER.filter((k) => results[k]) : [];
+  const assessedSkills = results ? SKILL_ORDER.filter((k) => results[k]) : [];
+  const activeSkill = selectedSkill || assessedSkills[0];
 
   return (
     <div
@@ -92,7 +92,7 @@ export default function StudentNextStepsModal({ student, onClose }) {
         <div className="flex items-start justify-between gap-4 p-6 border-b border-slate-100">
           <div>
             <p className="text-[11px] font-black uppercase tracking-widest text-indigo-600">
-              Secondary · Assessment to Instruction
+              {isPrimary ? 'Primary' : 'Secondary'} · Assessment to Instruction
             </p>
             <h2 className="text-2xl font-black text-slate-900 mt-1">{studentLabel(student)}</h2>
             <p className="text-sm text-slate-500 mt-0.5">
@@ -132,75 +132,73 @@ export default function StudentNextStepsModal({ student, onClose }) {
 
           {results && (
             <>
-              {/* Summary: one tile per skill */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {SECONDARY_SKILL_ORDER.map((skill) => {
-                  const r = results[skill];
-                  return (
-                    <a
-                      key={skill}
-                      href={r ? `#next-steps-${skill}` : undefined}
-                      className={`rounded-2xl border p-3 text-center ${r ? LEVEL_STYLES[r.level] : 'bg-slate-50 border-slate-200 text-slate-400'}`}
-                    >
-                      <p className="text-[11px] font-black uppercase tracking-wider opacity-80">
-                        {SECONDARY_FRAMEWORKS[skill].title}
-                      </p>
-                      <p className="text-2xl font-black mt-1">{r ? r.level : '—'}</p>
-                      <p className="text-[11px] font-bold">{r ? CEFR_BAND_NAMES[r.level] : 'Not assessed yet'}</p>
-                    </a>
-                  );
-                })}
+              {/* One tile per skill; choosing one shows its next steps below */}
+              <div>
+                {assessedSkills.length > 1 && (
+                  <p className="mb-2 text-sm text-slate-600 print:hidden">Choose a skill to see its next steps.</p>
+                )}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {SKILL_ORDER.map((skill) => {
+                    const r = results[skill];
+                    const active = skill === activeSkill;
+                    return (
+                      <button
+                        key={skill}
+                        type="button"
+                        disabled={!r}
+                        aria-pressed={active}
+                        onClick={() => setSelectedSkill(skill)}
+                        className={`rounded-2xl border p-3 text-center transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+                          r
+                            ? `${LEVEL_STYLES[r.level]} hover:shadow-md`
+                            : 'bg-slate-50 border-slate-200 text-slate-500 cursor-not-allowed'
+                        } ${active ? 'ring-2 ring-indigo-500 ring-offset-2 print:ring-0 print:ring-offset-0' : ''}`}
+                      >
+                        <span className="block text-xs font-bold">{frameworks[skill].title}</span>
+                        <span className={`block ${isPrimary ? 'text-lg' : 'text-2xl'} font-black mt-1 whitespace-nowrap`}>
+                          {r ? r.level : '—'}
+                        </span>
+                        {(!r || CEFR_BAND_NAMES[r.level]) && (
+                          <span className="block text-xs font-semibold">
+                            {r ? CEFR_BAND_NAMES[r.level] : 'Not assessed yet'}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {assessedSkills.length === 0 && (
                 <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
-                  No secondary Reading, Writing, Speaking or Listening results have been saved for this student yet.
+                  No {tier} Reading, Writing, Speaking or Listening results have been saved for this student yet.
                   Once an assessment is submitted with this student selected, their next steps will appear here.
                 </div>
               )}
 
-              {/* One framework row per assessed skill */}
+              {/* On screen: the chosen skill. In print: every assessed skill. */}
               {assessedSkills.map((skill) => {
                 const { assessment, level } = results[skill];
-                const framework = SECONDARY_FRAMEWORKS[skill];
-                const row = framework.levels[level];
-                const score = scoreTextOf(assessment, skill, level);
+                const bandName = CEFR_BAND_NAMES[level];
+                // Primary totals mean different things per form, so only the band is shown.
+                const score = isPrimary ? '' : scoreTextOf(assessment, skill, level);
                 return (
-                  <section
-                    key={skill}
-                    id={`next-steps-${skill}`}
-                    className="rounded-2xl border border-slate-200 overflow-hidden break-inside-avoid"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 bg-slate-50 border-b border-slate-200">
-                      <div className="flex items-center gap-3">
-                        <span className={`px-2.5 py-1 rounded-lg border text-sm font-black ${LEVEL_STYLES[level]}`}>
-                          {level}
-                        </span>
-                        <h3 className="text-base font-black text-slate-900">
-                          {framework.title} — {CEFR_BAND_NAMES[level]}
-                        </h3>
-                      </div>
-                      <p className="text-xs font-semibold text-slate-500">
-                        {[assessment.assessmentType, score, assessment.term, formatDate(assessment.createdAt)]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </p>
-                    </div>
-                    <dl className="divide-y divide-slate-100">
-                      {framework.columns.map(([key, label]) => (
-                        <div key={key} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 px-5 py-2.5">
-                          <dt className="text-xs font-extrabold text-slate-500 uppercase tracking-wide">{label}</dt>
-                          <dd className="sm:col-span-2 text-sm text-slate-800">{row[key]}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </section>
+                  <div key={skill} className={skill === activeSkill ? '' : 'hidden print:block'}>
+                    <NextStepsCard
+                      framework={frameworks[skill]}
+                      level={level}
+                      heading={`${frameworks[skill].title}${bandName ? ` — ${bandName}` : ''}`}
+                      meta={[assessment.assessmentType, score, assessment.term, formatDate(assessment.createdAt)]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    />
+                  </div>
                 );
               })}
 
               <div className="flex justify-end print:hidden">
                 <Link
-                  to="/assessments?tier=secondary"
+                  to={`/assessments?tier=${tier}`}
                   onClick={() => setSelectedStudent(student)}
                   className="text-sm font-bold text-indigo-600 hover:underline"
                 >

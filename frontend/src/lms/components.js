@@ -3,8 +3,9 @@ import { Link, NavLink, Navigate, useLocation } from 'react-router-dom';
 import { useLearner } from './LearnerContext';
 import { formatPrice, formatDuration } from './api';
 
+// The learner's name and Sign out are in the site navbar.
 export function LearnSubnav() {
-  const { learner, logout } = useLearner();
+  const { learner } = useLearner();
   const linkCls = ({ isActive }) =>
     `px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors ${
       isActive ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -16,19 +17,8 @@ export function LearnSubnav() {
           <NavLink to="/learn" end className={linkCls}>All courses</NavLink>
           {learner && <NavLink to="/learn/my-courses" className={linkCls}>My courses</NavLink>}
           {learner && <NavLink to="/learn/orders" className={linkCls}>Purchases</NavLink>}
+          {learner && <NavLink to="/learn/account" className={linkCls}>Account</NavLink>}
         </nav>
-        <div className="flex items-center gap-2 text-sm">
-          {learner ? (
-            <>
-              <NavLink to="/learn/account" className={linkCls}>
-                {learner.firstName} {learner.lastName}
-              </NavLink>
-              <button onClick={logout} className="px-3 py-1.5 rounded-lg font-semibold text-slate-500 hover:text-rose-600">
-                Sign out
-              </button>
-            </>
-          ) : null}
-        </div>
       </div>
     </div>
   );
@@ -127,8 +117,8 @@ export function CourseCard({ course, to, footer }) {
 
 export function ProgressBar({ value }) {
   return (
-    <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-      <div className="h-full bg-emerald-500 rounded-full transition-all" style={{ width: `${Math.max(0, Math.min(100, value || 0))}%` }} />
+    <div role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={value || 0} className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+      <div className="h-full bg-emerald-600 rounded-full transition-all" style={{ width: `${Math.max(0, Math.min(100, value || 0))}%` }} />
     </div>
   );
 }
@@ -141,6 +131,8 @@ export const TYPE_LABEL = {
   image: 'Image',
   link: 'Link',
   text: 'Reading',
+  lesson: 'Interactive lesson',
+  quiz: 'Quiz',
 };
 
 export function TypeIcon({ type, className = 'w-4 h-4' }) {
@@ -152,6 +144,8 @@ export function TypeIcon({ type, className = 'w-4 h-4' }) {
     image: 'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z',
     link: 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1',
     text: 'M4 6h16M4 12h16M4 18h7',
+    lesson: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z',
+    quiz: 'M9 12l2 2 4-4m5.5 2a8.5 8.5 0 11-17 0 8.5 8.5 0 0117 0z',
   };
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

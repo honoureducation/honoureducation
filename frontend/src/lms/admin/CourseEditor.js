@@ -4,7 +4,9 @@ import { lmsAdminAPI, errorMessage, toMajor, uploadFile, formatBytes, formatDura
 import { Spinner, Thumb, TypeIcon, TYPE_LABEL, Pill, inputCls, btnPrimary, btnSecondary } from '../components';
 import { readDuration } from './uploadHelpers';
 import LessonUploader from './LessonUploader';
+import ModuleBuilder from './ModuleBuilder';
 
+const INTERACTIVE_TYPES = ['lesson', 'quiz']; // edited in the module builder
 const FILE_TYPES = ['video', 'pdf', 'document', 'audio', 'image'];
 const ACCEPT = {
   video: 'video/*',
@@ -34,6 +36,7 @@ export default function CourseEditor({ courseId, meta, onBack }) {
   const [thumbBusy, setThumbBusy] = useState(false);
   const [newSection, setNewSection] = useState('');
   const [materialModal, setMaterialModal] = useState(null); // { section, material? }
+  const [builder, setBuilder] = useState(null); // {} = new module, { sectionId, open? } = existing one
   const [uploadSection, setUploadSection] = useState(null); // section id showing the bulk uploader
 
   const load = useCallback(async () => {
@@ -62,6 +65,18 @@ export default function CourseEditor({ courseId, meta, onBack }) {
   useEffect(() => { load(); }, [load]);
 
   if (!course || !form) return <Spinner />;
+
+  if (builder) {
+    return (
+      <ModuleBuilder
+        meta={meta}
+        courseId={courseId}
+        sectionId={builder.sectionId}
+        open={builder.open}
+        onExit={() => { setBuilder(null); load(); }}
+      />
+    );
+  }
 
   const currencies = (meta && meta.currencies) || FALLBACK_CURRENCIES;
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
@@ -194,7 +209,14 @@ export default function CourseEditor({ courseId, meta, onBack }) {
     }
   };
 
+  const editMaterial = (s, m) =>
+    INTERACTIVE_TYPES.includes(m.type) ? setBuilder({ sectionId: m.section, open: { materialId: m._id } }) : setMaterialModal({ section: s, material: m });
+
   const previewMaterial = async (m) => {
+    if (INTERACTIVE_TYPES.includes(m.type)) {
+      setBuilder({ sectionId: m.section, open: { materialId: m._id, preview: true } });
+      return;
+    }
     const win = window.open('', '_blank');
     try {
       const { data } = await lmsAdminAPI.get(`/materials/${m._id}/preview`);
@@ -228,6 +250,65 @@ export default function CourseEditor({ courseId, meta, onBack }) {
           {course.status !== 'archived' && <button onClick={() => setStatus('archived')} className={btnSecondary}>Archive</button>}
           <button onClick={remove} className="inline-flex items-center rounded-xl px-4 py-2.5 font-bold text-rose-600 hover:bg-rose-50">Delete</button>
         </div>
+      </div>
+
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-lg font-bold text-slate-900">Modules</h3>
+          <button type="button" onClick={() => setBuilder({})} className={btnPrimary}>+ Create module</button>
+        </div>
+        {curriculum.length === 0 && <p className="text-sm text-slate-500">No modules yet. Create one to add pages, micro-activities and a quiz.</p>}
+        {curriculum.map((s, si) => (
+          <div key={s._id} className="rounded-xl border border-slate-200 overflow-hidden">
+            <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-50 border-b border-slate-200">
+              <span className="flex-1 font-bold text-slate-800">{s.title}</span>
+              <button className={iconBtn} disabled={si === 0} onClick={() => moveSection(si, -1)} title="Move up">↑</button>
+              <button className={iconBtn} disabled={si === curriculum.length - 1} onClick={() => moveSection(si, 1)} title="Move down">↓</button>
+              <button className="text-xs font-bold text-slate-500 hover:text-slate-900 px-2" onClick={() => renameSection(s)}>Rename</button>
+              <button className="text-xs font-bold text-blue-700 hover:underline px-2" onClick={() => setBuilder({ sectionId: s._id })}>Edit module</button>
+              <button className="text-xs font-bold text-rose-600 hover:underline px-2" onClick={() => deleteSection(s)}>Delete</button>
+            </div>
+            <ul className="divide-y divide-slate-100">
+              {s.materials.map((m, mi) => (
+                <li key={m._id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
+                  <span className="text-slate-400"><TypeIcon type={m.type} /></span>
+                  <span className="flex-1 min-w-0">
+                    <span className="font-medium text-slate-800">{m.title}</span>
+                    <span className="block text-xs text-slate-400">
+                      {TYPE_LABEL[m.type]}
+                      {m.file && m.file.sizeBytes ? ` · ${formatBytes(m.file.sizeBytes)}` : ''}
+                      {m.file && m.file.durationSec ? ` · ${formatDuration(m.file.durationSec)}` : ''}
+                      {m.isPreview ? ' · free preview' : ''}
+                      {m.downloadable ? ' · downloadable' : ''}
+                    </span>
+                  </span>
+                  <button className={iconBtn} disabled={mi === 0} onClick={() => moveMaterial(si, mi, -1)} title="Move up">↑</button>
+                  <button className={iconBtn} disabled={mi === s.materials.length - 1} onClick={() => moveMaterial(si, mi, 1)} title="Move down">↓</button>
+                  <button className="text-xs font-bold text-slate-500 hover:text-slate-900 px-1" onClick={() => previewMaterial(m)}>View</button>
+                  <button className="text-xs font-bold text-blue-600 hover:underline px-1" onClick={() => editMaterial(s, m)}>Edit</button>
+                  <button className="text-xs font-bold text-rose-600 hover:underline px-1" onClick={() => deleteMaterial(m)}>Delete</button>
+                </li>
+              ))}
+              <li className="px-4 py-2.5 space-y-3">
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  <button onClick={() => setBuilder({ sectionId: s._id, open: { add: 'lesson' } })} className="text-sm font-bold text-blue-600 hover:underline">+ Page</button>
+                  <button onClick={() => setBuilder({ sectionId: s._id, open: { add: 'quiz' } })} className="text-sm font-bold text-blue-600 hover:underline">+ Quiz</button>
+                  <button onClick={() => setUploadSection(uploadSection === s._id ? null : s._id)} className="text-sm font-bold text-emerald-600 hover:underline">
+                    {uploadSection === s._id ? '− Hide uploader' : '⇪ Upload files'}
+                  </button>
+                  <button onClick={() => setMaterialModal({ section: s })} className="text-sm font-bold text-blue-600 hover:underline">+ Add link, text or single file</button>
+                </div>
+                {uploadSection === s._id && (
+                  <LessonUploader compact courseId={courseId} sectionId={s._id} onAdded={(m) => setCurriculum((list) => list.map((x) => (x._id === s._id ? { ...x, materials: [...x.materials, m] } : x)))} />
+                )}
+              </li>
+            </ul>
+          </div>
+        ))}
+        <form onSubmit={addSection} className="flex flex-col sm:flex-row gap-3">
+          <input className={inputCls} placeholder="Or add an empty section, e.g. Week 1" value={newSection} onChange={(e) => setNewSection(e.target.value)} />
+          <button className={`${btnSecondary} shrink-0`} disabled={!newSection.trim()}>Add section</button>
+        </form>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
@@ -275,59 +356,6 @@ export default function CourseEditor({ courseId, meta, onBack }) {
           </label>
           <p className="text-xs text-slate-500">16:9 works best, e.g. 1280×720.</p>
         </div>
-      </div>
-
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-        <h3 className="font-bold text-slate-900">Course content</h3>
-        {curriculum.length === 0 && <p className="text-sm text-slate-500">Add a section (e.g. "Week 1" or "Introduction"), then upload materials into it.</p>}
-        {curriculum.map((s, si) => (
-          <div key={s._id} className="rounded-xl border border-slate-200 overflow-hidden">
-            <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-50 border-b border-slate-200">
-              <span className="flex-1 font-bold text-slate-800">{s.title}</span>
-              <button className={iconBtn} disabled={si === 0} onClick={() => moveSection(si, -1)} title="Move up">↑</button>
-              <button className={iconBtn} disabled={si === curriculum.length - 1} onClick={() => moveSection(si, 1)} title="Move down">↓</button>
-              <button className="text-xs font-bold text-slate-500 hover:text-slate-900 px-2" onClick={() => renameSection(s)}>Rename</button>
-              <button className="text-xs font-bold text-rose-600 hover:underline px-2" onClick={() => deleteSection(s)}>Delete</button>
-            </div>
-            <ul className="divide-y divide-slate-100">
-              {s.materials.map((m, mi) => (
-                <li key={m._id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
-                  <span className="text-slate-400"><TypeIcon type={m.type} /></span>
-                  <span className="flex-1 min-w-0">
-                    <span className="font-medium text-slate-800">{m.title}</span>
-                    <span className="block text-xs text-slate-400">
-                      {TYPE_LABEL[m.type]}
-                      {m.file && m.file.sizeBytes ? ` · ${formatBytes(m.file.sizeBytes)}` : ''}
-                      {m.file && m.file.durationSec ? ` · ${formatDuration(m.file.durationSec)}` : ''}
-                      {m.isPreview ? ' · free preview' : ''}
-                      {m.downloadable ? ' · downloadable' : ''}
-                    </span>
-                  </span>
-                  <button className={iconBtn} disabled={mi === 0} onClick={() => moveMaterial(si, mi, -1)} title="Move up">↑</button>
-                  <button className={iconBtn} disabled={mi === s.materials.length - 1} onClick={() => moveMaterial(si, mi, 1)} title="Move down">↓</button>
-                  <button className="text-xs font-bold text-slate-500 hover:text-slate-900 px-1" onClick={() => previewMaterial(m)}>View</button>
-                  <button className="text-xs font-bold text-blue-600 hover:underline px-1" onClick={() => setMaterialModal({ section: s, material: m })}>Edit</button>
-                  <button className="text-xs font-bold text-rose-600 hover:underline px-1" onClick={() => deleteMaterial(m)}>Delete</button>
-                </li>
-              ))}
-              <li className="px-4 py-2.5 space-y-3">
-                <div className="flex flex-wrap gap-4">
-                  <button onClick={() => setUploadSection(uploadSection === s._id ? null : s._id)} className="text-sm font-bold text-emerald-600 hover:underline">
-                    {uploadSection === s._id ? '− Hide uploader' : '⇪ Upload files'}
-                  </button>
-                  <button onClick={() => setMaterialModal({ section: s })} className="text-sm font-bold text-blue-600 hover:underline">+ Add link, text or single file</button>
-                </div>
-                {uploadSection === s._id && (
-                  <LessonUploader compact courseId={courseId} sectionId={s._id} onAdded={(m) => setCurriculum((list) => list.map((x) => (x._id === s._id ? { ...x, materials: [...x.materials, m] } : x)))} />
-                )}
-              </li>
-            </ul>
-          </div>
-        ))}
-        <form onSubmit={addSection} className="flex flex-col sm:flex-row gap-3">
-          <input className={inputCls} placeholder="New section title" value={newSection} onChange={(e) => setNewSection(e.target.value)} />
-          <button className={`${btnSecondary} shrink-0`} disabled={!newSection.trim()}>Add section</button>
-        </form>
       </div>
 
       <CourseEnrollments courseId={courseId} />
@@ -407,7 +435,7 @@ function MaterialModal({ courseId, section, material, onClose, onSaved }) {
 
         <label className="block"><Label>Type</Label>
           <select className={inputCls} value={form.type} onChange={set('type')} disabled={busy}>
-            {Object.entries(TYPE_LABEL).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            {Object.entries(TYPE_LABEL).filter(([id]) => !INTERACTIVE_TYPES.includes(id)).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select>
         </label>
 

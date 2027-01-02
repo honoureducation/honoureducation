@@ -9,9 +9,12 @@ const {
   coursePublicCard,
   publicCurriculum,
   findActiveEnrollment,
+  lockedMaterials,
+  assertUnlocked,
   recomputeProgress,
   materialContent,
 } = require('../helpers');
+const { gradeQuiz, quizForLearner, pickResponses } = require('../interactive');
 
 const findPublishedBySlug = async (slug) => {
   const course = await Course.findOne({ slug: String(slug).toLowerCase(), status: 'published' });
@@ -60,6 +63,7 @@ exports.accessMaterial = asyncHandler(async (req, res) => {
     if (!req.learner) throw httpError(401, 'Please sign in to access this material');
     const enrollment = await findActiveEnrollment(req.learner._id, course._id);
     if (!enrollment) throw httpError(403, 'Purchase this course to access this material');
+    await assertUnlocked(req.learner._id, material);
     enrollment.lastAccessedAt = new Date();
     await enrollment.save();
   }
@@ -110,8 +114,9 @@ exports.myCourse = asyncHandler(async (req, res) => {
   const enrollment = await findActiveEnrollment(req.learner._id, course._id);
   if (!enrollment) throw httpError(403, 'You are not enrolled in this course');
 
-  const [curriculum, progress] = await Promise.all([
+  const [curriculum, locked, progress] = await Promise.all([
     publicCurriculum(course._id),
+    lockedMaterials(req.learner._id, course._id),
     Progress.find({ learner: req.learner._id, course: course._id }).lean(),
   ]);
   const byMaterial = new Map(progress.map((p) => [String(p.material), p]));
@@ -119,6 +124,7 @@ exports.myCourse = asyncHandler(async (req, res) => {
     s.materials.forEach((m) => {
       const p = byMaterial.get(String(m._id));
       m.completed = !!(p && p.completed);
+      m.locked = locked.has(String(m._id));
       m.lastPositionSec = p ? p.lastPositionSec : undefined;
     })
   );
@@ -135,17 +141,58 @@ exports.myMaterial = asyncHandler(async (req, res) => {
   if (!material) throw httpError(404, 'Material not found');
   const enrollment = await findActiveEnrollment(req.learner._id, material.course);
   if (!enrollment) throw httpError(403, 'You are not enrolled in this course');
+  await assertUnlocked(req.learner._id, material);
   enrollment.lastAccessedAt = new Date();
   await enrollment.save();
-  res.json({ material: await materialContent(req, material) });
+  const progress = await Progress.findOne({ learner: req.learner._id, material: material._id });
+  res.json({ material: await materialContent(req, material, { progress }) });
+});
+
+// Loads a material the learner owns and has unlocked.
+const loadOwnMaterial = async (req, type) => {
+  if (!isId(req.params.id)) throw httpError(404, 'Material not found');
+  const material = await Material.findById(req.params.id);
+  if (!material || (type && material.type !== type)) throw httpError(404, 'Material not found');
+  if (!(await findActiveEnrollment(req.learner._id, material.course))) throw httpError(403, 'You are not enrolled in this course');
+  await assertUnlocked(req.learner._id, material);
+  return material;
+};
+
+// PUT /me/materials/:id/responses { responses: { fieldId: text } } — micro-activity answers.
+exports.saveResponses = asyncHandler(async (req, res) => {
+  const material = await loadOwnMaterial(req, 'lesson');
+  const set = { course: material.course };
+  Object.entries(pickResponses(material.blocks, req.body.responses)).forEach(([id, v]) => {
+    set[`responses.${id}`] = v;
+  });
+  await Progress.updateOne({ learner: req.learner._id, material: material._id }, { $set: set }, { upsert: true });
+  res.json({ saved: true });
+});
+
+// POST /me/materials/:id/quiz { answers: [optionIndex, ...] } — marked here, never in the browser.
+// Below the pass mark only the score comes back; the answers open once the quiz is passed.
+exports.submitQuiz = asyncHandler(async (req, res) => {
+  const material = await loadOwnMaterial(req, 'quiz');
+  const key = { learner: req.learner._id, material: material._id };
+  const before = await Progress.findOne(key);
+  if (before && before.quiz && before.quiz.passedAt) throw httpError(409, 'You have already passed this quiz');
+
+  const { score, passed } = gradeQuiz(material.quiz, req.body.answers);
+  const set = { course: material.course };
+  if (passed) Object.assign(set, { completed: true, 'quiz.passedAt': new Date(), 'quiz.passedAnswers': req.body.answers });
+  const progress = await Progress.findOneAndUpdate(
+    key,
+    { $set: set, $inc: { 'quiz.attempts': 1 }, $max: { 'quiz.bestScore': score } },
+    { upsert: true, new: true }
+  );
+  const progressPercent = await recomputeProgress(req.learner._id, material.course);
+  res.json({ score, passed, progressPercent, quiz: quizForLearner(material.quiz, progress) });
 });
 
 // POST /me/materials/:id/progress { completed?, lastPositionSec? }
 exports.saveProgress = asyncHandler(async (req, res) => {
-  if (!isId(req.params.id)) throw httpError(404, 'Material not found');
-  const material = await Material.findById(req.params.id).select('course');
-  if (!material) throw httpError(404, 'Material not found');
-  if (!(await findActiveEnrollment(req.learner._id, material.course))) throw httpError(403, 'You are not enrolled in this course');
+  const material = await loadOwnMaterial(req);
+  if (material.type === 'quiz') throw httpError(400, 'A quiz is completed by passing it');
 
   const set = {};
   if (typeof req.body.completed === 'boolean') set.completed = req.body.completed;

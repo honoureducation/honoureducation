@@ -6,7 +6,12 @@ const { Course, Section, Material, Order, Enrollment, Learner, Progress } = requ
 const { CURRENCIES, DEFAULT_CURRENCY, MATERIAL_TYPES, FILE_MATERIAL_TYPES, isSupportedCurrency } = require('../config');
 const storage = require('../services/storage');
 const stripeService = require('../services/stripe');
+const { normalizeBlocks, normalizeQuiz, blockImageKeys, blocksForClient } = require('../interactive');
+const templates = require('../templates');
 const { asyncHandler, httpError, isId, apiBase, slugify, escapeRegex, thumbnailUrl, courseStats } = require('../helpers');
+
+// Every stored file a material uses: its own upload plus pictures inside a lesson.
+const materialKeys = (m) => [m.file && m.file.storageKey, ...blockImageKeys(m)].filter(Boolean);
 
 const str = (v, max = 5000) => (typeof v === 'string' ? v.trim().slice(0, max) : undefined);
 
@@ -75,6 +80,7 @@ exports.meta = asyncHandler(async (req, res) => {
     currencies: Object.entries(CURRENCIES).map(([id, c]) => ({ id, ...c })),
     defaultCurrency: DEFAULT_CURRENCY,
     materialTypes: MATERIAL_TYPES,
+    templates: Object.entries(templates).map(([id, t]) => ({ id, title: t.title })),
     storage: storage.useS3 ? 's3' : 'local',
     stripeConfigured: stripeService.isConfigured(),
     webhookConfigured: !!process.env.STRIPE_WEBHOOK_SECRET,
@@ -299,8 +305,8 @@ exports.deleteCourse = asyncHandler(async (req, res) => {
   if ((await Enrollment.exists({ course: course._id })) || (await Order.exists({ 'items.course': course._id, status: { $ne: 'pending' } }))) {
     throw httpError(409, 'This course has buyers or enrolments — archive it instead of deleting');
   }
-  const materials = await Material.find({ course: course._id }).select('file.storageKey');
-  await Promise.all(materials.map((m) => storage.deleteObject(m.file && m.file.storageKey)));
+  const materials = await Material.find({ course: course._id }).select('file.storageKey blocks');
+  await Promise.all(materials.flatMap(materialKeys).map(storage.deleteObject));
   await storage.deleteObject(course.thumbnailKey);
   await Promise.all([
     Material.deleteMany({ course: course._id }),
@@ -378,7 +384,7 @@ exports.deleteSection = asyncHandler(async (req, res) => {
   const section = await Section.findById(req.params.id);
   if (!section) throw httpError(404, 'Section not found');
   const materials = await Material.find({ section: section._id });
-  await Promise.all(materials.map((m) => storage.deleteObject(m.file && m.file.storageKey)));
+  await Promise.all(materials.flatMap(materialKeys).map(storage.deleteObject));
   await Progress.deleteMany({ material: { $in: materials.map((m) => m._id) } });
   await Material.deleteMany({ section: section._id });
   await section.deleteOne();
@@ -405,6 +411,16 @@ const applyMaterialFields = async (material, body, courseId) => {
     material.externalUrl = url;
   }
   if (material.type === 'text' && body.body !== undefined) material.body = str(body.body, 100000);
+  if (material.type === 'lesson' && (body.blocks !== undefined || material.isNew)) {
+    const oldKeys = blockImageKeys(material);
+    material.blocks = await normalizeBlocks(body.blocks, courseId);
+    const kept = new Set(blockImageKeys(material));
+    material.$locals.removedKeys = oldKeys.filter((k) => !kept.has(k));
+  }
+  if (material.type === 'quiz') {
+    if (body.quiz !== undefined || material.isNew) material.quiz = normalizeQuiz(body.quiz);
+    material.isPreview = false; // results need an enrolled learner
+  }
 
   if (FILE_MATERIAL_TYPES.includes(material.type) && body.file && body.file.storageKey) {
     const key = body.file.storageKey;
@@ -444,6 +460,25 @@ exports.createMaterial = asyncHandler(async (req, res) => {
   res.status(201).json({ material });
 });
 
+// POST /courses/:id/templates/:template — add a ready-made module as a new section.
+exports.addTemplate = asyncHandler(async (req, res) => {
+  const course = await loadCourse(req.params.id);
+  const template = Object.prototype.hasOwnProperty.call(templates, req.params.template) && templates[req.params.template];
+  if (!template) throw httpError(404, 'Template not found');
+  const last = await Section.findOne({ course: course._id }).sort({ order: -1 });
+  const section = new Section({ course: course._id, title: template.title, order: last ? last.order + 1 : 0 });
+  const materials = await Promise.all(
+    template.materials.map(async (t, order) => {
+      const m = new Material({ course: course._id, section: section._id, type: t.type, title: t.title, order, uploadedBy: req.user._id });
+      await applyMaterialFields(m, t, course._id);
+      return m;
+    })
+  );
+  await section.save();
+  await Material.insertMany(materials);
+  res.status(201).json({ section, materials });
+});
+
 exports.updateMaterial = asyncHandler(async (req, res) => {
   if (!isId(req.params.id)) throw httpError(404, 'Material not found');
   const material = await Material.findById(req.params.id);
@@ -451,6 +486,7 @@ exports.updateMaterial = asyncHandler(async (req, res) => {
   await applyMaterialFields(material, req.body, material.course);
   await material.save();
   if (material.$locals.replacedKey) await storage.deleteObject(material.$locals.replacedKey);
+  await Promise.all((material.$locals.removedKeys || []).map(storage.deleteObject));
   res.json({ material });
 });
 
@@ -458,7 +494,7 @@ exports.deleteMaterial = asyncHandler(async (req, res) => {
   if (!isId(req.params.id)) throw httpError(404, 'Material not found');
   const material = await Material.findById(req.params.id);
   if (!material) throw httpError(404, 'Material not found');
-  await storage.deleteObject(material.file && material.file.storageKey);
+  await Promise.all(materialKeys(material).map(storage.deleteObject));
   await Progress.deleteMany({ material: material._id });
   await material.deleteOne();
   res.json({ message: 'Material deleted' });
@@ -472,7 +508,12 @@ exports.previewMaterial = asyncHandler(async (req, res) => {
   const url = f.storageKey
     ? await storage.getDownloadUrl({ key: f.storageKey, fileName: f.originalName, mimeType: f.mimeType, inline: true, apiBase: apiBase(req) })
     : material.externalUrl || null;
-  res.json({ url, body: material.body });
+  res.json({
+    url,
+    body: material.body,
+    blocks: material.type === 'lesson' ? await blocksForClient(material.blocks, apiBase(req), { admin: true }) : undefined,
+    quiz: material.quiz,
+  });
 });
 
 // ── Orders ──────────────────────────────────────────────────────────────────

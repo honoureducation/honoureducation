@@ -457,37 +457,30 @@ export default function StudentsPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {visible.map((s) => {
-                    const isSecondary = (s.tier || tierForYearGroup(s.yearGroup)) === 'secondary';
                     return (
                     <tr key={s._id} className="hover:bg-slate-50/60">
                       <td className="px-5 py-3 font-bold text-slate-900">
-                        {isSecondary ? (
-                          <button
-                            type="button"
-                            onClick={() => setNextStepsStudent(s)}
-                            className="text-left text-indigo-700 hover:underline"
-                            title="View CEFR levels and next steps"
-                          >
-                            {studentLabel(s)}
-                          </button>
-                        ) : (
-                          studentLabel(s)
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => setNextStepsStudent(s)}
+                          className="text-left text-indigo-700 hover:underline"
+                          title="View CEFR levels and next steps"
+                        >
+                          {studentLabel(s)}
+                        </button>
                       </td>
                       <td className="px-5 py-3 text-slate-500">{s.studentId}</td>
                       <td className="px-5 py-3 text-slate-700">{s.yearGroup}</td>
                       <td className="px-5 py-3 text-slate-700">{s.class || '—'}</td>
                       <td className="px-5 py-3 text-slate-500">{s.email || '—'}</td>
                       <td className="px-5 py-3 text-right whitespace-nowrap">
-                        {isSecondary && (
-                          <button
-                            type="button"
-                            onClick={() => setNextStepsStudent(s)}
-                            className="text-xs font-bold text-emerald-700 hover:underline mr-4"
-                          >
-                            Next steps
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => setNextStepsStudent(s)}
+                          className="text-xs font-bold text-emerald-700 hover:underline mr-4"
+                        >
+                          Next steps
+                        </button>
                         <Link
                           to={`/assessments?tier=${s.tier || tierForYearGroup(s.yearGroup)}`}
                           onClick={() => setSelectedStudent(s)}

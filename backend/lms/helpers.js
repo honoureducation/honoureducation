@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const storage = require('./services/storage');
 const { Section, Material, Enrollment, Progress } = require('./models');
+const { blocksForClient, quizForLearner } = require('./interactive');
 
 const asyncHandler = (fn) => (req, res, next) =>
   Promise.resolve(fn(req, res, next)).catch((err) => {
@@ -117,6 +118,35 @@ const findActiveEnrollment = async (learnerId, courseId) => {
   return e && e.isActive() ? e : null;
 };
 
+// A quiz must be passed before anything after it opens. Returns a Map of locked
+// material id → title of the quiz in the way. Lessons already completed stay open,
+// so adding a quiz to a running course never takes finished work away.
+const lockedMaterials = async (learnerId, courseId) => {
+  const [sections, materials, progress] = await Promise.all([
+    Section.find({ course: courseId }).sort({ order: 1, createdAt: 1 }).select('_id').lean(),
+    Material.find({ course: courseId }).sort({ order: 1, createdAt: 1 }).select('section type title').lean(),
+    Progress.find({ learner: learnerId, course: courseId }).select('material completed quiz.passedAt').lean(),
+  ]);
+  const byMaterial = new Map(progress.map((p) => [String(p.material), p]));
+  const locked = new Map();
+  let blocker = null;
+  sections.forEach((s) =>
+    materials
+      .filter((m) => String(m.section) === String(s._id))
+      .forEach((m) => {
+        const p = byMaterial.get(String(m._id));
+        if (blocker && !(p && p.completed)) locked.set(String(m._id), blocker);
+        if (!blocker && m.type === 'quiz' && !(p && p.quiz && p.quiz.passedAt)) blocker = m.title;
+      })
+  );
+  return locked;
+};
+
+const assertUnlocked = async (learnerId, material) => {
+  const blocker = (await lockedMaterials(learnerId, material.course)).get(String(material._id));
+  if (blocker) throw httpError(403, `Pass "${blocker}" to unlock this lesson`);
+};
+
 const recomputeProgress = async (learnerId, courseId) => {
   const [total, done] = await Promise.all([
     Material.countDocuments({ course: courseId }),
@@ -128,10 +158,15 @@ const recomputeProgress = async (learnerId, courseId) => {
 };
 
 // Content payload for one material (signed link for files).
-const materialContent = async (req, material, { forceInline = false } = {}) => {
+const materialContent = async (req, material, { forceInline = false, progress = null } = {}) => {
   const base = { _id: material._id, title: material.title, type: material.type, description: material.description };
   if (material.type === 'text') return { ...base, body: material.body || '' };
   if (material.type === 'link') return { ...base, externalUrl: material.externalUrl };
+  if (material.type === 'lesson') {
+    const responses = progress && progress.responses ? Object.fromEntries(progress.responses) : {};
+    return { ...base, blocks: await blocksForClient(material.blocks, apiBase(req)), responses };
+  }
+  if (material.type === 'quiz') return { ...base, quiz: quizForLearner(material.quiz, progress) };
   const f = material.file || {};
   const inline = forceInline || ['video', 'audio', 'pdf', 'image'].includes(material.type);
   const url = await storage.getDownloadUrl({
@@ -165,6 +200,8 @@ module.exports = {
   coursePublicCard,
   publicCurriculum,
   findActiveEnrollment,
+  lockedMaterials,
+  assertUnlocked,
   recomputeProgress,
   materialContent,
 };

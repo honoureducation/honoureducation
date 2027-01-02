@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { authService } from '../services/authService';
+import { useLearner } from '../lms/LearnerContext';
 import logo from '../assets/logonew.PNG';
 
 const NAV_LINKS = [
@@ -20,6 +21,19 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [user, setUser] = useState(null);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { learner, logout: learnerLogout } = useLearner();
+  // Teachers and course learners have separate accounts. Someone signed in to both sees
+  // their learner account in the courses area and their teacher account elsewhere.
+  const showLearner = !!learner && (!user || location.pathname.startsWith('/learn'));
+  const learnerName = learner ? `${learner.firstName || ''} ${learner.lastName || ''}`.trim() || learner.email : '';
+  const learnerInitials = learner ? `${learner.firstName?.[0] || ''}${learner.lastName?.[0] || ''}`.toUpperCase() : '';
+
+  const handleLearnerLogout = () => {
+    setIsOpen(false);
+    navigate('/learn');
+    learnerLogout();
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -119,7 +133,17 @@ export default function Navbar() {
 
           {/* Right actions */}
           <div className="hidden min-[1180px]:flex items-center gap-3 shrink-0">
-            {user ? (
+            {showLearner ? (
+              <div className="flex items-center gap-2 pl-3 xl:pl-4 border-l border-slate-800">
+                <Link to="/learn/account" title="My account" className="flex items-center gap-2.5 px-2 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-slate-800 transition-colors">
+                  <span aria-hidden="true" className="w-8 h-8 shrink-0 bg-blue-600 rounded-lg flex items-center justify-center text-xs font-black text-white">{learnerInitials}</span>
+                  <span className="max-w-[140px] truncate text-sm font-bold">{learnerName}</span>
+                </Link>
+                <button type="button" onClick={handleLearnerLogout} className="px-3 py-2 rounded-xl border border-slate-700 text-sm font-bold text-slate-200 whitespace-nowrap hover:text-white hover:bg-slate-800 transition-colors">
+                  Sign out
+                </button>
+              </div>
+            ) : user ? (
               <div className="flex items-center gap-3 pl-3 xl:pl-4 border-l border-slate-800">
                 {/* User Menu */}
                 <div className="relative group">
@@ -267,7 +291,24 @@ export default function Navbar() {
           ))}
           </div>
 
-          {user ? (
+          {showLearner ? (
+            <div className="pt-5 border-t border-slate-800 mt-5">
+              <div className="flex items-center gap-4 px-4 py-4 bg-slate-800/50 rounded-2xl">
+                <div aria-hidden="true" className="w-12 h-12 shrink-0 bg-blue-600 rounded-xl flex items-center justify-center text-sm font-black text-white">{learnerInitials}</div>
+                <div className="min-w-0">
+                  <p className="text-sm font-black text-white truncate">{learnerName}</p>
+                  <p className="text-xs text-slate-400 truncate mt-0.5">{learner.email}</p>
+                </div>
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <Link to="/learn/my-courses" className="flex items-center justify-center min-h-[48px] px-3 bg-slate-800 hover:bg-slate-700 rounded-2xl text-sm font-bold text-slate-200">My courses</Link>
+                <Link to="/learn/account" className="flex items-center justify-center min-h-[48px] px-3 bg-slate-800 hover:bg-slate-700 rounded-2xl text-sm font-bold text-slate-200">My account</Link>
+              </div>
+              <button type="button" onClick={handleLearnerLogout} className="w-full mt-3 min-h-[48px] px-4 rounded-2xl border border-slate-700 text-sm font-bold text-slate-200 hover:text-white hover:bg-slate-800">
+                Sign out
+              </button>
+            </div>
+          ) : user ? (
             <div className="pt-5 border-t border-slate-800 mt-5">
               <div className="flex items-center gap-4 px-4 py-4 bg-slate-800/50 rounded-2xl mb-6">
                 <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-sm font-black text-white">

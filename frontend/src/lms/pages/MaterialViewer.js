@@ -1,9 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { formatBytes } from '../api';
 import { btnSecondary as btnClass } from '../components';
+import LessonView from './LessonView';
+import QuizView from './QuizView';
 
-// Renders one material. onPosition/onEnded are used by the player to save progress.
-export default function MaterialViewer({ material, startAt = 0, onPosition, onEnded }) {
+// Renders one material. onPosition/onEnded are used by the player to save progress,
+// onSaveResponses/onSubmitQuiz by interactive lessons and quizzes.
+export default function MaterialViewer({ material, startAt = 0, onPosition, onEnded, onSaveResponses, onSubmitQuiz }) {
   const mediaRef = useRef(null);
   const lastSent = useRef(0);
   const materialId = material && material._id;
@@ -66,6 +69,10 @@ export default function MaterialViewer({ material, startAt = 0, onPosition, onEn
         <a href={material.externalUrl} target="_blank" rel="noopener noreferrer" className={btnClass}>Open link ↗</a>
       </div>
     );
+  } else if (type === 'lesson') {
+    body = <LessonView key={material._id} material={material} onSave={onSaveResponses} />;
+  } else if (type === 'quiz') {
+    body = <QuizView key={material._id} material={material} onSubmit={onSubmitQuiz} />;
   } else if (type === 'text') {
     body = <div className="max-w-none text-slate-800 leading-relaxed whitespace-pre-wrap">{material.body}</div>;
   } else {

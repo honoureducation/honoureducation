@@ -90,6 +90,17 @@ const materialSchema = new mongoose.Schema(
     },
     externalUrl: { type: String },
     body: { type: String },
+    blocks: { type: [mongoose.Schema.Types.Mixed], default: undefined }, // type 'lesson', see interactive.js
+    quiz: {
+      type: new mongoose.Schema(
+        {
+          passMark: Number,
+          questions: [{ _id: false, prompt: String, options: [String], correct: Number }],
+        },
+        { _id: false }
+      ),
+      default: undefined,
+    },
     isPreview: { type: Boolean, default: false },
     downloadable: { type: Boolean, default: false },
     order: { type: Number, default: 0 },
@@ -162,6 +173,13 @@ const progressSchema = new mongoose.Schema(
     course: { type: ObjectId, ref: 'LmsCourse', required: true },
     completed: { type: Boolean, default: false },
     lastPositionSec: Number,
+    responses: { type: Map, of: String }, // micro-activity answers, by field id
+    quiz: {
+      attempts: Number,
+      bestScore: Number,
+      passedAt: Date,
+      passedAnswers: { type: [Number], default: undefined },
+    },
   },
   { timestamps: true }
 );

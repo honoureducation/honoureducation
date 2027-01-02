@@ -9,6 +9,7 @@ const catalog = require('./controllers/catalogController');
 const checkout = require('./controllers/checkoutController');
 const admin = require('./controllers/adminController');
 const storage = require('./services/storage');
+const { ASSET_ROOT } = require('./interactive');
 
 // ── Routes that need the untouched request body ─────────────────────────────
 const rawRouter = express.Router();
@@ -18,6 +19,9 @@ rawRouter.get('/files/download/:token', storage.handleLocalDownload);
 
 // ── JSON routes ─────────────────────────────────────────────────────────────
 const router = express.Router();
+
+// Pictures used by the ready-made modules (shipped with the code, so they survive redeploys)
+router.use('/template-assets', express.static(ASSET_ROOT, { maxAge: '7d', index: false }));
 
 // Learner accounts
 router.post('/auth/register', auth.register);
@@ -39,6 +43,8 @@ router.get('/me/courses', requireLearner, catalog.myCourses);
 router.get('/me/courses/:slug', requireLearner, catalog.myCourse);
 router.get('/me/materials/:id', requireLearner, catalog.myMaterial);
 router.post('/me/materials/:id/progress', requireLearner, catalog.saveProgress);
+router.put('/me/materials/:id/responses', requireLearner, catalog.saveResponses);
+router.post('/me/materials/:id/quiz', requireLearner, catalog.submitQuiz);
 router.get('/me/orders', requireLearner, catalog.myOrders);
 
 // Checkout
@@ -58,6 +64,7 @@ adminRouter.delete('/courses/:id', admin.deleteCourse);
 adminRouter.post('/courses/:id/upload-url', admin.uploadUrl);
 adminRouter.put('/courses/:id/thumbnail', admin.setThumbnail);
 adminRouter.put('/courses/:id/reorder', admin.reorder);
+adminRouter.post('/courses/:id/templates/:template', admin.addTemplate);
 adminRouter.post('/courses/:id/sections', admin.createSection);
 adminRouter.put('/sections/:id', admin.updateSection);
 adminRouter.delete('/sections/:id', admin.deleteSection);

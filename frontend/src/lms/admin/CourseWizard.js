@@ -1,4 +1,4 @@
-// Guided "Create course" flow: Basics → Price → Cover → Lessons → Publish.
+// Guided "Create course" flow: Basics → Price → Cover → Modules → Publish.
 // The course is saved as a draft after the first step, so nothing is lost if the
 // admin leaves half-way; it can be finished later from the Courses list.
 import React, { useEffect, useRef, useState } from 'react';
@@ -6,13 +6,15 @@ import { toast } from 'react-toastify';
 import { lmsAdminAPI, errorMessage, formatMoney, currencyDecimals, formatDuration, formatBytes } from '../api';
 import { CourseCard, TypeIcon, TYPE_LABEL, inputCls } from '../components';
 import LessonUploader from './LessonUploader';
+import ModuleBuilder from './ModuleBuilder';
 import { uploadThumbnail } from './uploadHelpers';
+import { confirmLeave } from './leaveGuard';
 
 const STEPS = [
   { id: 'basics', label: 'Basics', hint: 'Name & description' },
   { id: 'price', label: 'Price', hint: 'Free or paid' },
   { id: 'cover', label: 'Cover', hint: 'Course image' },
-  { id: 'lessons', label: 'Lessons', hint: 'Upload content' },
+  { id: 'modules', label: 'Modules', hint: 'Pages & quizzes' },
   { id: 'publish', label: 'Publish', hint: 'Review & go live' },
 ];
 
@@ -68,16 +70,18 @@ export default function CourseWizard({ meta, onOpenEditor, onExit }) {
   const [maxStep, setMaxStep] = useState(0);
   const [form, setForm] = useState(() => emptyForm(meta && meta.defaultCurrency));
   const [course, setCourse] = useState(null); // saved draft
-  const [section, setSection] = useState(null);
-  const [lessons, setLessons] = useState([]);
+  const [modules, setModules] = useState([]); // course sections, each with its materials
+  const [uploadTo, setUploadTo] = useState(null); // section receiving plain file uploads
   const [categories, setCategories] = useState([]);
   const [busy, setBusy] = useState(false);
   const [coverBusy, setCoverBusy] = useState(false);
+  const [building, setBuilding] = useState(null); // module builder: {} = new, { sectionId } = existing
   const [finished, setFinished] = useState(null); // 'published' | 'draft'
   const coverInput = useRef(null);
   const titleRef = useRef(null);
 
   const currencies = (meta && meta.currencies) || FALLBACK_CURRENCIES;
+  const lessons = modules.flatMap((s) => s.materials);
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
   useEffect(() => {
@@ -96,6 +100,10 @@ export default function CourseWizard({ meta, onOpenEditor, onExit }) {
   }, [step]);
 
   const goTo = (i) => {
+    if (building) {
+      if (!confirmLeave()) return;
+      closeBuilder();
+    }
     setStep(i);
     setMaxStep((m) => Math.max(m, i));
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -147,10 +155,6 @@ export default function CourseWizard({ meta, onOpenEditor, onExit }) {
           return;
         }
         await save({ isFree: form.isFree, currency: form.currency, ...(form.isFree ? {} : { price: form.price }) });
-      } else if (step === 2 && !section) {
-        // Prepare a section for the lessons step.
-        const { data } = await lmsAdminAPI.post(`/courses/${course._id}/sections`, { title: 'Lessons' });
-        setSection(data.section);
       }
       goTo(step + 1);
     } catch (e) {
@@ -176,11 +180,37 @@ export default function CourseWizard({ meta, onOpenEditor, onExit }) {
     setCoverBusy(false);
   };
 
-  const renameSection = async (title) => {
-    if (!section || !title.trim() || title === section.title) return;
+  const loadModules = async () => {
     try {
-      const { data } = await lmsAdminAPI.put(`/sections/${section._id}`, { title });
-      setSection(data.section);
+      const { data } = await lmsAdminAPI.get(`/courses/${course._id}`);
+      setModules(data.curriculum);
+    } catch (e) {
+      toast.error(errorMessage(e));
+    }
+  };
+
+  const closeBuilder = () => {
+    setBuilding(null);
+    loadModules();
+  };
+
+  const deleteModule = async (s) => {
+    const n = s.materials.length;
+    if (!window.confirm(`Delete "${s.title}"${n ? ` and its ${n} page${n === 1 ? '' : 's'}` : ''}? This cannot be undone.`)) return;
+    try {
+      await lmsAdminAPI.delete(`/sections/${s._id}`);
+      await loadModules();
+    } catch (e) {
+      toast.error(errorMessage(e));
+    }
+  };
+
+  // Files only: put them in a plain section, made the first time it is needed.
+  const openUploader = async () => {
+    try {
+      const { data } = await lmsAdminAPI.post(`/courses/${course._id}/sections`, { title: 'Lessons' });
+      setModules((l) => [...l, { ...data.section, materials: [] }]);
+      setUploadTo(data.section._id);
     } catch (e) {
       toast.error(errorMessage(e));
     }
@@ -189,16 +219,7 @@ export default function CourseWizard({ meta, onOpenEditor, onExit }) {
   const togglePreview = async (m) => {
     try {
       const { data } = await lmsAdminAPI.put(`/materials/${m._id}`, { isPreview: !m.isPreview });
-      setLessons((list) => list.map((l) => (l._id === m._id ? data.material : l)));
-    } catch (e) {
-      toast.error(errorMessage(e));
-    }
-  };
-
-  const removeLesson = async (m) => {
-    try {
-      await lmsAdminAPI.delete(`/materials/${m._id}`);
-      setLessons((list) => list.filter((l) => l._id !== m._id));
+      setModules((list) => list.map((s) => ({ ...s, materials: s.materials.map((l) => (l._id === m._id ? data.material : l)) })));
     } catch (e) {
       toast.error(errorMessage(e));
     }
@@ -220,8 +241,8 @@ export default function CourseWizard({ meta, onOpenEditor, onExit }) {
     setMaxStep(0);
     setForm(emptyForm(meta && meta.defaultCurrency));
     setCourse(null);
-    setSection(null);
-    setLessons([]);
+    setModules([]);
+    setUploadTo(null);
     setFinished(null);
   };
 
@@ -243,7 +264,7 @@ export default function CourseWizard({ meta, onOpenEditor, onExit }) {
   const checks = [
     { ok: !!form.title.trim(), label: 'Course title' },
     { ok: form.isFree || !priceError, label: form.isFree ? 'Free course' : 'Price set' },
-    { ok: lessons.length > 0, label: `At least one lesson (${lessons.length} added)` },
+    { ok: lessons.length > 0, label: `At least one page (${lessons.length} added in ${modules.length} module${modules.length === 1 ? '' : 's'})` },
     { ok: !!(course && course.thumbnailUrl), label: 'Cover image', optional: true },
     { ok: !!form.shortDescription.trim(), label: 'Short description', optional: true },
   ];
@@ -312,7 +333,9 @@ export default function CourseWizard({ meta, onOpenEditor, onExit }) {
         </ol>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_340px] items-start">
+      {building && <ModuleBuilder meta={meta} courseId={course._id} sectionId={building.sectionId} onExit={closeBuilder} />}
+
+      <div className={building ? 'hidden' : 'grid gap-6 grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_340px] items-start'}>
         {/* Step body */}
         <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 lg:p-8">
           {step === 0 && (
@@ -459,48 +482,60 @@ export default function CourseWizard({ meta, onOpenEditor, onExit }) {
           {step === 3 && (
             <div className="space-y-6">
               <div>
-                <h2 className="text-2xl font-black text-slate-900">Upload your lessons</h2>
-                <p className="mt-1 text-slate-500">Drop in your videos, PDFs and worksheets — each file becomes a lesson, in the order you add them.</p>
+                <h2 className="text-2xl font-black text-slate-900">Add your modules</h2>
+                <p className="mt-1 text-slate-600">Each module has pages, micro-activities and a quiz learners must pass to reach the next one.</p>
               </div>
-              {section && (
-                <label className="block max-w-sm">
-                  <Label hint="You can add more sections later in the course editor">Section name</Label>
-                  <input className={inputCls} defaultValue={section.title} onBlur={(e) => renameSection(e.target.value)} />
-                </label>
+              {modules.length > 0 && (
+                <ol className="space-y-4">
+                  {modules.map((s) => (
+                    <li key={s._id} className="rounded-2xl border border-slate-200 overflow-hidden">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 bg-slate-50 px-4 py-3">
+                        <span className="flex-1 min-w-[200px] font-extrabold text-slate-900">{s.title}</span>
+                        <button type="button" onClick={() => setBuilding({ sectionId: s._id })} className="text-sm font-bold text-emerald-700 hover:underline">Edit module</button>
+                        <button type="button" onClick={() => deleteModule(s)} className="text-sm font-bold text-rose-600 hover:underline">Delete</button>
+                      </div>
+                      {s.materials.length === 0 && uploadTo !== s._id && <p className="px-4 py-3 text-sm text-slate-600">No pages yet. Choose Edit module to add some.</p>}
+                      <ul className="divide-y divide-slate-100">
+                        {s.materials.map((m, i) => (
+                          <li key={m._id} className="px-4 py-3 flex items-center gap-3 text-sm">
+                            <span className="w-6 text-center text-xs font-black text-slate-400">{i + 1}</span>
+                            <span className="shrink-0 w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><TypeIcon type={m.type} /></span>
+                            <span className="flex-1 min-w-0">
+                              <span className="block font-semibold text-slate-800">{m.title}</span>
+                              <span className="block text-xs text-slate-500">
+                                {TYPE_LABEL[m.type]}
+                                {m.file && m.file.durationSec ? ` · ${formatDuration(m.file.durationSec)}` : ''}
+                                {m.file && m.file.sizeBytes ? ` · ${formatBytes(m.file.sizeBytes)}` : ''}
+                              </span>
+                            </span>
+                            {m.type !== 'quiz' && (
+                              <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                                <input type="checkbox" checked={!!m.isPreview} onChange={() => togglePreview(m)} className="w-4 h-4 accent-emerald-600" />
+                                Free preview
+                              </label>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                      {uploadTo === s._id && (
+                        <div className="p-4">
+                          <LessonUploader courseId={course._id} sectionId={s._id} onAdded={(m) => setModules((l) => l.map((x) => (x._id === s._id ? { ...x, materials: [...x.materials, m] } : x)))} />
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ol>
               )}
-              {section && course && (
-                <LessonUploader courseId={course._id} sectionId={section._id} onAdded={(m) => setLessons((l) => [...l, m])} />
+              <div className="rounded-2xl border-2 border-dashed border-emerald-300 bg-emerald-50 p-6 text-center">
+                <button type="button" onClick={() => setBuilding({})} className={primaryBtn}>+ Add {modules.length ? 'another' : 'a'} module</button>
+                <p className="mt-3 text-sm text-slate-700">Start from a ready outline, a blank module, or the finished Module 1.</p>
+              </div>
+              {!uploadTo && (
+                <p className="text-sm text-slate-600">
+                  Only have videos or PDFs?{' '}
+                  <button type="button" onClick={openUploader} className="font-bold text-emerald-700 hover:underline">Upload files without a module</button>
+                </p>
               )}
-              {lessons.length > 0 && (
-                <div>
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-bold text-slate-900">Lessons in this course ({lessons.length})</h3>
-                    <span className="text-xs text-slate-500">Tick <strong>Free preview</strong> to let visitors try a lesson before buying</span>
-                  </div>
-                  <ul className="mt-3 rounded-2xl border border-slate-200 divide-y divide-slate-100">
-                    {lessons.map((m, i) => (
-                      <li key={m._id} className="px-4 py-3 flex items-center gap-3 text-sm">
-                        <span className="w-6 text-center text-xs font-black text-slate-400">{i + 1}</span>
-                        <span className="shrink-0 w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><TypeIcon type={m.type} /></span>
-                        <span className="flex-1 min-w-0">
-                          <span className="block font-semibold text-slate-800 truncate">{m.title}</span>
-                          <span className="block text-xs text-slate-500">
-                            {TYPE_LABEL[m.type]}
-                            {m.file && m.file.durationSec ? ` · ${formatDuration(m.file.durationSec)}` : ''}
-                            {m.file && m.file.sizeBytes ? ` · ${formatBytes(m.file.sizeBytes)}` : ''}
-                          </span>
-                        </span>
-                        <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
-                          <input type="checkbox" checked={!!m.isPreview} onChange={() => togglePreview(m)} className="w-4 h-4 accent-emerald-600" />
-                          Free preview
-                        </label>
-                        <button onClick={() => removeLesson(m)} className="text-xs font-bold text-rose-600 hover:underline">Remove</button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              <p className="text-xs text-slate-500">Want to add a web link or a written lesson? You can do that later from <strong>Edit course details</strong>.</p>
             </div>
           )}
 
